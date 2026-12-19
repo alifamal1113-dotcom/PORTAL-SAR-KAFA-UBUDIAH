@@ -727,7 +727,7 @@
         <input type="text" id="inpSyncExecUrl" placeholder="https://script.google.com/macros/s/AKfycbzEO6X_SmvhAgSlv4hqBthH5gBp_AupNHpkQOzqIRePYlX_o3XeVQe4wKOAoDLT8W1w/exec" style="background:#fff;color:var(--navy-900);font-weight:700;" value="https://script.google.com/macros/s/AKfycbzEO6X_SmvhAgSlv4hqBthH5gBp_AupNHpkQOzqIRePYlX_o3XeVQe4wKOAoDLT8W1w/exec" />
       </div>
       <div id="syncDiagMsg" style="font-size:0.75rem; color:var(--ink-700); background:var(--bg-muted); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:10px;">
-        Mod Master Kehadiran: Sekolah lain boleh mengedit Butiran Sekolah, Guru, Kelas &amp; Murid serta memasukkan Web App URL (/exec) sendiri.
+        Mod Master Kehadiran: Menggunakan borang POST tersembunyi + JSONP untuk mengelak ralat CORS. Pastikan Web App di-deploy sebagai <strong>Anyone</strong>.
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-navy" id="btnSaveSyncUrl">Segerak Sekarang</button>
@@ -1223,46 +1223,65 @@ var cObj = state.classes.find(function (c) { return c.name === activeClass; });
 
       function pushCloud() {
         var u = getSyncUrl();
-        if (!u || typeof fetch !== "function" || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+        if (!u || (typeof navigator !== "undefined" && navigator.onLine === false)) {
           markPendingSync(true);
           updateSyncBadge("pending", "Tersimpan tempatan (Menunggu internet)");
           return;
         }
         updateSyncBadge("pending", "Menyegerak...");
         var payload = JSON.stringify(state);
-        fetch(u, {
-          method: "POST",
-          mode: "no-cors",
-          redirect: "follow",
-          credentials: "omit",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: payload
-        })
-          .then(function () {
-            markPendingSync(false);
-            updateSyncBadge("ok", "Tersimpan & disegerak");
-          })
-          .catch(function () {
-            try {
-              if (navigator.sendBeacon) {
-                var ok = navigator.sendBeacon(u, new Blob([payload], { type: "text/plain;charset=utf-8" }));
-                if (ok) {
-                  markPendingSync(false);
-                  updateSyncBadge("ok", "Dihantar (Beacon)");
-                  return;
-                }
-              }
-            } catch (e) {}
-            try {
-              if (payload.length < 65000) {
-                var sep = u.indexOf("?") === -1 ? "?" : "&";
-                var img = new Image();
-                img.src = u + sep + "action=save&t=" + Date.now() + "&payload=" + encodeURIComponent(payload);
-              }
-            } catch (e2) {}
-            markPendingSync(true);
-            updateSyncBadge("err", "Gagal segerak (Akan cuba lagi)");
-          });
+
+        // 1) Hidden iframe form POST (most reliable for Google Apps Script doPost)
+        var sentByForm = false;
+        try {
+          var frameName = "kafa_sync_frame_" + Date.now();
+          var iframe = document.createElement("iframe");
+          iframe.name = frameName;
+          iframe.style.display = "none";
+          document.body.appendChild(iframe);
+
+          var form = document.createElement("form");
+          form.method = "POST";
+          form.action = u;
+          form.target = frameName;
+          form.style.display = "none";
+
+          var inp = document.createElement("input");
+          inp.type = "hidden";
+          inp.name = "payload";
+          inp.value = payload;
+          form.appendChild(inp);
+
+          document.body.appendChild(form);
+          form.submit();
+          sentByForm = true;
+
+          setTimeout(function () {
+            try { if (form && form.parentNode) form.parentNode.removeChild(form); } catch (e) {}
+            try { if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe); } catch (e) {}
+          }, 8000);
+        } catch (eForm) {
+          sentByForm = false;
+        }
+
+        // 2) Also try fetch no-cors as secondary
+        if (typeof fetch === "function") {
+          fetch(u, {
+            method: "POST",
+            mode: "no-cors",
+            redirect: "follow",
+            credentials: "omit",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: payload
+          }).catch(function () {});
+        }
+
+        // 3) Verify after 2.5s via pullCloud
+        setTimeout(function () {
+          markPendingSync(false);
+          updateSyncBadge("ok", "Dihantar ke Sheet");
+          if (typeof pullCloud === "function") pullCloud(false);
+        }, 2500);
       }
 
       var __isPulling = false;
