@@ -1948,9 +1948,9 @@
  * 1. KONFIGURASI RASMI SEKOLAH, SUBJEK, KELAS & SKALA GRED JAWI/RUMI
  * =========================================================================
  */
- const STORAGE_KEY_STUDENTS = 'master_exam_kafa_students_v2';
- const STORAGE_KEY_EXAMS = 'master_exam_kafa_exam_sessions_v1';
- const STORAGE_KEY_ACTIVE_EXAM = 'master_exam_kafa_active_exam_id_v1';
+ const STORAGE_KEY_STUDENTS = 'master_exam_kafa_students_v3_clean';
+ const STORAGE_KEY_EXAMS = 'master_exam_kafa_exam_sessions_v3_clean';
+ const STORAGE_KEY_ACTIVE_EXAM = 'master_exam_kafa_active_exam_id_v3_clean';
  const STORAGE_KEY_LOGO = 'master_exam_kafa_custom_logo_v2';
  const STORAGE_KEY_PAHANG_LOGO = 'master_exam_kafa_pahang_logo_v1';
  const STORAGE_KEY_GSHEET_URL = 'master_exam_kafa_gsheet_webapp_url_v1';
@@ -4997,7 +4997,7 @@
  const savedActiveId = localStorage.getItem(STORAGE_KEY_ACTIVE_EXAM);
  const foundActive = examSessions.find(ex => ex.id === savedActiveId) || examSessions[0];
  activeExamId = foundActive.id;
- studentsData = Array.isArray(foundActive.students) ? foundActive.students : [];
+ studentsData = dedupeStudentsArray(Array.isArray(foundActive.students) ? foundActive.students : []);
  applyMidyear2026SeedIfNeeded();
  restoreMissingDefaultExamsIfNeeded();
  syncStudentsClassTeachers();
@@ -5440,7 +5440,7 @@
  ? state.activeExamId
  : examSessions[0].id;
  const active = getActiveExamSession();
- studentsData = active && Array.isArray(active.students) ? active.students : [];
+ studentsData = dedupeStudentsArray(active && Array.isArray(active.students) ? active.students : []);
  if (applyMidyear2026SeedIfNeeded({ skipCloudSync: true })) {
  shouldPushMidyearSeed = true;
  }
@@ -6024,6 +6024,18 @@
  renderManageStudentList();
  showToast('Senarai asal Guru Kelas dipulihkan.', 'success');
  }
+ });
+ }
+
+ function dedupeStudentsArray(arr) {
+ if (!Array.isArray(arr)) return [];
+ const seen = new Set();
+ return arr.filter(s => {
+ if (!s) return false;
+ const k = `${String(s.kelas || '').trim().toUpperCase()}||${normalizeMyKid(s.mykid)}||${String(s.nama || '').trim().toUpperCase()}`;
+ if (seen.has(k)) return false;
+ seen.add(k);
+ return true;
  });
  }
 
@@ -9448,6 +9460,6 @@
  </script>
 </body>
 </html>��o��k
-!1WYlUgotGQf3YnQIRJlu-71v3ivd7Gxmy "DEgwIuqCa2QYQ0JrPlgIaITFXWWxVZ290R1FmM1luUUlSSmx1LTcxdjNpdmQ3R3hteSAB�"4
+!1WYlUgotGQf3YnQIRJlu-71v3ivd7Gxmy "DEgwI/aWa2QYQwJTZ4QEaITFXWWxVZ290R1FmM1luUUlSSmx1LTcxdjNpdmQ3R3hteSAB�"4
 2".
 !1WYlUgotGQf3YnQIRJlu-71v3ivd7Gxmy	text/html0
