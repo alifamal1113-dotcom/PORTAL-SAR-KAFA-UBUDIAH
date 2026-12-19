@@ -4969,6 +4969,7 @@
 
 
     // ==================== ENJIN SEGERAK BERKELOMPOK & ANTI-SESAK ====================
+    const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxyrTtFhUhrVbTAqowATNav_hkDZU46p6q-qME3tYyAXIVRXPMeC2OgWN-VXaloOD_o/exec";
     const SYNC_URL_KEY = "kafa_ubudiah_sync_url_v1";
     const SYNC_QUEUE_KEY = "kafa_ubudiah_sync_queue_v1";
     const SYNC_META_KEY = "kafa_ubudiah_sync_meta_v1";
@@ -5007,7 +5008,7 @@
     });
 
     function getSyncUrl() {
-      return (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+      return (localStorage.getItem(SYNC_URL_KEY) || DEFAULT_SYNC_URL).trim();
     }
 
     function getSyncQueue() {
@@ -5077,7 +5078,7 @@
 
       isSyncFetching = true;
       try {
-        const res = await fetchWithTimeout(`${url}?action=list&_t=${Math.floor(Date.now() / 15000)}`);
+        const res = await fetchWithTimeout(`${url}?action=list${force ? "&nocache=1" : ""}&_t=${Date.now()}`);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
         const validSrv = (json && Array.isArray(json.students)) ? json.students.filter(s => s && s.name && !/^\d{12}$/.test(String(s.name).trim())) : [];
@@ -5088,7 +5089,11 @@
           const merged = validSrv.map(srv => (pendingIds.has(srv.id) && localMap.has(srv.id)) ? localMap.get(srv.id) : srv);
           students = merged;
           saveStudents(true);
-          if (isTeacherUnlocked) renderAdminTable();
+          if (isTeacherUnlocked) {
+            renderAdminTable();
+            if (typeof renderManageTable === "function") renderManageTable();
+            if (typeof updateFeeDashboardUI === "function") updateFeeDashboardUI();
+          }
           if (currentDisplayedStudent) {
             const updated = icIndexMap.get(normalizeIc(currentDisplayedStudent.ic));
             if (updated) renderStudentStatement(updated);
@@ -5121,8 +5126,16 @@
           body: JSON.stringify({ action: "batch", items: batch })
         }, 15000);
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const remaining = getSyncQueue().slice(batch.length);
+        try {
+          const respJson = await res.json();
+          if (respJson && respJson.ok === false) throw new Error(respJson.error || "Ralat server");
+        } catch (parseErr) {
+          if (String(parseErr.message || "").indexOf("Ralat server") !== -1) throw parseErr;
+        }
+        const sentKeys = new Set(batch.map(x => `${x.action}|${x.id}|${x.ts}`));
+        const remaining = getSyncQueue().filter(x => !sentKeys.has(`${x.action}|${x.id}|${x.ts}`));
         setSyncQueue(remaining);
+        localStorage.setItem(SYNC_META_KEY, JSON.stringify({ lastPull: Date.now() }));
         syncBackoffMs = 3000;
         if (remaining.length > 0) {
           setTimeout(flushSyncQueue, 400);
@@ -5155,7 +5168,8 @@
       closeSyncModal();
       updateSyncStatusPill();
       if (url) {
-        pushAllToServer().then(() => flushSyncQueue());
+        flushSyncQueue().then(() => pullFromServer(true));
+        showToast("Pautan server disimpan. Menyegerak data terkini...");
       } else {
         showToast("Mod lokal pantas diaktifkan.");
       }
@@ -7129,9 +7143,11 @@
     restoreUiState();
     updateSyncStatusPill();
     if (getSyncUrl()) {
-      pullFromServer(false);
-      flushSyncQueue();
-      setInterval(() => pullFromServer(false), 75000);
+      flushSyncQueue().then(() => pullFromServer(true));
+      setInterval(() => pullFromServer(false), 30000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) pullFromServer(true);
+      });
     }
   </script>
 </body>
