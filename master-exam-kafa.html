@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Master Sistem Semakan Keputusan Peperiksaan KAFA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: { 950: '#063b2c', 900: '#0f6b52', 800: '#1a8f6f', 100: '#fdf2ea', 50: '#eef6f3' },
+            gold: { 500: '#c87d4b', 400: '#f0b68a', 100: '#fdf2ea' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    .islamic-pattern {
+      background-color: #0f6b52;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.8' stroke-opacity='0.16'%3E%3Cpolygon points='30,2 38,22 58,30 38,38 30,58 22,38 2,30 22,22'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+  <div class="no-print bg-royal-950 text-white border-b border-gold-500/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <span class="font-bold text-gold-400">MASTER SISTEM SEMAKAN PEPERIKSAAN KAFA (KOSONG)</span>
+    <button type="button" onclick="openTeacherAuth()" class="px-3 py-1.5 rounded-lg bg-royal-800 hover:bg-royal-700 text-gold-400 border border-gold-500/40 font-bold">
+      Mod Guru / Import Data
+    </button>
+  </div>
+
+  <header class="islamic-pattern text-white border-b-4 border-gold-500 py-6 px-4 text-center">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <div class="flex justify-center gap-4">
+        <img id="hdr-logo" src="logo.png" alt="Logo Sekolah" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl bg-white p-1 border-2 border-gold-400 object-contain" />
+        <img id="hdr-jakim" src="logo-jakim.png" alt="Lencana JAKIM" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl bg-white p-1 border-2 border-gold-400 object-contain" />
+      </div>
+      <p id="hdr-jawi" class="text-2xl font-bold text-gold-400" dir="rtl">سكوله اݢام رعيه العبوديه الجاريه تامن ݢورو كوانتن</p>
+      <h1 id="hdr-name" class="text-xl sm:text-2xl font-extrabold uppercase">SAR AL-UBUDIAH AL-JARIAH TAMAN GURU</h1>
+      <p id="hdr-addr" class="text-xs sm:text-sm text-gold-100 uppercase">TAMAN GURU, 25150 KUANTAN, PAHANG</p>
+      <div class="flex flex-wrap justify-center gap-2 text-[11px] font-bold">
+        <span id="hdr-code" class="px-3 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">KOD SEKOLAH: CYQ4009</span>
+        <span id="hdr-upkk" class="px-3 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">KOD PUSAT UPKK: CYQ4009</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4 space-y-5">
+    <section class="bg-white rounded-2xl shadow border border-slate-200 overflow-hidden">
+      <div class="bg-royal-900 text-white px-5 py-3 flex items-center justify-between text-xs sm:text-sm font-extrabold">
+        <span>SEMAKAN SULIT NO. KAD PENGENALAN</span>
+        <span id="record-count" class="px-2.5 py-0.5 rounded-full bg-royal-950 text-gold-400 border border-gold-400/40">0 Rekod Murid</span>
+      </div>
+      <form onsubmit="handleParentSearch(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-royal-900 mb-1">Pilih Peperiksaan</label>
+          <select id="exam-select" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-sm bg-royal-50"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-royal-900 mb-1">No. Kad Pengenalan Murid</label>
+          <input id="ic-input" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 160512065432" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 font-bold text-base" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-sm">
+          SEMAK KEPUTUSAN PEPERIKSAAN
+        </button>
+      </form>
+    </section>
+
+    <section id="slip-box" class="hidden bg-white rounded-2xl shadow border-2 border-royal-900 p-5 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <div>
+          <h2 id="slip-name" class="text-lg font-extrabold text-royal-950 uppercase">-</h2>
+          <p id="slip-meta" class="text-xs text-slate-600 font-semibold">-</p>
+        </div>
+        <button type="button" onclick="window.print()" class="no-print px-3 py-1.5 rounded-lg bg-gold-500 text-royal-950 font-extrabold text-xs">Print Slip</button>
+      </div>
+      <table class="w-full border-collapse text-xs">
+        <thead>
+          <tr class="bg-royal-900 text-white">
+            <th class="border p-2 text-left">MATA PELAJARAN</th>
+            <th class="border p-2 text-center">MARKAH</th>
+            <th class="border p-2 text-center">GRED</th>
+          </tr>
+        </thead>
+        <tbody id="slip-rows"></tbody>
+      </table>
+      <div class="flex justify-between items-center text-xs font-extrabold text-royal-900 bg-royal-50 p-3 rounded-xl">
+        <span id="slip-total">Jumlah: 0</span>
+        <span id="slip-pct">Peratus: 0%</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="teacher-panel" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col">
+      <div class="bg-royal-900 text-white px-5 py-3 flex items-center justify-between">
+        <span class="font-extrabold text-sm text-gold-400">Panel Guru — Master Exam</span>
+        <button type="button" onclick="closeTeacherPanel()" class="text-white font-bold text-lg">&times;</button>
+      </div>
+      <div id="pin-gate" class="p-6 space-y-3 text-center">
+        <p class="text-sm font-bold text-royal-900">Masukkan Kata Laluan Guru</p>
+        <input id="pin-input" type="password" placeholder="Kata laluan..." class="w-full max-w-xs px-3 py-2.5 border-2 rounded-xl text-center font-bold" />
+        <div>
+          <button type="button" onclick="verifyPin()" class="px-5 py-2.5 rounded-xl bg-royal-900 text-white font-extrabold text-xs">Log Masuk</button>
+        </div>
+      </div>
+      <div id="teacher-tools" class="hidden p-5 overflow-y-auto space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="cfg-name" placeholder="Nama Sekolah" class="px-3 py-2 border rounded-lg font-semibold" />
+          <input id="cfg-jawi" placeholder="Nama Jawi" dir="rtl" class="px-3 py-2 border rounded-lg font-semibold" />
+          <input id="cfg-addr" placeholder="Alamat Sekolah" class="px-3 py-2 border rounded-lg font-semibold" />
+          <input id="cfg-code" placeholder="Kod Sekolah" class="px-3 py-2 border rounded-lg font-semibold" />
+          <input id="cfg-upkk" placeholder="Kod Pusat UPKK" class="px-3 py-2 border rounded-lg font-semibold" />
+          <input id="cfg-cloud" placeholder="URL Web App Google Apps Script (/exec)" class="px-3 py-2 border rounded-lg font-semibold" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t">
+          <input id="cfg-teacher-pin" type="password" placeholder="Kata Laluan Guru Baharu (selaras)" class="px-3 py-2 border rounded-lg font-semibold" />
+          <input id="cfg-special-code" type="password" placeholder="Kod Akses Khas Baharu (selaras)" class="px-3 py-2 border rounded-lg font-semibold" />
+        </div>
+        <button type="button" onclick="saveSchoolConfig()" class="px-4 py-2 rounded-lg bg-royal-900 text-white font-extrabold">Simpan Maklumat &amp; Kata Laluan</button>
+
+        <div class="border-t pt-3 space-y-2">
+          <p class="font-extrabold text-royal-900">Import CSV Markah Murid (Nama, No KP, Kelas, 7 Subjek)</p>
+          <textarea id="csv-input" rows="4" placeholder="ALI BIN ABU,160512065432,1 SYAFIE,85,80,78,82,88,84,80" class="w-full p-2.5 border rounded-xl font-mono"></textarea>
+          <button type="button" onclick="importCsv()" class="px-4 py-2 rounded-lg bg-emerald-700 text-white font-extrabold">Import &amp; Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MASTER_EXAM_KEY = 'kafa_master_exam_state_v1';
+    const DEFAULT_PIN = 'Soi2003';
+    const SUBJECTS = ['Al-Quran','Akidah','Ibadah','Sirah','Adab','Jawi dan Khat','Lughah Al-Quran'];
+    let state = {
+      school: { name:'SAR AL-UBUDIAH AL-JARIAH TAMAN GURU', jawi:'سكوله اݢام رعيه العبوديه الجاريه تامن ݢورو كوانتن', addr:'TAMAN GURU, 25150 KUANTAN, PAHANG', code:'—', upkk:'—', cloudUrl:'' },
+      exams: [{ id:'exam_1', title:'Peperiksaan Sesi 2027', students: [{"nama": "ABU NAQIB BIN MOHD AMIRUL IHSAN", "ic": "190323060893", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ADRIANA ARISSA AYODELE BINTI ABDULLAH", "ic": "190527060676", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AHMAD ISA BIN YAHYA", "ic": "190313060363", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AHSANUL HILMAN BIN ABDURRAHMAN HILMIE", "ic": "190403060527", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ARISHA HUMAIRA BINTI MUHAMMAD MUNZIR", "ic": "190714060460", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AULIA FAREEHA BINTI MUHAMMAD AMIRUL", "ic": "191217060026", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "CHE NUR ANARA SYAKILLA BINTI CHE MOHD ABIDIN", "ic": "190408060120", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "DARWISHAH SAFIYA BINTI MUHAMMAD ASYRAF", "ic": "191212060246", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "FUDHAIL IYADH BIN MOHAMAD FIRDAUDS", "ic": "200101080297", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MOHAMAD ARYAN DANISH BIN MOHAMAD HAZARBUDIN", "ic": "191227060265", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MOHAMAD ILMAN HAKEEM BIN ABD AZIZ", "ic": "190406102753", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MOHAMMAD AMMAR QUSYAIRI BIN MOHD SUHAIRI", "ic": "190122060117", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD AQIL RIFQI BIN MOHD AIZUDDIN", "ic": "190630060359", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD ARIQ MATEEN BIN MOHD ZUL AIDIL", "ic": "190314060453", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD AYDEN BIN HABIL HAFIDZ", "ic": "190724060755", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DAIYAN ZUFAR BIN MOHD FAQRULLAH", "ic": "201029060105", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DANISH ZIQRI BIN MOHD FAQRULLAH", "ic": "190509060197", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD FAHRI BIN MOHAMAD FIRDAUS", "ic": "190925060065", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HAFIY DAARIS BIN MUHAMMAD SAFWAN", "ic": "190510060039", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD NADIEN NIZAM BIN MUHAMMAD MUIZZ", "ic": "191030060819", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR ANEESA AQILAH BINTI AZIAN", "ic": "191024060230", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR FALISYA SAFIYYAH BINTI ABDUL FATTAH", "ic": "190823060486", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR RAISHA NELYDIA BINTI MUHAMMAD NAZMI", "ic": "190617060418", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NURUL HANA BINTI MUHAMMAD ALI", "ic": "190507060054", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NURUL INARA FALISHA BINTI MOHD IZUAN", "ic": "190519060692", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "PUTERI NUR AYRA MIKAYLA BINTI MOHD AZLAN", "ic": "191113060750", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "RAUDHAH AMEERA BINTI ABD ROSMADI", "ic": "190508080540", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "SARAH ARISSA BINTI ABDUL MUHAIMIN", "ic": "190207060482", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "SHARIFAH SAFIYYAH KHAULAH BINTI SAYID SALMAN", "ic": "191203060324", "kelas": "3 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AAIRA NAFEESA BINTI ZAIDI", "ic": "180220060410", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ABDUL RAUF BIN ABDUL AZIZ", "ic": "180815110069", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ANGGUN MARISSA BINTI ABDUL MUHAIMIN", "ic": "181220060036", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AUNI AAFIYAH BINTI AHMAD NAUFAL", "ic": "180729060480", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "DHIYA HUMAIRA MIKAYLA BIN AFRIZAL", "ic": "181119060680", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "HAURA AMEENA BINTI HASBULLAH", "ic": "180829060330", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "HAZIM IRSYAD BIN IBRAHIM", "ic": "180815060807", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MALIK ILMAN BIN MUHAMMAD MAUDUDI", "ic": "181119060621", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MALIKA MARISSA BINTI MOHAMAD KHAIZIR", "ic": "180710060720", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MARYAM MADEENA BINTI MOHD SAHIRIL", "ic": "180226060526", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MAULA MARITZA BINTI ROSMAN", "ic": "190208060302", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MELISSA MEDINA BINTI MOHD SHALWADI", "ic": "181110060510", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MOHAMAD DARWISY WILDAN BIN MOHD ROZALI", "ic": "180612011095", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MOHAMMAD AFIF NAUFAL BIN NOR ADILIEY ISRANI", "ic": "181006060393", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD AIREL ZAFAR BIN ROSMADI", "ic": "180509060577", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD ARIQ RAYYAN BIN ABDULLAH", "ic": "180308060669", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DARWISY NAFIZ BIN MUAZ", "ic": "180422060275", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DENIAL AMSYAR BIN MOHAMAD SOFI", "ic": "180120080633", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DENISH AMSYAR BIN MOHAMAD SOFI", "ic": "180120080641", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD IRFAN AATHIF BIN MOHD SYAFIQ", "ic": "180510060507", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD MIQDAD AZRAL BIN MUHAMMAD WAJHUDDIN", "ic": "180310060609", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD RAMADHAN AIMAN BIN AZHAR", "ic": "180608060783", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD WEESAM BIN MUHAMMAD SHAZZRII", "ic": "181123060229", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD ZAYYAN BIN ABDUL ZAHIR", "ic": "180512060033", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR AAFIYAH BINTI MOHD JAFARI", "ic": "180414060048", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR AFIAA NAJWA BINTI MOHD SHAHRUL NIZAM", "ic": "180920060438", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR ALISHA QAISARA BINTI KHAZARUDIN", "ic": "180226060382", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR ESHAL BINTI MOHD ALIF HAKIM", "ic": "180519010880", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR NAZIHAH SUMAYYAH BINTI AHMAD HAFIZI", "ic": "180309060468", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR RAISHA HANNANI BINTI MUHAMMAD NADZREEN", "ic": "181218060344", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "PUTERI NUR KHAIALEESA BINTI KHAIRUZZAMAN", "ic": "181009060460", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "SITI FAUZIAH BINTI MOHD RIZAL", "ic": "180403110580", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "TUAN FARIS RIFQI BIN TUAN IQBAL FARIQ", "ic": "180621060147", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "UZZAM HAQQANI BIN SOFFIAN", "ic": "181205060687", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "WAN DANISH HAYYAN BIN WAN SUHAIMI", "ic": "180507060151", "kelas": "4 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AAIRA NADEERA BINTI MOHD ALHASIB", "ic": "171128060042", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AHMAD MIRZA NAUFAL BIN RASIDI", "ic": "170504060173", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AISYA NURDAMIA BINTI MOHAMAD RIDZUAN", "ic": "120423060408", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ALEESYA MAISARAH BINTI MOHD AYEOB", "ic": "171220060328", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "FISKA HADINA BINTI MOHAMAD FIRDAUS", "ic": "171002080750", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "IRHAM IZZ ZAKWAN BIN NAZRI", "ic": "170330060279", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MATEEN HADIFF BIN MUHAMMAD HILMI", "ic": "171001060491", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MEGAT ZAYDAN ARYAN BIN MEGAT MOHAMAD ROSLAN", "ic": "170906060723", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MEGAT ZAYYAN ARFAN BIN MEGAT MOHAMAD ROSLAN", "ic": "170906060715", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD AIRIL DARWISH BIN MOHAMAD HAZARBUDIN", "ic": "170701060105", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DAENG MIKHAIL BIN DAENG ISMAIL", "ic": "170822110359", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD FIRAS BIN MOHAMAD FIRDAUS", "ic": "170409060327", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HAFIZ BIN MUHAMMAD ALI", "ic": "170214060837", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HARRAZ ZHARFAN BIN ZUHAIMI", "ic": "171219060291", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HUD FIRAS BIN MOHD IZUAN", "ic": "170802060593", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD MARWAN BIN MUHAMMAD KHUZIR", "ic": "170729060465", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD QHASIFF RAZQI BIN EDI HARYANI", "ic": "170123060145", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NIK MUHAMMAD RAHMATULLAH BIN NIK RAZMAN", "ic": "170722060091", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR AFRINA BINTI MOHD SHAHRIL", "ic": "171110060060", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR AIRA ZAHIRA BINTI ABDUL FATTAH", "ic": "170429060324", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR FATIN AMANI BINTI NORHISAM", "ic": "170803060106", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR KHAYLA HAZALIA BINTI MOHD HANIF", "ic": "171021060026", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR RAIQA ZAKHYRA BINTI MOHAMAD ZAKARIA", "ic": "170813060142", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NURUL SYUHADA' BINTI MUHAMMAD TAQIYUDDIN", "ic": "170517060770", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "PUTRI NUR INDAH BINTI SUHAIMI", "ic": "170526060238", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "QAISARA AFRINA BINTI MOHD HAFIS BUKHARI", "ic": "170329060108", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "SHARIFAH NUSAIBAH ZAHRA BINTI SAYID SALMAN MALIK", "ic": "170720011202", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "SITI HANNAH ADAWIYYAH BINTI ABDUL AHMAD DANI", "ic": "171014060458", "kelas": "5 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AAMAL HAFIZAH BINTI ABDURRAHMAN HILMIE", "ic": "160828060162", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AFEEYA FAIHA BINTI ASNAWIE", "ic": "160214060408", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AISYAH HUMAIRAH BINTI MOHD FAIZAL ANUAR", "ic": "161211060140", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ALISHA SHAFIYYAH BINTI SOFFIAN", "ic": "160317060240", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ALISHBA AISYAH LAI BINTI MOHD NASRULLAH", "ic": "160914140142", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ALIY NAQIUDDIN BIN MOHD AMIRUL IHSAN", "ic": "160122060427", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ALZAMAKHSYARI HASSAN BIN NOR ALKAMARUL", "ic": "160406060357", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ANEESA NASUHA BINTI ABD AZIZ", "ic": "160604060294", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ARVIENA BINTI ABDULLAH", "ic": "160805060530", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AUNI HUMAIRAH BINTI ABDUL RAHIM", "ic": "161110060846", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "AYRA IZZARYN BINTI AHMAD ZAKI", "ic": "161125060224", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "ELEANOUR KHADEEJA BINTI HASBULLAH", "ic": "160801060402", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "FATIN NUR HUSNA BINTI MOHD ASRULIZAM", "ic": "160227060044", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "HAURA ELAIRA BINTI FAID HAMZI", "ic": "160713060824", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MOHAMAD FAWWAZ AL FATEH BIN MOHD SUKRI", "ic": "160613060771", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD ADAM HAZIQ BIN MOHD ASYRAF", "ic": "160304060233", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD AHNAF WAFIQ BIN AZIAN", "ic": "160715060377", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD AZROY RAYYAN PUTRA BIN MOHD AZLAN", "ic": "160213060887", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD DANISH LUZMAN BIN RAZIMAN", "ic": "161207060025", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD FIRAS DARWISY BIN AFRIZAL", "ic": "160903060251", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD FIRAS IMTIYAZ BIN MOHD ALIF HAKIM", "ic": "160208060049", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HAFIQZUL", "ic": "", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HARIZ SAFWAN BIN MOHD HAFENDI", "ic": "161211060263", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD HARRAZ HAZIQ BIN ISA", "ic": "160404110365", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD KHALIF NAUFAL BIN MUHAMMAD KASYIDI HAKIM", "ic": "161110060379", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD UKASYAH AUFA BIN UBAIDILLAH", "ic": "160323060335", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUHAMMAD YUSUFF HARITH BIN AHMAD YASIN", "ic": "160206060475", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "MUSTAFA ALFATEH BIN MUHAMMAD WAJHUDDIN", "ic": "160330060413", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR ASSYIFATU HAIFA BINTI ALUWI", "ic": "161207060084", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR AYRA NAIFA BINTI MOHAMAD SHAFIQ", "ic": "161005060430", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "NUR SHAKIRA QAISARA BINTI MOHD SHAZWAN", "ic": "161229060210", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "PUTERI NUR KHAISOFIA BINTI KHAIRUZZAMAN", "ic": "161113060446", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}, {"nama": "RABIYATUL ARISSA BINTI ABDUL ROSMADI", "ic": "160930080282", "kelas": "6 TAQWA", "marks": ["TH", "TH", "TH", "TH", "TH", "TH", "TH"]}] }]
+    };
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(MASTER_EXAM_KEY) || 'null');
+        if (s && s.school && Array.isArray(s.exams)) state = s;
+      } catch (e) {}
+      renderHeader();
+    }
+    function saveState() {
+      localStorage.setItem(MASTER_EXAM_KEY, JSON.stringify(state));
+      renderHeader();
+    }
+    function renderHeader() {
+      const sc = state.school;
+      document.getElementById('hdr-name').textContent = sc.name || 'SAR AL-UBUDIAH AL-JARIAH TAMAN GURU';
+      document.getElementById('hdr-jawi').textContent = sc.jawi || 'سكوله اݢام رعيه العبوديه الجاريه تامن ݢورو كوانتن';
+      document.getElementById('hdr-addr').textContent = sc.addr || 'TAMAN GURU, 25150 KUANTAN, PAHANG';
+      document.getElementById('hdr-code').textContent = 'KOD SEKOLAH: ' + (sc.code || '—');
+      document.getElementById('hdr-upkk').textContent = 'KOD PUSAT UPKK: ' + (sc.upkk || '—');
+      const sel = document.getElementById('exam-select');
+      sel.innerHTML = state.exams.map(e => `<option value="${e.id}">${e.title} (${e.students.length} Murid)</option>`).join('');
+      const total = state.exams.reduce((a,b)=>a+(b.students?.length||0),0);
+      document.getElementById('record-count').textContent = `${total} Rekod Murid`;
+    }
+    function openTeacherAuth() {
+      document.getElementById('teacher-panel').classList.remove('hidden');
+      document.getElementById('pin-gate').classList.remove('hidden');
+      document.getElementById('teacher-tools').classList.add('hidden');
+    }
+    function closeTeacherPanel() { document.getElementById('teacher-panel').classList.add('hidden'); }
+    const STORAGE_KEY_AUTH = 'kafa_master_auth_v1';
+    function getAuthConfig() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_AUTH) || 'null');
+        if (raw && raw.teacherPin && raw.specialCode) return raw;
+      } catch (e) {}
+      return { teacherPin: DEFAULT_PIN, specialCode: '0707' };
+    }
+    function saveAuthConfig(teacherPin, specialCode) {
+      localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify({ teacherPin, specialCode }));
+    }
+    function verifyPin() {
+      const p = document.getElementById('pin-input').value.trim();
+      const auth = getAuthConfig();
+      if (p === auth.teacherPin || p === auth.specialCode) {
+        document.getElementById('pin-gate').classList.add('hidden');
+        document.getElementById('teacher-tools').classList.remove('hidden');
+        cfg-name.value = state.school.name; cfg-jawi.value = state.school.jawi; cfg-addr.value = state.school.addr;
+        cfg-code.value = state.school.code; cfg-upkk.value = state.school.upkk; cfg-cloud.value = state.school.cloudUrl || '';
+        const auth = getAuthConfig();
+        document.getElementById('cfg-teacher-pin').value = auth.teacherPin;
+        document.getElementById('cfg-special-code').value = auth.specialCode;
+      } else { alert('Kata laluan tidak sah.'); }
+    }
+    function saveSchoolConfig() {
+      state.school = {
+        name: document.getElementById('cfg-name').value.trim() || 'SAR AL-UBUDIAH AL-JARIAH TAMAN GURU',
+        jawi: document.getElementById('cfg-jawi').value.trim() || 'سكوله اݢام رعيه العبوديه الجاريه تامن ݢورو كوانتن',
+        addr: document.getElementById('cfg-addr').value.trim() || 'TAMAN GURU, 25150 KUANTAN, PAHANG',
+        code: document.getElementById('cfg-code').value.trim() || '—',
+        upkk: document.getElementById('cfg-upkk').value.trim() || '—',
+        cloudUrl: document.getElementById('cfg-cloud').value.trim()
+      };
+      const newPin = (document.getElementById('cfg-teacher-pin')?.value || '').trim();
+      const newSpecial = (document.getElementById('cfg-special-code')?.value || '').trim();
+      const curAuth = getAuthConfig();
+      const finalPin = newPin || curAuth.teacherPin;
+      const finalSpecial = newSpecial || curAuth.specialCode;
+      saveAuthConfig(finalPin, finalSpecial);
+      try { localStorage.setItem('kafa_master_special_code_v1', finalSpecial); } catch (e) {}
+      saveState();
+      alert('Maklumat sekolah & kata laluan selaras disimpan.');
+    }
+    function importCsv() {
+      const lines = (document.getElementById('csv-input').value || '').trim().split(/
+?
+/).filter(Boolean);
+      const ex = state.exams[0];
+      lines.forEach(line => {
+        const cols = line.split(',').map(x=>x.trim());
+        if (cols.length < 3) return;
+        const nama = cols[0].toUpperCase();
+        const ic = cols[1].replace(/[^0-9]/g,'');
+        const kelas = (cols[2]||'').toUpperCase();
+        const marks = SUBJECTS.map((_,i)=>cols[3+i]||'TH');
+        const idx = ex.students.findIndex(s=>s.ic===ic);
+        const rec = { nama, ic, kelas, marks };
+        if (idx>=0) ex.students[idx]=rec; else ex.students.push(rec);
+      });
+      saveState();
+      alert(`Berjaya import ${lines.length} baris.`);
+    }
+    function gradeOf(v) {
+      if (String(v).toUpperCase()==='TH' || v==='') return 'TH';
+      const n = Number(v);
+      if (n>=80) return 'A'; if (n>=60) return 'B'; if (n>=40) return 'C'; return 'D';
+    }
+    function handleParentSearch(e) {
+      e.preventDefault();
+      const ic = document.getElementById('ic-input').value.replace(/[^0-9]/g,'');
+      const examId = document.getElementById('exam-select').value;
+      const ex = state.exams.find(x=>x.id===examId) || state.exams[0];
+      const stu = (ex.students||[]).find(s=>s.ic===ic);
+      if (!stu) { alert('Rekod tidak ditemui.'); return; }
+      document.getElementById('slip-box').classList.remove('hidden');
+      document.getElementById('slip-name').textContent = stu.nama;
+      document.getElementById('slip-meta').textContent = `No. KP: ${stu.ic} • Kelas: ${stu.kelas} • ${ex.title}`;
+      let sum = 0, cnt = 0;
+      document.getElementById('slip-rows').innerHTML = SUBJECTS.map((sub,i)=>{
+        const m = stu.marks[i] ?? 'TH';
+        if (m !== 'TH' && !Number.isNaN(Number(m))) { sum += Number(m); cnt++; }
+        return `<tr><td class="border p-2 font-semibold">${sub}</td><td class="border p-2 text-center font-bold">${m}</td><td class="border p-2 text-center font-extrabold">${gradeOf(m)}</td></tr>`;
+      }).join('');
+      const max = SUBJECTS.length * 100;
+      const pct = cnt ? ((sum/max)*100).toFixed(2) : '0.00';
+      document.getElementById('slip-total').textContent = `Jumlah: ${sum}/${max}`;
+      document.getElementById('slip-pct').textContent = `Peratus: ${pct}%`;
+    }
+    loadState();
+  </script>
+</body>
+</html>

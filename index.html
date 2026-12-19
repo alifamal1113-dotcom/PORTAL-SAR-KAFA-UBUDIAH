@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#063b2c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Master Portal Digital KAFA</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --blue-dark: #063b2c;
+      --blue-main: #0f6b52;
+      --blue-light: #1a8f6f;
+      --gold: #c87d4b;
+      --gold-soft: #f0b68a;
+      --bg: #eef6f3;
+      --text: #10243e;
+      --muted: #4c627d;
+      --border: #d5e0ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+    }
+
+    /* Banner Penuh Atas */
+    .portal-header {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-main) 55%, var(--blue-light) 100%);
+      color: #ffffff;
+      padding: 22px 18px 24px;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(11, 45, 92, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      text-align: center;
+    }
+
+    /* Logo dibesarkan dan selaras */
+    .logo-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 6px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .jawi-title {
+      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-soft);
+      direction: rtl;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .school-title {
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px auto 6px;
+      width: 100%;
+      max-width: 280px;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .address {
+      font-size: 0.86rem;
+      color: #e6eef8;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-soft);
+      background: rgba(11, 45, 92, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Kandungan Utama Menyeluruh */
+    .main-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 24px auto 28px;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .portal-panel {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(11, 45, 92, 0.1);
+      border: 1px solid var(--border);
+    }
+
+    .section-bar {
+      background: var(--blue-dark);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.3px;
+    }
+
+    .portal-body {
+      padding: 22px 20px 24px;
+    }
+
+    /* Susunan 3 butang sebaris & tersusun */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-decoration: none;
+      background: #f6f9fd;
+      border: 1.5px solid #d5e2f2;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-btn:hover,
+    .menu-btn:active {
+      transform: translateY(-2px);
+      border-color: var(--blue-main);
+      box-shadow: 0 8px 20px rgba(15, 76, 154, 0.14);
+      background: #ffffff;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--blue-dark);
+      line-height: 1.3;
+    }
+
+    .arrow {
+      margin-left: auto;
+      color: var(--blue-main);
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    /* Jadual Maklumat Rasmi & Kelas/Guru */
+    .info-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .table-wrap:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: linear-gradient(90deg, var(--blue-dark), var(--blue-main));
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-top: 1px solid #e6edf5;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fbff;
+    }
+
+    tbody td.label-col {
+      font-weight: 600;
+      color: #1f3552;
+      width: 42%;
+    }
+
+    tbody td.val-col {
+      color: #0b223d;
+      font-weight: 500;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.78rem;
+      color: #6b7f96;
+    }
+
+    /* Responsif Telefon & Tablet */
+    @media (max-width: 860px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .logo-wrap {
+        width: 88px;
+        height: 88px;
+      }
+
+      .logo-row-mobile {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        margin-bottom: 4px;
+      }
+
+      .header-logo-left,
+      .header-logo-right {
+        display: none;
+      }
+
+      .menu-btn {
+        padding: 16px 14px;
+      }
+
+      tbody td.label-col {
+        width: 46%;
+      }
+    }
+
+    @media (min-width: 721px) {
+      .logo-row-mobile {
+        display: none;
+      }
+    }
+  
+    .edit-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edit-btn, .reset-btn {
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .edit-btn {
+      background: var(--gold);
+      color: var(--blue-dark);
+    }
+
+    .edit-btn.active {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    body.edit-mode [data-edit] {
+      outline: 2px dashed var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+    }
+
+    .edit-note {
+      display: none;
+      background: #fff8db;
+      border: 1px solid var(--gold);
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    body.edit-mode .edit-note {
+      display: block;
+    }
+
+  
+    .lock-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 45, 92, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .auth-modal.open {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+    }
+
+    .auth-head {
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .auth-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .auth-body {
+      padding: 16px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: var(--blue-main);
+    }
+
+    .auth-err {
+      color: #b42318;
+      font-size: 0.78rem;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+  
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .portal-header {
+      padding-top: max(18px, env(safe-area-inset-top));
+    }
+
+    .main-container,
+    .portal-panel,
+    .portal-body,
+    .table-wrap,
+    table {
+      max-width: 100%;
+    }
+
+    .menu-btn {
+      min-height: 60px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(15, 76, 154, 0.14);
+    }
+
+    .edit-btn, .reset-btn, .lock-btn {
+      min-height: 36px;
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 600px) {
+      .portal-header {
+        padding: 16px 12px 18px;
+        border-bottom-width: 4px;
+      }
+
+      .logo-wrap {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        padding: 4px;
+      }
+
+      .logo-row-mobile {
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .jawi-title {
+        font-size: 1.35rem;
+        line-height: 1.35;
+      }
+
+      .school-title {
+        font-size: 0.96rem;
+      }
+
+      .address {
+        font-size: 0.78rem;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+      }
+
+      .pill-title {
+        font-size: 0.72rem;
+        padding: 5px 14px;
+      }
+
+      .main-container {
+        margin: 12px auto 16px;
+        padding: 0 10px;
+        gap: 14px;
+      }
+
+      .portal-panel {
+        border-radius: 14px;
+      }
+
+      .section-bar {
+        padding: 11px 12px;
+        font-size: 0.78rem;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .portal-body {
+        padding: 12px 10px 14px;
+      }
+
+      .menu-btn {
+        padding: 13px 12px;
+        gap: 11px;
+        border-radius: 12px;
+      }
+
+      .icon-box {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+        border-radius: 11px;
+      }
+
+      .btn-text strong {
+        font-size: 0.92rem;
+      }
+
+      table {
+        font-size: 0.79rem;
+      }
+
+      thead th,
+      tbody td {
+        padding: 8px 9px;
+      }
+
+      tbody td.label-col {
+        width: 44%;
+        word-break: break-word;
+      }
+
+      tbody td.val-col {
+        word-break: break-word;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="logo-wrap header-logo-left">
+        <img src="logo.png" alt="Logo Sekolah KAFA" onerror="this.parentElement.style.visibility='hidden'" />
+      </div>
+
+      <div class="header-center">
+        <div class="logo-row-mobile">
+          <div class="logo-wrap">
+            <img src="logo.png" alt="Logo Sekolah KAFA" onerror="this.parentElement.style.display='none'" />
+          </div>
+          <div class="logo-wrap">
+            <img src="logo-jakim.png" alt="Lencana Agensi / JAKIM" onerror="this.parentElement.style.display='none'" />
+          </div>
+        </div>
+
+        <div class="jawi-title" data-edit="jawi_title">سكوله اݢام رعيه العبوديه الجاريه تامن ݢورو كوانتن</div>
+        <div class="school-title" data-edit="school_title">SAR AL-UBUDIAH AL-JARIAH TAMAN GURU</div>
+        <div class="divider">★</div>
+        <p class="address" data-edit="address">TAMAN GURU, 25150 KUANTAN, PAHANG</p>
+
+        <div class="badges">
+          <span class="badge" data-edit="badge_kod">KOD SEKOLAH: CYQ4009</span>
+          <span class="badge" data-edit="badge_upkk">KOD PUSAT UPKK: CYQ4009</span>
+        </div>
+
+        <div class="pill-title" data-edit="pill_title">PORTAL RASMI DIGITAL KAFA</div>
+      </div>
+
+      <div class="logo-wrap header-logo-right">
+        <img src="logo-jakim.png" alt="Lencana Agensi / JAKIM" onerror="this.parentElement.style.visibility='hidden'" />
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Panel Menu 3 Sistem -->
+    <div class="portal-panel">
+      <div class="section-bar">
+        <span data-edit="section_menu">PILIHAN SISTEM BERSEPADU</span>
+        <div class="edit-toolbar" id="editToolbar" style="display:none;">
+          <button type="button" class="edit-btn" id="editToggleBtn" onclick="toggleEditMode()">✎ Edit Muka Depan</button>
+          <button type="button" class="reset-btn" id="resetEditBtn" onclick="resetEdits()" style="display:none;">↺ Reset</button>
+          <button type="button" class="lock-btn" onclick="lockSpecialAccess()">🔒 Kunci</button>
+        </div>
+      </div>
+
+      <section class="portal-body">
+                <div class="edit-note">
+          Mod Edit Aktif: Klik mana-mana teks atau tajuk butang untuk ubah. Perubahan disimpan automatik pada pelayar ini.
+        </div>
+        <div class="menu-grid">
+          <a class="menu-btn" href="master-yuran-kafa.html" data-link-key="link_yuran" target="_blank" rel="noopener">
+            <div class="icon-box">💳</div>
+            <div class="btn-text">
+              <strong data-edit="btn_yuran">SEMAKAN YURAN</strong>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+
+          <a class="menu-btn" href="master-kehadiran-kafa.html" data-link-key="link_kehadiran" target="_blank" rel="noopener">
+            <div class="icon-box">📋</div>
+            <div class="btn-text">
+              <strong data-edit="btn_kehadiran">KEHADIRAN GURU &amp; MURID</strong>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+
+          <a class="menu-btn" href="master-exam-kafa.html" data-link-key="link_exam" target="_blank" rel="noopener">
+            <div class="icon-box">🎓</div>
+            <div class="btn-text">
+              <strong data-edit="btn_exam">SEMAKAN EXAM</strong>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Panel Latar Belakang & Maklumat Rasmi Sekolah -->
+    <div class="portal-panel">
+      <div class="section-bar">
+        <span data-edit="section_info">LATAR BELAKANG &amp; MAKLUMAT RASMI SEKOLAH</span>
+        <span data-edit="session_year">SESI 2027</span>
+      </div>
+
+      <section class="portal-body">
+        <div class="info-section-title" data-edit="info_title_1">1. MAKLUMAT RASMI SEKOLAH KAFA</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-edit="th_perkara">PERKARA</th>
+                <th data-edit="th_maklumat">MAKLUMAT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-col" data-edit="lbl_0">Kod KAFA JAKIM</td>
+                <td class="val-col" data-edit="tbl_0">CYQ4009</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_1">Status Pendaftaran</td>
+                <td class="val-col" data-edit="tbl_1">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_2">Tarikh Diluluskan Pendaftaran</td>
+                <td class="val-col" data-edit="tbl_2">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_3">Status KAFA</td>
+                <td class="val-col" data-edit="tbl_3">KAFA</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_4">Nama Lokasi</td>
+                <td class="val-col" data-edit="tbl_4">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_5">Alamat</td>
+                <td class="val-col" data-edit="tbl_5">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_6">Kawasan Parlimen</td>
+                <td class="val-col" data-edit="tbl_6">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_7">Kawasan DUN</td>
+                <td class="val-col" data-edit="tbl_7">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_8">Nama Guru Besar</td>
+                <td class="val-col" data-edit="tbl_8">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_9">No. Telefon</td>
+                <td class="val-col" data-edit="tbl_9">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_10">Alamat E-mel</td>
+                <td class="val-col" data-edit="tbl_10">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_11">Jenis Premis</td>
+                <td class="val-col" data-edit="tbl_11">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_12">Sesi Pembelajaran</td>
+                <td class="val-col" data-edit="tbl_12">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_13">Kekerapan Kelas</td>
+                <td class="val-col" data-edit="tbl_13">—</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_14">Pusat Peperiksaan / Kod UPKK</td>
+                <td class="val-col" data-edit="tbl_14">CYQ4009</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-section-title" data-edit="info_title_2">2. MAKLUMAT KELAS &amp; GURU KAFA</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-edit="th_perkara_2">PERKARA</th>
+                <th class="text-right" data-edit="th_bilangan">BILANGAN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label-col" data-edit="lbl_15">Jumlah Kelas</td>
+                <td class="val-col text-right" data-edit="tbl_15">3 Kelas</td>
+              </tr>
+              <tr>
+                <td class="label-col" data-edit="lbl_16">Guru</td>
+                <td class="val-col text-right" data-edit="tbl_16">5 Orang Guru KAFA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <p class="footer" data-edit="footer">© 2027 Portal Digital KAFA • Hab Digital</p>
+
+  <div id="specialAuthModal" class="auth-modal" role="dialog" aria-modal="true" aria-label="Akses Khas">
+    <div class="auth-card">
+      <div class="auth-head">
+        <span>Akses Khas</span>
+        <button type="button" class="auth-close" onclick="closeSpecialAuth()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="auth-body">
+        <input type="password" id="specialCodeInput" class="auth-input" placeholder="Kod akses khas..." onkeydown="if(event.key==='Enter') verifySpecialCode()" />
+        <div id="specialAuthErr" class="auth-err"></div>
+        <button type="button" class="auth-submit" onclick="verifySpecialCode()">Sahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kafa_master_portal_v1";
+    const AUTH_SESSION_KEY = "kafa_master_special_unlocked";
+    const SPECIAL_CODE = "1234";
+    let isEditing = false;
+    let tapCount = 0;
+    let tapTimer = null;
+
+    function isSpecialUnlocked() {
+      return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
+    }
+
+    function syncToolbarVisibility() {
+      const toolbar = document.getElementById("editToolbar");
+      if (toolbar) {
+        toolbar.style.display = isSpecialUnlocked() ? "flex" : "none";
+      }
+      if (!isSpecialUnlocked() && isEditing) {
+        isEditing = false;
+        document.body.classList.remove("edit-mode");
+        document.querySelectorAll("[data-edit]").forEach((el) => {
+          el.setAttribute("contenteditable", "false");
+        });
+      }
+    }
+
+    function openSpecialAuth() {
+      const modal = document.getElementById("specialAuthModal");
+      const input = document.getElementById("specialCodeInput");
+      const err = document.getElementById("specialAuthErr");
+      err.textContent = "";
+      input.value = "";
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeSpecialAuth() {
+      document.getElementById("specialAuthModal").classList.remove("open");
+    }
+
+    function verifySpecialCode() {
+      const code = document.getElementById("specialCodeInput").value.trim();
+      const err = document.getElementById("specialAuthErr");
+      if (code === SPECIAL_CODE) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+        closeSpecialAuth();
+        syncToolbarVisibility();
+      } else {
+        err.textContent = "Kod tidak sah.";
+      }
+    }
+
+    function lockSpecialAccess() {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      isEditing = false;
+      document.body.classList.remove("edit-mode");
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        el.setAttribute("contenteditable", "false");
+      });
+      const btn = document.getElementById("editToggleBtn");
+      const resetBtn = document.getElementById("resetEditBtn");
+      if (btn) {
+        btn.textContent = "✎ Edit Muka Depan";
+        btn.classList.remove("active");
+      }
+      if (resetBtn) resetBtn.style.display = "none";
+      syncToolbarVisibility();
+    }
+
+    function loadEdits() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        document.querySelectorAll("[data-edit]").forEach((el) => {
+          const key = el.getAttribute("data-edit");
+          if (Object.prototype.hasOwnProperty.call(saved, key)) {
+            el.textContent = saved[key];
+          }
+        });
+      } catch (e) {}
+    }
+
+    function saveEdits() {
+      const data = {};
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        data[el.getAttribute("data-edit")] = el.textContent.trim();
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function toggleEditMode() {
+      if (!isSpecialUnlocked()) {
+        openSpecialAuth();
+        return;
+      }
+      isEditing = !isEditing;
+      document.body.classList.toggle("edit-mode", isEditing);
+
+      const btn = document.getElementById("editToggleBtn");
+      const resetBtn = document.getElementById("resetEditBtn");
+
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        el.setAttribute("contenteditable", isEditing ? "true" : "false");
+      });
+
+      if (isEditing) {
+        btn.textContent = "✓ Simpan & Selesai";
+        btn.classList.add("active");
+        resetBtn.style.display = "inline-block";
+      } else {
+        saveEdits();
+        btn.textContent = "✎ Edit Muka Depan";
+        btn.classList.remove("active");
+      }
+    }
+
+    function resetEdits() {
+      if (!isSpecialUnlocked()) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        openSpecialAuth();
+      }
+    });
+
+    // Ketuk 5 kali pada footer untuk akses khas pada telefon/tablet
+    document.querySelector(".footer").addEventListener("click", () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openSpecialAuth();
+      }
+    });
+
+    document.getElementById("specialAuthModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeSpecialAuth();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!isEditing) return;
+      const link = e.target.closest("a.menu-btn");
+      if (link) e.preventDefault();
+    });
+
+    document.addEventListener("input", (e) => {
+      if (!isEditing || !isSpecialUnlocked()) return;
+      if (e.target.closest("[data-edit]")) {
+        saveEdits();
+      }
+    });
+
+    loadEdits();
+    syncToolbarVisibility();
+  </script>
+</body>
+</html>

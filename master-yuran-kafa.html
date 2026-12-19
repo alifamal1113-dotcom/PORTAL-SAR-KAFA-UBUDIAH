@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#063b2c" />
+  <title>Sistem Semakan Yuran &amp; Harga Buku — SAR Al-Ubudiah Al-Jariah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #eef6f3; }
+    .islamic-pattern {
+      background: linear-gradient(135deg, #063b2c 0%, #0f6b52 55%, #1a8f6f 100%);
+      border-bottom: 3px solid #c87d4b;
+    }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+  <header class="islamic-pattern text-white shadow-lg px-4 py-5 text-center">
+    <div class="max-w-5xl mx-auto space-y-2">
+      <div class="flex flex-wrap justify-between items-center gap-2 text-xs no-print">
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-[#f0b68a]/40 text-[#f0b68a] font-semibold">Sesi 2027 • SAR AL-UBUDIAH AL-JARIAH TAMAN GURU</span>
+        <button type="button" onclick="openTeacherLogin()" class="px-3.5 py-1.5 rounded-lg bg-[#c87d4b] hover:bg-[#f0b68a] text-[#063b2c] font-bold cursor-pointer">
+          Akses Khas Guru
+        </button>
+      </div>
+      <div class="flex justify-center gap-3 pt-1">
+        <img src="logo.png" alt="Logo Sekolah" onerror="this.style.display='none'" class="w-16 h-16 rounded-full bg-white p-1 border-2 border-[#c87d4b] object-contain" />
+        <img src="logo-jakim.png" alt="Lencana JAKIM" onerror="this.style.display='none'" class="w-16 h-16 rounded-full bg-white p-1 border-2 border-[#c87d4b] object-contain" />
+      </div>
+      <p class="text-2xl font-bold text-[#f0b68a]" style="font-family:'Noto Naskh Arabic',serif;" dir="rtl">سكوله اݢام رعيه العبوديه الجاريه تامن ݢورو كوانتن</p>
+      <h1 class="text-lg sm:text-2xl font-extrabold uppercase tracking-wide">SAR AL-UBUDIAH AL-JARIAH TAMAN GURU</h1>
+      <p class="text-xs text-[#fdf2ea]">LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG • Tel: 014-8229441 / 019-9509137 • Ketua Guru: USTAZAH ASANAH BINTI MOHAMED RASHID</p>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
+    <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm max-w-2xl mx-auto space-y-4">
+      <div class="text-center space-y-1">
+        <h2 class="text-lg font-extrabold text-slate-900">Semakan Yuran &amp; Harga Buku KAFA</h2>
+        <p class="text-xs text-slate-500">Masukkan No. Kad Pengenalan / MyKid murid untuk menyemak status yuran (Tahun 2–5).</p>
+      </div>
+      <form onsubmit="handleParentLookup(event)" class="flex flex-col sm:flex-row gap-2">
+        <input id="parent-ic" type="text" inputmode="numeric" required placeholder="Contoh: 190323060893" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0f6b52] hover:bg-[#1a8f6f] text-white text-sm font-bold cursor-pointer">Semak Yuran</button>
+      </form>
+      <div id="parent-result" class="hidden pt-3 border-t border-slate-100 text-sm"></div>
+    </section>
+
+    <section id="sec-teacher" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="showTab('murid')" class="px-3 py-1.5 rounded-lg bg-[#0f6b52] text-[#f0b68a] text-xs font-bold cursor-pointer">Murid &amp; Bayaran (<span id="stu-cnt">0</span>)</button>
+          <button type="button" onclick="showTab('yuran')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">Jadual Yuran 2027</button>
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold cursor-pointer">Cetak</button>
+        </div>
+        <button type="button" onclick="logoutTeacher()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Keluar Mod Guru</button>
+      </div>
+
+      <div id="tab-murid" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-slate-900">Senarai Murid (Tahun Dinaikkan +1)</h3>
+          <select id="filter-cls" onchange="renderStudents()" class="px-3 py-1.5 border rounded-lg text-xs font-bold bg-white">
+            <option value="ALL">Semua Kelas</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#063b2c] text-white">
+                <th class="border p-2">Bil</th>
+                <th class="border p-2">Nama Murid</th>
+                <th class="border p-2">No. KP</th>
+                <th class="border p-2">Kelas</th>
+                <th class="border p-2">Guru Kelas</th>
+                <th class="border p-2 text-right">Diterima (RM)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-murid"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-yuran" class="hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Jadual Yuran &amp; Harga Buku 2027</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#063b2c] text-white">
+                <th class="border p-2">Jenis Bayaran</th>
+                <th class="border p-2 text-right">Thn 1</th>
+                <th class="border p-2 text-right">Thn 2</th>
+                <th class="border p-2 text-right">Thn 3</th>
+                <th class="border p-2 text-right">Thn 4</th>
+                <th class="border p-2 text-right">Thn 5</th>
+                              </tr>
+            </thead>
+            <tbody id="tbody-fees"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-login" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full overflow-hidden">
+      <div class="bg-[#063b2c] text-white px-5 py-3 flex justify-between items-center font-bold text-sm">
+        <span>Akses Khas Guru</span>
+        <button type="button" onclick="closeTeacherLogin()" class="text-white text-lg cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="verifyTeacher(event)" class="p-5 space-y-3 text-xs">
+        <input id="login-pin" type="password" required placeholder="Masukkan kata laluan guru..." class="w-full px-3 py-2.5 border rounded-xl text-sm font-bold text-center" />
+        <p id="login-err" class="hidden text-rose-600 font-semibold text-center">Kata laluan tidak sah.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0f6b52] text-white font-bold text-sm cursor-pointer">Log Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PIN = 'kafa2027';
+    const SPECIAL_CODE = '0707';
+    const STUDENTS = [{"id": "S1", "name": "ABU NAQIB BIN MOHD AMIRUL IHSAN", "ic": "190323060893", "phone": "0139321289", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S2", "name": "ADRIANA ARISSA AYODELE BINTI ABDULLAH", "ic": "190527060676", "phone": "01164510422", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S3", "name": "AHMAD ISA BIN YAHYA", "ic": "190313060363", "phone": "01110514482", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S4", "name": "AHSANUL HILMAN BIN ABDURRAHMAN HILMIE", "ic": "190403060527", "phone": "0148229441", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S5", "name": "ARISHA HUMAIRA BINTI MUHAMMAD MUNZIR", "ic": "190714060460", "phone": "0182060626", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S6", "name": "AULIA FAREEHA BINTI MUHAMMAD AMIRUL", "ic": "191217060026", "phone": "01123016578", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S7", "name": "CHE NUR ANARA SYAKILLA BINTI CHE MOHD ABIDIN", "ic": "190408060120", "phone": "01169554155", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S8", "name": "DARWISHAH SAFIYA BINTI MUHAMMAD ASYRAF", "ic": "191212060246", "phone": "0179338706", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S9", "name": "FUDHAIL IYADH BIN MOHAMAD FIRDAUDS", "ic": "200101080297", "phone": "0149094604", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S10", "name": "MOHAMAD ARYAN DANISH BIN MOHAMAD HAZARBUDIN", "ic": "191227060265", "phone": "0175569593", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S11", "name": "MOHAMAD ILMAN HAKEEM BIN ABD AZIZ", "ic": "190406102753", "phone": "0137788391", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S12", "name": "MOHAMMAD AMMAR QUSYAIRI BIN MOHD SUHAIRI", "ic": "190122060117", "phone": "0143197749", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S13", "name": "MUHAMMAD AQIL RIFQI BIN MOHD AIZUDDIN", "ic": "190630060359", "phone": "01159610343", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S14", "name": "MUHAMMAD ARIQ MATEEN BIN MOHD ZUL AIDIL", "ic": "190314060453", "phone": "0179806787", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S15", "name": "MUHAMMAD AYDEN BIN HABIL HAFIDZ", "ic": "190724060755", "phone": "0199105929", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S16", "name": "MUHAMMAD DAIYAN ZUFAR BIN MOHD FAQRULLAH", "ic": "201029060105", "phone": "0134508384", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S17", "name": "MUHAMMAD DANISH ZIQRI BIN MOHD FAQRULLAH", "ic": "190509060197", "phone": "0134503384", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S18", "name": "MUHAMMAD FAHRI BIN MOHAMAD FIRDAUS", "ic": "190925060065", "phone": "0148032209", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S19", "name": "MUHAMMAD HAFIY DAARIS BIN MUHAMMAD SAFWAN", "ic": "190510060039", "phone": "0199093505", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S20", "name": "MUHAMMAD NADIEN NIZAM BIN MUHAMMAD MUIZZ", "ic": "191030060819", "phone": "01126967053", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S21", "name": "NUR ANEESA AQILAH BINTI AZIAN", "ic": "191024060230", "phone": "0199006977", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S22", "name": "NUR FALISYA SAFIYYAH BINTI ABDUL FATTAH", "ic": "190823060486", "phone": "0132113459", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S23", "name": "NUR RAISHA NELYDIA BINTI MUHAMMAD NAZMI", "ic": "190617060418", "phone": "01163696113", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S24", "name": "NURUL HANA BINTI MUHAMMAD ALI", "ic": "190507060054", "phone": "0199938832", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S25", "name": "NURUL INARA FALISHA BINTI MOHD IZUAN", "ic": "190519060692", "phone": "0169203393", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S26", "name": "PUTERI NUR AYRA MIKAYLA BINTI MOHD AZLAN", "ic": "191113060750", "phone": "01124000474", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S27", "name": "RAUDHAH AMEERA BINTI ABD ROSMADI", "ic": "190508080540", "phone": "0177263036", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S28", "name": "SARAH ARISSA BINTI ABDUL MUHAIMIN", "ic": "190207060482", "phone": "01123093530", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S29", "name": "SHARIFAH SAFIYYAH KHAULAH BINTI SAYID SALMAN", "ic": "191203060324", "phone": "0169541462", "year": 3, "cls": "3 TAQWA", "paid": 0.0, "teacher": "ASANAH BINTI MOHAMMED RASHID"}, {"id": "S30", "name": "AAIRA NAFEESA BINTI ZAIDI", "ic": "180220060410", "phone": "0178227472", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S31", "name": "ABDUL RAUF BIN ABDUL AZIZ", "ic": "180815110069", "phone": "0189096983", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S32", "name": "ANGGUN MARISSA BINTI ABDUL MUHAIMIN", "ic": "181220060036", "phone": "0133532553", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S33", "name": "AUNI AAFIYAH BINTI AHMAD NAUFAL", "ic": "180729060480", "phone": "0148182081", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S34", "name": "DHIYA HUMAIRA MIKAYLA BIN AFRIZAL", "ic": "181119060680", "phone": "01131214171", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S35", "name": "HAURA AMEENA BINTI HASBULLAH", "ic": "180829060330", "phone": "0169305675", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S36", "name": "HAZIM IRSYAD BIN IBRAHIM", "ic": "180815060807", "phone": "0199298343", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S37", "name": "MALIK ILMAN BIN MUHAMMAD MAUDUDI", "ic": "181119060621", "phone": "0148130106", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S38", "name": "MALIKA MARISSA BINTI MOHAMAD KHAIZIR", "ic": "180710060720", "phone": "01110021525", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S39", "name": "MARYAM MADEENA BINTI MOHD SAHIRIL", "ic": "180226060526", "phone": "01118574041", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S40", "name": "MAULA MARITZA BINTI ROSMAN", "ic": "190208060302", "phone": "0129687590", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S41", "name": "MELISSA MEDINA BINTI MOHD SHALWADI", "ic": "181110060510", "phone": "0199692682", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S42", "name": "MOHAMAD DARWISY WILDAN BIN MOHD ROZALI", "ic": "180612011095", "phone": "01125605870", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S43", "name": "MOHAMMAD AFIF NAUFAL BIN NOR ADILIEY ISRANI", "ic": "181006060393", "phone": "01110104290", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S44", "name": "MUHAMMAD AIREL ZAFAR BIN ROSMADI", "ic": "180509060577", "phone": "01119900377", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S45", "name": "MUHAMMAD ARIQ RAYYAN BIN ABDULLAH", "ic": "180308060669", "phone": "0122244837", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S46", "name": "MUHAMMAD DARWISY NAFIZ BIN MUAZ", "ic": "180422060275", "phone": "01125635057", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S47", "name": "MUHAMMAD DENIAL AMSYAR BIN MOHAMAD SOFI", "ic": "180120080633", "phone": "01115115106", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S48", "name": "MUHAMMAD DENISH AMSYAR BIN MOHAMAD SOFI", "ic": "180120080641", "phone": "01115115106", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S49", "name": "MUHAMMAD IRFAN AATHIF BIN MOHD SYAFIQ", "ic": "180510060507", "phone": "0164213447", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S50", "name": "MUHAMMAD MIQDAD AZRAL BIN MUHAMMAD WAJHUDDIN", "ic": "180310060609", "phone": "01112969822", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S51", "name": "MUHAMMAD RAMADHAN AIMAN BIN AZHAR", "ic": "180608060783", "phone": "0139361715", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S52", "name": "MUHAMMAD WEESAM BIN MUHAMMAD SHAZZRII", "ic": "181123060229", "phone": "01194299378", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S53", "name": "MUHAMMAD ZAYYAN BIN ABDUL ZAHIR", "ic": "180512060033", "phone": "0109693963", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S54", "name": "NUR AAFIYAH BINTI MOHD JAFARI", "ic": "180414060048", "phone": "01136783844", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S55", "name": "NUR AFIAA NAJWA BINTI MOHD SHAHRUL NIZAM", "ic": "180920060438", "phone": "0107003536", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S56", "name": "NUR ALISHA QAISARA BINTI KHAZARUDIN", "ic": "180226060382", "phone": "0179716623", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S57", "name": "NUR ESHAL BINTI MOHD ALIF HAKIM", "ic": "180519010880", "phone": "0177126797", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S58", "name": "NUR NAZIHAH SUMAYYAH BINTI AHMAD HAFIZI", "ic": "180309060468", "phone": "0179487870", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S59", "name": "NUR RAISHA HANNANI BINTI MUHAMMAD NADZREEN", "ic": "181218060344", "phone": "0164176890", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S60", "name": "PUTERI NUR KHAIALEESA BINTI KHAIRUZZAMAN", "ic": "181009060460", "phone": "01137463995", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S61", "name": "SITI FAUZIAH BINTI MOHD RIZAL", "ic": "180403110580", "phone": "01169348329", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S62", "name": "TUAN FARIS RIFQI BIN TUAN IQBAL FARIQ", "ic": "180621060147", "phone": "0145006822", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S63", "name": "UZZAM HAQQANI BIN SOFFIAN", "ic": "181205060687", "phone": "0172966867", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S64", "name": "WAN DANISH HAYYAN BIN WAN SUHAIMI", "ic": "180507060151", "phone": "0179024551", "year": 4, "cls": "4 TAQWA", "paid": 0.0, "teacher": "NUR AUNI SYAMIMI BINTI MOHD TAIB"}, {"id": "S65", "name": "AAIRA NADEERA BINTI MOHD ALHASIB", "ic": "171128060042", "phone": "0179433098", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S66", "name": "AHMAD MIRZA NAUFAL BIN RASIDI", "ic": "170504060173", "phone": "0193945698", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S67", "name": "AISYA NURDAMIA BINTI MOHAMAD RIDZUAN", "ic": "120423060408", "phone": "0139054598", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S68", "name": "ALEESYA MAISARAH BINTI MOHD AYEOB", "ic": "171220060328", "phone": "0129298786", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S69", "name": "FISKA HADINA BINTI MOHAMAD FIRDAUS", "ic": "171002080750", "phone": "0149094604", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S70", "name": "IRHAM IZZ ZAKWAN BIN NAZRI", "ic": "170330060279", "phone": "0143853176", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S71", "name": "MATEEN HADIFF BIN MUHAMMAD HILMI", "ic": "171001060491", "phone": "0166071182", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S72", "name": "MEGAT ZAYDAN ARYAN BIN MEGAT MOHAMAD ROSLAN", "ic": "170906060723", "phone": "0123768670", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S73", "name": "MEGAT ZAYYAN ARFAN BIN MEGAT MOHAMAD ROSLAN", "ic": "170906060715", "phone": "0123768670", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S74", "name": "MUHAMMAD AIRIL DARWISH BIN MOHAMAD HAZARBUDIN", "ic": "170701060105", "phone": "0175569593", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S75", "name": "MUHAMMAD DAENG MIKHAIL BIN DAENG ISMAIL", "ic": "170822110359", "phone": "01139220426", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S76", "name": "MUHAMMAD FIRAS BIN MOHAMAD FIRDAUS", "ic": "170409060327", "phone": "0148032209", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S77", "name": "MUHAMMAD HAFIZ BIN MUHAMMAD ALI", "ic": "170214060837", "phone": "0199938832", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S78", "name": "MUHAMMAD HARRAZ ZHARFAN BIN ZUHAIMI", "ic": "171219060291", "phone": "0139152740", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S79", "name": "MUHAMMAD HUD FIRAS BIN MOHD IZUAN", "ic": "170802060593", "phone": "0169203393", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S80", "name": "MUHAMMAD MARWAN BIN MUHAMMAD KHUZIR", "ic": "170729060465", "phone": "0139277109", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S81", "name": "MUHAMMAD QHASIFF RAZQI BIN EDI HARYANI", "ic": "170123060145", "phone": "0169213326", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S82", "name": "NIK MUHAMMAD RAHMATULLAH BIN NIK RAZMAN", "ic": "170722060091", "phone": "0139022066", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S83", "name": "NUR AFRINA BINTI MOHD SHAHRIL", "ic": "171110060060", "phone": "0179987986", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S84", "name": "NUR AIRA ZAHIRA BINTI ABDUL FATTAH", "ic": "170429060324", "phone": "0107660087", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S85", "name": "NUR FATIN AMANI BINTI NORHISAM", "ic": "170803060106", "phone": "0139514198", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S86", "name": "NUR KHAYLA HAZALIA BINTI MOHD HANIF", "ic": "171021060026", "phone": "0169326096", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S87", "name": "NUR RAIQA ZAKHYRA BINTI MOHAMAD ZAKARIA", "ic": "170813060142", "phone": "0179230345", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S88", "name": "NURUL SYUHADA' BINTI MUHAMMAD TAQIYUDDIN", "ic": "170517060770", "phone": "0132379133", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S89", "name": "PUTRI NUR INDAH BINTI SUHAIMI", "ic": "170526060238", "phone": "01126081027", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S90", "name": "QAISARA AFRINA BINTI MOHD HAFIS BUKHARI", "ic": "170329060108", "phone": "0182124900", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S91", "name": "SHARIFAH NUSAIBAH ZAHRA BINTI SAYID SALMAN MALIK", "ic": "170720011202", "phone": "0169541462", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}, {"id": "S92", "name": "SITI HANNAH ADAWIYYAH BINTI ABDUL AHMAD DANI", "ic": "171014060458", "phone": "0139495600", "year": 5, "cls": "5 TAQWA", "paid": 0.0, "teacher": "SAIDATUL NAIM BINTI ABDUL SANI"}];
+    const FEES = [{"section": "BAHAGIAN A", "name": "PENDAFTARAN (PELAJAR BARU)", "y1": 20.0, "y2": 20.0, "y3": 20.0, "y4": 20.0, "y5": 20.0, "y6": 20.0, "note": "Pelajar baru sahaja"}, {"section": "", "name": "YURAN WAQAF PEMBANGUNAN SEK (1 KELUARGA)", "y1": 50.0, "y2": 50.0, "y3": 50.0, "y4": 50.0, "y5": 50.0, "y6": 50.0, "note": "1 bayaran per keluarga"}, {"section": "", "name": "YURAN JANUARI 2027", "y1": 30.0, "y2": 30.0, "y3": 30.0, "y4": 30.0, "y5": 30.0, "y6": 30.0, "note": "Wajib"}, {"section": "", "name": "YURAN YAUMUL IHTIFAL", "y1": 20.0, "y2": 20.0, "y3": 20.0, "y4": 20.0, "y5": 20.0, "y6": 20.0, "note": "Wajib"}, {"section": "", "name": "YURAN PEPERIKSAAN", "y1": 30.0, "y2": 30.0, "y3": 30.0, "y4": 30.0, "y5": 30.0, "y6": 30.0, "note": "Wajib"}, {"section": "BAHAGIAN B", "name": "BUKU TEKS (7 BUAH)", "y1": 44.6, "y2": 44.3, "y3": 50.0, "y4": 50.4, "y5": 60.0, "y6": 67.8, "note": ""}, {"section": "", "name": "BUKU AKTIVITI (7 BUAH)", "y1": 37.1, "y2": 37.1, "y3": 37.1, "y4": 37.1, "y5": 37.1, "y6": 37.1, "note": ""}, {"section": "", "name": "BUKU TULIS (7 BUAH X RM1.00)", "y1": 17.8, "y2": 7.0, "y3": 7.0, "y4": 7.0, "y5": 7.0, "y6": 7.0, "note": "Thn 1 termasuk Buku Jawi A & B"}, {"section": "", "name": "BUKU REKOD MENGAJI", "y1": 5.0, "y2": 5.0, "y3": 5.0, "y4": 5.0, "y5": 5.0, "y6": 5.0, "note": ""}, {"section": "", "name": "IQRA' RASM UTHMANI", "y1": 0.0, "y2": 0.0, "y3": 0.0, "y4": 0.0, "y5": 0.0, "y6": 0.0, "note": "Jika perlu sahaja"}, {"section": "", "name": "BUKU KAEDAH JAWI (1 SET 3 BUAH)", "y1": 29.9, "y2": 0.0, "y3": 0.0, "y4": 0.0, "y5": 0.0, "y6": 0.0, "note": "Tahun 1 sahaja"}, {"section": "", "name": "LENCANA (2 KEPING)", "y1": 2.0, "y2": 2.0, "y3": 2.0, "y4": 2.0, "y5": 2.0, "y6": 2.0, "note": ""}, {"section": "", "name": "PENSIL KHAT", "y1": 0.0, "y2": 0.0, "y3": 0.0, "y4": 3.0, "y5": 3.0, "y6": 3.0, "note": "Tahun 4, 5 & 6"}, {"section": "", "name": "T-SHIRT KOKO (SAIZ 2XL KE ATAS TAMBAH HARGA)", "y1": 30.0, "y2": 30.0, "y3": 30.0, "y4": 30.0, "y5": 30.0, "y6": 30.0, "note": "Saiz 2XL+ tambah harga"}, {"section": "", "name": "FAIL PERIBADI MURID (MURID BARU SAHAJA)", "y1": 5.0, "y2": 5.0, "y3": 5.0, "y4": 5.0, "y5": 5.0, "y6": 5.0, "note": "Murid baru sahaja"}, {"section": "", "name": "BUKU NOTA PADAT UPKK TAHUN 5", "y1": 0.0, "y2": 0.0, "y3": 0.0, "y4": 0.0, "y5": 23.0, "y6": 0.0, "note": "Tahun 5 sahaja"}, {"section": "", "name": "BUKU REKOD PRESTASI MURID", "y1": 5.0, "y2": 5.0, "y3": 5.0, "y4": 5.0, "y5": 5.0, "y6": 5.0, "note": ""}, {"section": "", "name": "BUKU KEM BESTARI SOLAT TAHAP 1&2", "y1": 5.5, "y2": 5.5, "y3": 5.5, "y4": 5.5, "y5": 5.5, "y6": 5.5, "note": ""}, {"section": "", "name": "BUKU SKOR AKHYAR UPKK (1 SET)", "y1": 0.0, "y2": 0.0, "y3": 0.0, "y4": 0.0, "y5": 39.0, "y6": 0.0, "note": "Tahun 5 sahaja"}];
+
+    function initFilters() {
+      const sel = document.getElementById('filter-cls');
+      const clsList = [...new Set(STUDENTS.map(s => s.cls))].sort();
+      sel.innerHTML = '<option value="ALL">Semua Kelas (' + STUDENTS.length + ')</option>' +
+        clsList.map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('stu-cnt').textContent = STUDENTS.length;
+      document.getElementById('tbody-fees').innerHTML = FEES.map(f =>
+        `<tr><td class="border p-2 font-semibold">${f.name}</td><td class="border p-2 text-right">${f.y1.toFixed(2)}</td><td class="border p-2 text-right">${f.y2.toFixed(2)}</td><td class="border p-2 text-right">${f.y3.toFixed(2)}</td><td class="border p-2 text-right">${f.y4.toFixed(2)}</td><td class="border p-2 text-right">${f.y5.toFixed(2)}</td></tr>`
+      ).join('');
+    }
+
+    function renderStudents() {
+      const cls = document.getElementById('filter-cls').value;
+      const list = cls === 'ALL' ? STUDENTS : STUDENTS.filter(s => s.cls === cls);
+      document.getElementById('tbody-murid').innerHTML = list.map((s, i) =>
+        `<tr><td class="border p-2">${i+1}</td><td class="border p-2 font-semibold">${s.name}</td><td class="border p-2">${s.ic}</td><td class="border p-2 font-bold">${s.cls}</td><td class="border p-2">${s.teacher}</td><td class="border p-2 text-right">${Number(s.paid||0).toFixed(2)}</td></tr>`
+      ).join('');
+    }
+
+    window.openTeacherLogin = () => {
+      const pinEl = document.getElementById('login-pin');
+      const errEl = document.getElementById('login-err');
+      const modalEl = document.getElementById('modal-login');
+      if (pinEl) pinEl.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      if (modalEl) {
+        modalEl.classList.remove('hidden');
+        modalEl.style.display = 'flex';
+        setTimeout(() => pinEl && pinEl.focus(), 50);
+      }
+    };
+    window.closeTeacherLogin = () => {
+      const modalEl = document.getElementById('modal-login');
+      if (modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.style.display = 'none';
+      }
+    };
+    window.verifyTeacher = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const pinEl = document.getElementById('login-pin');
+      const errEl = document.getElementById('login-err');
+      const secEl = document.getElementById('sec-teacher');
+      const v = (pinEl ? pinEl.value : '').trim();
+      const validPins = new Set([DEFAULT_PIN, SPECIAL_CODE, 'kafa2027', 'Soi2003']);
+      if (validPins.has(v)) {
+        try { sessionStorage.setItem('kafa_yuran_teacher_ok', '1'); } catch (err) {}
+        closeTeacherLogin();
+        if (secEl) {
+          secEl.classList.remove('hidden');
+          secEl.style.display = '';
+        }
+        if (typeof renderStudents === 'function') renderStudents();
+      } else if (errEl) {
+        errEl.textContent = 'Kata laluan tidak sah. (Lalai: kafa2027 / Kod Khas: 0707)';
+        errEl.classList.remove('hidden');
+      }
+    };
+    window.logoutTeacher = () => {
+      try { sessionStorage.removeItem('kafa_yuran_teacher_ok'); } catch (err) {}
+      const secEl = document.getElementById('sec-teacher');
+      if (secEl) secEl.classList.add('hidden');
+    };
+    window.showTab = (t) => {
+      document.getElementById('tab-murid').classList.toggle('hidden', t !== 'murid');
+      document.getElementById('tab-yuran').classList.toggle('hidden', t !== 'yuran');
+    };
+    window.handleParentLookup = (e) => {
+      e.preventDefault();
+      const ic = document.getElementById('parent-ic').value.replace(/[^0-9]/g, '');
+      const s = STUDENTS.find(x => x.ic === ic);
+      const box = document.getElementById('parent-result');
+      box.classList.remove('hidden');
+      if (!s) { box.innerHTML = '<p class="text-rose-600 font-semibold text-center">Tiada rekod murid ditemui.</p>'; return; }
+      const yrKey = 'y' + Math.min(5, Math.max(1, s.year));
+      const totalFee = FEES.reduce((acc, f) => acc + (Number(f[yrKey]) || 0), 0);
+      box.innerHTML = `<div class="p-3 rounded-xl bg-[#fdf2ea] border border-[#c87d4b]/50 space-y-1">
+        <p class="font-bold text-slate-900">${s.name} — <span class="text-[#0f6b52]">${s.cls}</span></p>
+        <p class="text-xs text-slate-700">No. KP: ${s.ic} • Guru Kelas: ${s.teacher}</p>
+        <p class="text-xs text-slate-700">Rujukan Jadual Tahun ${s.year}: <strong>RM ${totalFee.toFixed(2)}</strong> • Diterima: <strong class="text-emerald-700">RM ${Number(s.paid||0).toFixed(2)}</strong></p>
+      </div>`;
+    };
+
+    try {
+      if (sessionStorage.getItem('kafa_yuran_teacher_ok') === '1') {
+        const secEl = document.getElementById('sec-teacher');
+        if (secEl) secEl.classList.remove('hidden');
+        if (typeof renderStudents === 'function') renderStudents();
+      }
+    } catch (e) {}
+    initFilters();
+  </script>
+</body>
+</html>
