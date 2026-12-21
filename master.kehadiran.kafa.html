@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#162447" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kehadiran KAFA" />
+  <title>Portal Kehadiran Guru &amp; Murid - KAFA SK Sungai Soi</title>
+  <style>
+    :root {
+      --bg-page: #f2f4f8;
+      --bg-card: #ffffff;
+      --bg-muted: #f8f9fc;
+      --navy-950: #0f1b38;
+      --navy-900: #162447;
+      --navy-800: #1f3566;
+      --navy-100: #e6ebf5;
+      --gold-600: #b45309;
+      --gold-400: #eab308;
+      --gold-300: #facc15;
+      --gold-100: #fef9c3;
+      --ink-900: #111827;
+      --ink-700: #374151;
+      --ink-500: #6b7280;
+      --line: #dde3ee;
+      --radius: 12px;
+      --rail-w: 236px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: var(--bg-page); color: var(--ink-900); line-height: 1.45; overflow-x: hidden; }
+
+    .layout { display: flex; min-height: 100vh; width: 100%; }
+
+    /* RAIL NAVIGASI KIRI (RASMI & FORMAL) */
+    .left-rail {
+      width: var(--rail-w);
+      min-width: var(--rail-w);
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #fff;
+      border-right: 3px solid var(--gold-400);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 800;
+      overflow-y: auto;
+    }
+    .rail-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(250,204,21,0.25);
+    }
+    .rail-logos { display: flex; gap: 6px; }
+    .logo-sm {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--gold-300);
+      padding: 3px; overflow: hidden; cursor: pointer; flex-shrink: 0;
+    }
+    .logo-sm img { width: 100%; height: 100%; object-fit: contain; }
+    .rail-title { font-size: 0.78rem; font-weight: 800; color: #fef08a; letter-spacing: 0.2px; }
+    .rail-sub { font-size: 0.68rem; color: #cbd5e1; }
+
+    .rail-label { font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #94a3b8; padding: 2px 8px; }
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-btn {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      color: #e2e8f0; padding: 9px 11px; border-radius: 9px;
+      font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: flex-start; gap: 9px;
+      cursor: pointer; text-align: left;
+    }
+    .rail-btn:hover { background: rgba(255,255,255,0.08); }
+    .rail-btn.active {
+      background: rgba(250,204,21,0.16);
+      border-color: var(--gold-300);
+      color: #fef08a;
+      font-weight: 700;
+    }
+    .rail-badge {
+      margin-left: auto; background: rgba(250,204,21,0.2);
+      color: #fef08a; font-size: 0.7rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px;
+    }
+
+    .rail-tools {
+      margin-top: auto; display: flex; flex-direction: column; gap: 6px;
+      padding-top: 10px; border-top: 1px solid rgba(250,204,21,0.2);
+    }
+    .tool-btn {
+      width: 100%; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06); color: #f8fafc;
+      border-radius: 9px; padding: 8px 10px; font-size: 0.76rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
+    }
+    .tool-btn.gold {
+      background: var(--gold-300); color: var(--navy-950);
+      border-color: #fef9c3; font-weight: 800;
+    }
+
+    /* KANDUNGAN UTAMA */
+    .content { flex: 1; margin-left: var(--rail-w); min-width: 0; }
+
+    .banner {
+      background: linear-gradient(180deg, #0e1a32 0%, #16294c 100%);
+      color: #fff; padding: 18px 22px 30px 22px;
+      border-bottom: 3px solid var(--gold-400);
+      text-align: center;
+    }
+    .banner-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .banner-left { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .mobile-logos { display: flex; justify-content: center; gap: 10px; }
+    .mobile-logos .logo-sm { width: 68px; height: 68px; border: 2.5px solid var(--gold-400); }
+    .jawi { font-size: 1.35rem; font-weight: 700; color: #fde047; direction: rtl; text-align: center; }
+    .school-name { font-size: 1.24rem; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; }
+    .school-meta { font-size: 0.78rem; color: #e2e8f0; margin-top: 1px; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; font-size: 0.72rem; color: #fef08a; }
+    .chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(250,204,21,0.28); padding: 2px 10px; border-radius: 99px; }
+    .banner-right { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 2px; }
+    .front-title { font-size: 0.96rem; font-weight: 900; letter-spacing: 0.6px; color: #fde047; padding: 5px 14px; border-radius: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(250,204,21,0.45); }
+    .sesi-btn {
+      background: var(--gold-300); color: var(--navy-950);
+      border: none; border-radius: 99px; padding: 5px 12px;
+      font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    }
+    .ketua { font-size: 0.76rem; color: #e2e8f0; margin-top: 5px; }
+    .ketua strong { color: #fef08a; }
+
+    .container { max-width: 1060px; margin: -14px auto 0 auto; padding: 0 16px 32px 16px; position: relative; z-index: 10; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,27,56,0.05);
+    }
+
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; border-top: 3px solid var(--gold-400);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .date-box {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-muted); border: 1px solid var(--line);
+      border-radius: 8px; padding: 5px 10px; min-height: 38px;
+    }
+    .date-box input { border: none; background: transparent; font-weight: 700; color: var(--navy-900); font-size: 0.86rem; outline: none; }
+    .day-tag {
+      background: var(--navy-100); color: var(--navy-900);
+      border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 6px 11px; font-size: 0.78rem; font-weight: 700;
+    }
+
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-top: 3px solid var(--navy-800); border-radius: var(--radius);
+      padding: 10px 6px; text-align: center;
+    }
+    .kpi .n { font-size: 1.3rem; font-weight: 800; }
+    .kpi .l { font-size: 0.68rem; font-weight: 700; color: var(--ink-500); text-transform: uppercase; margin-top: 2px; }
+
+    .btn {
+      border: 1px solid transparent; border-radius: 8px;
+      padding: 7px 12px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; min-height: 36px; display: inline-flex;
+      align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+    }
+    .btn-navy { background: var(--navy-900); color: #fef08a; border-color: var(--gold-400); }
+    .btn-gold { background: var(--gold-500, #d97706); color: #fff; }
+    .btn-light { background: var(--bg-muted); color: var(--navy-900); border-color: var(--line); }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .btn-amber { background: var(--gold-100); color: #92400e; border-color: #fcd34d; }
+    .btn-wa { background: #047857; color: #fff; }
+
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .search-box {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--line);
+      border-radius: 9px; font-size: 0.9rem; background: var(--bg-muted);
+      margin-bottom: 10px; outline: none;
+    }
+    .search-box:focus { border-color: var(--navy-800); background: #fff; }
+
+    /* SENARAI KEPADA RINGKAS & KEMAS */
+    .list-stack { display: flex; flex-direction: column; gap: 8px; }
+    .row-card {
+      border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+      background: #fff; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.65fr);
+      gap: 10px 14px; align-items: center;
+    }
+    .row-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .row-idx {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: var(--navy-100); color: var(--navy-900);
+      font-size: 0.74rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .row-name { font-size: 0.85rem; font-weight: 700; color: var(--ink-900); word-break: break-word; }
+    .row-sub { font-size: 0.72rem; color: var(--ink-500); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-info { background: var(--bg-muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; font-size: 0.68rem; font-weight: 600; color: var(--ink-700); }
+
+    .row-right { display: flex; flex-direction: column; gap: 6px; }
+    .status-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .st-btn {
+      border: 1px solid var(--line); border-radius: 7px; background: #fff;
+      color: var(--ink-700); font-size: 0.72rem; font-weight: 700;
+      min-height: 34px; padding: 3px 4px; cursor: pointer; white-space: nowrap;
+    }
+    .st-btn.on-hadir { background: #15803d; color: #fff; border-color: #14532d; }
+    .st-btn.on-cuti_sakit, .st-btn.on-sakit { background: #c2410c; color: #fff; border-color: #9a3412; }
+    .st-btn.on-cuti_crk, .st-btn.on-urusan_keluarga { background: var(--navy-800); color: #fef08a; border-color: var(--gold-400); }
+    .st-btn.on-rasmi, .st-btn.on-tidak_hadir { background: #b45309; color: #fff; border-color: #92400e; }
+    .note-box {
+      width: 100%; border: 1px solid var(--line); border-radius: 7px;
+      padding: 6px 9px; font-size: 0.8rem; min-height: 32px; background: var(--bg-muted);
+    }
+
+    .class-bar {
+      background: var(--bg-muted); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .cls-chip {
+      padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line);
+      background: #fff; color: var(--navy-900); font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .cls-chip.active { background: var(--navy-900); color: #fef08a; border-color: var(--gold-400); }
+
+    .bulk-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; background: #fffbeb;
+      border: 1px solid #fde68a; border-radius: 9px; padding: 8px 11px; margin-bottom: 10px;
+    }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .cal-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+    .cal-head { background: var(--navy-900); color: #fef08a; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; }
+    .cal-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.72rem; text-align: center; }
+    .cal-tbl th { background: var(--bg-muted); padding: 4px 0; }
+    .cal-tbl td { height: 30px; border: 1px solid #eef2f7; cursor: pointer; font-weight: 600; }
+    .cal-tbl td.kafa-day { background: var(--navy-100); color: var(--navy-950); font-weight: 800; }
+    .cal-tbl td.sel-day { box-shadow: inset 0 0 0 2px var(--navy-900); }
+
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .tbl th { background: var(--navy-100); color: var(--navy-950); font-weight: 800; font-size: 0.72rem; text-transform: uppercase; padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+    .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+
+    .mobile-bar { display: none; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .m-btn { background: rgba(255,255,255,0.14); color: #fef08a; border: 1px solid rgba(250,204,21,0.5); border-radius: 99px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
+
+    .bottom-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--navy-950); border-top: 2px solid var(--gold-400);
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + var(--safe-bottom)) 6px; z-index: 900;
+    }
+    .nav-tab {
+      border: 1px solid transparent; background: transparent; color: #cbd5e1;
+      padding: 5px 2px; border-radius: 9px; cursor: pointer; min-height: 46px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 0.68rem; font-weight: 700;
+    }
+    .nav-tab.active { background: rgba(250,204,21,0.16); border-color: var(--gold-300); color: #fef08a; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,27,56,0.58); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1200; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: #fff; border: 2px solid var(--gold-400); border-radius: 14px; width: 100%; max-width: 480px; padding: 18px; max-height: 88vh; overflow-y: auto; }
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--navy-900); margin-bottom: 4px; }
+    .fg input, .fg select, .fg textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.9rem; }
+
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-120px);
+      background: var(--navy-950); color: #fef08a; border: 1px solid var(--gold-400);
+      padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      z-index: 2000; transition: transform 0.2s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .auth-overlay { position: fixed; inset: 0; background: linear-gradient(160deg, #0d1b34 0%, #162a50 60%, #1f3d73 100%); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .auth-overlay.hidden { display: none !important; }
+    .auth-card { width: 100%; max-width: 400px; background: #ffffff; border: 2px solid #eab308; border-radius: 16px; padding: 24px 20px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+    .auth-title { font-size: 1.05rem; font-weight: 800; color: #0f1b38; margin-top: 8px; }
+    .auth-sub { font-size: 0.78rem; color: #4b5563; margin-top: 4px; margin-bottom: 14px; }
+    .auth-inp { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 0.95rem; margin-bottom: 10px; outline: none; }
+    .auth-inp:focus { border-color: #162a50; }
+    .auth-err { color: #b91c1c; font-size: 0.76rem; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+
+
+    .sync-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-muted); color: var(--ink-700); }
+    .sync-badge.ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .sync-badge.pending { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .sync-badge.err { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .flt-btn { border: 1px solid var(--line); background: #fff; color: var(--ink-700); border-radius: 99px; padding: 4px 11px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .flt-btn.active { background: var(--navy-900); color: #fef08a; border-color: var(--gold-400); }
+    .leave-warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 2px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; }
+    .leave-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 2px 7px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; }
+    .print-sign { display: none; margin-top: 22px; }
+    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 14px; }
+    .sign-box { border-top: 1px solid #111827; padding-top: 6px; font-size: 0.76rem; color: #111827; }
+    @media print {
+      .print-sign { display: block !important; page-break-inside: avoid; }
+      .filter-pills, .sync-badge { display: none !important; }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .left-rail { display: none; }
+      .content { margin-left: 0; padding-bottom: calc(74px + var(--safe-bottom)); }
+      .mobile-bar { display: flex; }
+      .mobile-logos { display: flex; }
+      .bottom-nav { display: grid; }
+      .banner-right { text-align: left; width: 100%; }
+      .row-card { grid-template-columns: 1fr; }
+      .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .kpi-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .kpi { padding: 8px 2px; }
+      .kpi .n { font-size: 1.05rem; }
+      .kpi .l { font-size: 0.56rem; }
+      .status-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .cal-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      .left-rail, .bottom-nav, .mobile-bar, .sec-actions, .toolbar, .search-box, .bulk-row, .class-bar, .toast, .modal-bg { display: none !important; }
+      .content { margin-left: 0 !important; width: 100% !important; }
+      .banner { padding: 10px 14px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { margin: 0 auto !important; padding: 8px 0 0 0 !important; max-width: 100% !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .tbl-wrap { overflow: visible !important; border: 1px solid #94a3b8 !important; }
+      .tbl th, .tbl td { padding: 6px 8px !important; font-size: 0.76rem !important; }
+      .hidden { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-overlay" id="authGate">
+    <div class="auth-card">
+      <div style="font-size:0.78rem;font-weight:800;color:#162a50;letter-spacing:0.4px;">KAFA SK SUNGAI SOI</div>
+      <div class="auth-title">PORTAL KEHADIRAN GURU DAN MURID</div>
+      <div class="auth-sub">Masukkan kata laluan portal untuk mengakses sistem kehadiran.</div>
+      <input type="password" class="auth-inp" id="inpAuthPass" placeholder="Kata laluan..." autocomplete="current-password" />
+      <div class="auth-err" id="authErrMsg"></div>
+      <button type="button" class="btn btn-navy" id="btnAuthLogin" style="width:100%;min-height:42px;">Log Masuk</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="left-rail">
+      <div class="rail-brand">
+        <div class="rail-logos">
+          <div class="logo-sm" id="railLogo" title="Logo Sekolah"></div>
+          <div class="logo-sm" id="railJata" title="Jata Pahang"></div>
+        </div>
+        <div>
+          <div class="rail-title">KAFA SK SUNGAI SOI</div>
+          <div class="rail-sub">Sistem Kehadiran</div>
+        </div>
+      </div>
+
+      <div class="rail-label">Navigasi</div>
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn active" data-tab="guru"><span>Kehadiran Guru</span><span class="rail-badge" id="railGuruCnt">11</span></button>
+        <button type="button" class="rail-btn" data-tab="murid"><span>Kehadiran Murid</span></button>
+        <button type="button" class="rail-btn" data-tab="kalendar"><span>Kalendar Akademik</span></button>
+        <button type="button" class="rail-btn" data-tab="baki_cuti"><span>Baki Cuti Guru</span></button>
+        <button type="button" class="rail-btn" data-tab="analisis"><span>Analisis Kehadiran</span></button>
+      </nav>
+
+      <div class="rail-tools">
+        <button type="button" class="tool-btn" id="railBtnSync"><span>☁️</span><span id="railSyncTxt">Segerak Awan</span></button>
+        <button type="button" class="tool-btn" id="railBtnSchool"><span>🏫</span><span>Butiran Sekolah</span></button>
+        <button type="button" class="tool-btn" id="railBtnYear"><span>📅</span><span>Sesi <span id="railYear">2027</span></span></button>
+        <button type="button" class="tool-btn gold" id="railBtnExport"><span>📤</span><span>Laporan &amp; Eksport</span></button>
+      </div>
+    </aside>
+
+    <div class="content">
+      <header class="banner">
+        <div class="mobile-bar">
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="m-btn" id="mBtnSync">☁️ <span id="mSyncTxt">Sync</span></button>
+            <button type="button" class="m-btn" id="mBtnSchool">🏫 Sekolah</button>
+          </div>
+          <button type="button" class="m-btn" style="background:var(--gold-300);color:var(--navy-950);" id="mBtnExport">📤 Eksport</button>
+        </div>
+
+        <div class="banner-inner">
+          <div class="banner-left">
+            <div class="mobile-logos">
+              <div class="logo-sm" id="boxLogo" title="Logo Sekolah"></div>
+              <div class="logo-sm" id="boxJata" title="Jata Pahang"></div>
+            </div>
+            <div>
+              <div class="jawi" id="dispJawi">كافا سكوله كبڠساءن سوڠاي سوي</div>
+              <div class="school-name" id="dispSchoolName">KAFA SEKOLAH KEBANGSAAN SUNGAI SOI</div>
+              <div class="school-meta" id="dispSchoolAddr">25150 KUANTAN, PAHANG.</div>
+              <div class="chips">
+                <span class="chip">✉️ <span id="dispEmail">kafasksgsoi2024@gmail.com</span></span>
+                <span class="chip">KOD: <strong id="dispCode">CBA 4104</strong></span>
+                <span class="chip">UPKK: <strong id="dispUpkk">C04075</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="banner-right">
+            <div class="ketua">Ketua Guru: <strong id="dispHead">USTAZAH ASMAA BINTI SHAFIE</strong></div>
+            <div class="front-title">PORTAL KEHADIRAN GURU DAN MURID</div>
+            <button type="button" class="sesi-btn" id="btnOpenYear">📅 SESI <span id="dispYear">2027</span></button>
+          </div>
+        </div>
+      </header>
+
+      <input type="file" id="inpLogoFile" accept="image/*" class="hidden" />
+      <input type="file" id="inpJataFile" accept="image/*" class="hidden" />
+
+      <main class="container">
+        <div class="card toolbar">
+          <div class="toolbar-left">
+            <div class="date-box">
+              <span>📅</span>
+              <input type="date" id="inpDate" />
+            </div>
+            <div class="day-tag" id="dispDayBanner">HARI KAFA • Memuatkan...</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="sync-badge ok" id="syncStatusBadge">● Tersimpan</span>
+            <button type="button" class="btn btn-light" id="btnToday">Hari Ini</button>
+            <button type="button" class="btn btn-navy" id="btnSyncNow">🔄 Segerak</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi"><div class="n" id="kpiTotal">0</div><div class="l" id="klTotal">Guru</div></div>
+          <div class="kpi" style="border-top-color:#15803d;"><div class="n" style="color:#15803d;" id="kpiHadir">0</div><div class="l">Hadir</div></div>
+          <div class="kpi" style="border-top-color:#c2410c;"><div class="n" style="color:#c2410c;" id="kpiSakit">0</div><div class="l" id="klSakit">Sakit</div></div>
+          <div class="kpi" style="border-top-color:#1f3566;"><div class="n" style="color:#1f3566;" id="kpiCuti">0</div><div class="l" id="klCuti">CRK</div></div>
+          <div class="kpi" style="border-top-color:#b45309;"><div class="n" style="color:#b45309;" id="kpiRasmi">0</div><div class="l" id="klRasmi">Rasmi</div></div>
+        </div>
+
+        <section class="card" id="panelGuru">
+          <div class="sec-head">
+            <div>
+              <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Kehadiran Guru KAFA (<span id="hdrGuruCount">11</span>)</h2>
+              <p style="font-size:0.74rem; color:var(--ink-500);">Rekod harian, masa daftar &amp; baki cuti tahunan (Sakit 15H / CRK 7H)</p>
+            </div>
+            <div class="sec-actions">
+              <button type="button" class="btn btn-light" id="btnAllGuruHadir">Semua Hadir</button>
+              <button type="button" class="btn btn-light" id="btnBakiGuruHadir">Baki Hadir</button>
+              <button type="button" class="btn btn-danger" id="btnClearGuruDay">Kosongkan</button>
+              <button type="button" class="btn btn-navy" id="btnAddGuru">+ Tambah Guru</button>
+              <button type="button" class="btn btn-light" id="btnResetGuru">Asal</button>
+            </div>
+          </div>
+          <input type="text" class="search-box" id="inpSearchGuru" placeholder="Cari nama atau jawatan guru..." />
+          <div class="filter-pills"><button type="button" class="flt-btn active" data-gflt="all">Semua Guru</button><button type="button" class="flt-btn" data-gflt="unmarked">Belum Ditanda</button></div>
+          <div class="list-stack" id="guruListWrap"></div>
+        </section>
+
+        <section class="card hidden" id="panelMurid">
+          <div class="sec-head">
+            <div>
+              <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Kehadiran Pelajar KAFA</h2>
+              <p style="font-size:0.74rem; color:var(--ink-500);" id="dispClassTeacher">Pilih kelas untuk melihat guru kelas</p>
+            </div>
+            <div class="sec-actions">
+              <button type="button" class="btn btn-light" id="btnAllMuridHadir">Semua Hadir</button>
+              <button type="button" class="btn btn-light" id="btnBakiMuridHadir">Baki Hadir</button>
+              <button type="button" class="btn btn-danger" id="btnClearMuridDay">Kosongkan</button>
+              <button type="button" class="btn btn-navy" id="btnAddMurid">+ Pelajar</button>
+              <button type="button" class="btn btn-gold" id="btnAddClass">+ Kelas</button>
+              <button type="button" class="btn btn-danger" id="btnBuangMuridTop">Buang</button>
+            </div>
+          </div>
+
+          <div class="class-bar">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select id="selClass" style="flex:1; min-width:170px; padding:8px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;"></select>
+              <button type="button" class="btn btn-light" id="btnEditTeacher">Guru Kelas</button>
+            </div>
+            
+          </div>
+
+          <input type="text" class="search-box" id="inpSearchMurid" placeholder="Cari nama penuh murid..." />
+          <div class="filter-pills"><button type="button" class="flt-btn active" data-mflt="all">Semua Murid</button><button type="button" class="flt-btn" data-mflt="unmarked">Belum Ditanda</button></div>
+
+          <div class="bulk-row">
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; color:var(--navy-900); flex-wrap:wrap;">
+              <button type="button" class="btn btn-light" id="btnSelectMode" style="padding:4px 10px; min-height:30px; font-size:0.74rem;">Pilih</button>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="chkAllMurid" style="width:17px; height:17px;" />
+                <span>Semua</span>
+              </label>
+              <span id="dispSelCount">(0)</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-light" id="btnBulkPindah" disabled>Pindah</button>
+              <button type="button" class="btn btn-amber" id="btnBulkBerhenti" disabled>Berhenti</button>
+              <button type="button" class="btn btn-danger" id="btnBulkBuang" disabled>Buang</button>
+            </div>
+          </div>
+
+          <div class="list-stack" id="muridListWrap"></div>
+        </section>
+
+        <section class="card hidden" id="panelKalendar">
+          <div class="sec-head">
+            <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Kalendar Akademik KAFA (<span id="dispCalYear">2027</span>)</h2>
+            <button type="button" class="btn btn-light" id="btnCalYear">Edit Tahun</button>
+          </div>
+          <p style="font-size:0.78rem; color:var(--ink-500);">Klik mana-mana tarikh pada kalendar untuk memilih tarikh rekod aktif.</p>
+          <div class="cal-grid" id="calMonthsWrap"></div>
+        </section>
+
+        <section class="card hidden" id="panelCuti">
+          <div class="sec-head">
+            <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Rekod &amp; Baki Cuti Guru (<span id="dispCutiYear">2027</span>)</h2>
+          </div>
+          <div class="tbl-wrap" id="cutiListWrap"></div>
+        </section>
+
+        <section class="card hidden" id="panelAnalisis">
+          <div class="sec-head">
+            <div>
+              <h2 style="font-size:1rem; font-weight:800; color:var(--navy-950);">Analisis Kehadiran Harian &amp; Bulanan (<span id="dispAnYear">2027</span>)</h2>
+              <p style="font-size:0.74rem; color:var(--ink-500);">Ringkasan statistik kehadiran guru dan murid secara harian atau bulanan serta sedia untuk dicetak (A4).</p>
+            </div>
+            <div class="sec-actions">
+              <button type="button" class="btn btn-navy" id="btnPrintAnalisis">🖨️ Cetak / PDF</button>
+            </div>
+          </div>
+
+          <div class="class-bar" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+            <div class="fg" style="margin:0; min-width:140px;">
+              <label>Mod Laporan</label>
+              <select id="selAnMode" style="padding:7px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;">
+                <option value="harian">Harian</option>
+                <option value="bulanan">Bulanan</option>
+              </select>
+            </div>
+            <div class="fg" style="margin:0; min-width:150px;">
+              <label>Kategori</label>
+              <select id="selAnCat" style="padding:7px 10px; border:1px solid var(--navy-800); border-radius:8px; font-weight:700; background:#fff;">
+                <option value="guru">Guru KAFA</option>
+                <option value="murid">Murid KAFA</option>
+              </select>
+            </div>
+            <div class="fg" id="wrapAnDate" style="margin:0; min-width:150px;">
+              <label>Tarikh</label>
+              <input type="date" id="inpAnDate" style="padding:6px 10px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff;" />
+            </div>
+            <div class="fg hidden" id="wrapAnMonth" style="margin:0; min-width:150px;">
+              <label>Bulan</label>
+              <select id="selAnMonth" style="padding:7px 10px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff;">
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Mac</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Jun</option>
+                <option value="07">Julai</option>
+                <option value="08">Ogos</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Disember</option>
+              </select>
+            </div>
+            <div class="fg hidden" id="wrapAnClass" style="margin:0; min-width:160px;">
+              <label>Kelas</label>
+              <select id="selAnClass" style="padding:7px 10px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff;"></select>
+            </div>
+          </div>
+
+          <div id="anSummaryCards" class="kpi-row" style="margin-top:12px;"></div>
+          <div class="tbl-wrap" id="anTableWrap" style="margin-top:10px;"></div>
+          <div class="print-sign" id="anPrintSign">
+            <div style="font-size:0.74rem;color:#374151;margin-bottom:10px;" id="anPrintMeta"></div>
+            <div class="sign-grid">
+              <div>
+                <div style="height:46px;"></div>
+                <div class="sign-box"><strong>Disediakan oleh:</strong><br>Setiausaha / Guru Kelas KAFA</div>
+              </div>
+              <div>
+                <div style="height:46px;"></div>
+                <div class="sign-box"><strong>Disemak &amp; Disahkan oleh:</strong><br><span id="anSignHead">USTAZAH ASMAA BINTI SHAFIE</span><br>Ketua Guru KAFA SK Sungai Soi</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-tab active" data-tab="guru"><span>Guru (<span id="navGuruCnt">11</span>)</span></button>
+    <button type="button" class="nav-tab" data-tab="murid"><span>Murid</span></button>
+    <button type="button" class="nav-tab" data-tab="kalendar"><span>Kalendar</span></button>
+    <button type="button" class="nav-tab" data-tab="baki_cuti"><span>Baki Cuti</span></button>
+    <button type="button" class="nav-tab" data-tab="analisis"><span>Analisis</span></button>
+  </nav>
+
+  <!-- MODALS -->
+  <div class="modal-bg" id="modYear">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Tahun Sesi Persekolahan</h3>
+      <div class="fg"><label>Tahun Sesi</label><input type="number" id="inpYearVal" min="2020" max="2050" /></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modYear">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveYear">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modSchool">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Butiran Sekolah</h3>
+      <div class="fg"><label>Tulisan Jawi</label><input type="text" id="inpJawiVal" dir="rtl" /></div>
+      <div class="fg"><label>Nama Sekolah</label><input type="text" id="inpSchoolVal" /></div>
+      <div class="fg"><label>Alamat</label><input type="text" id="inpAddrVal" /></div>
+      <div class="fg"><label>Ketua Guru</label><input type="text" id="inpHeadVal" /></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="btn btn-light" id="btnPickLogo">Tukar Logo</button>
+        <button type="button" class="btn btn-light" id="btnPickJata">Tukar Jata</button>
+        <button type="button" class="btn btn-amber" id="btnResetEmblems">Asal</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modSchool">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveSchool">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modClass">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Tambah / Urus Kelas KAFA</h3>
+      <div class="fg"><label>Nama Kelas Baharu</label><input type="text" id="inpNewClsName" placeholder="Contoh: 1 SYAFIE" /></div>
+      <div class="fg"><label>Guru Kelas (Pilihan)</label><input type="text" id="inpNewClsTeacher" placeholder="Contoh: USTAZAH ..." /></div>
+      <button type="button" class="btn btn-navy" id="btnConfirmAddClass" style="width:100%; margin-bottom:10px;">+ Tambah Kelas</button>
+      <div id="listExistingClasses" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto;"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn btn-light" data-close="modClass">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modAddGuru">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">+ Tambah Guru KAFA</h3>
+      <div class="fg"><label>Nama Penuh Guru (satu baris satu nama)</label><textarea id="inpNewGuruNames" rows="3"></textarea></div>
+      <div class="fg"><label>Jawatan</label><input type="text" id="inpNewGuruRole" value="Guru KAFA" /></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modAddGuru">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnConfirmAddGuru">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modAddMurid">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">+ Tambah Pelajar KAFA</h3>
+      <div class="fg"><label>Kelas</label><select id="inpNewMuridClass"></select></div>
+      <div class="fg"><label>Nama Penuh Pelajar (satu baris seorang)</label><textarea id="inpNewMuridNames" rows="4"></textarea></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modAddMurid">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnConfirmAddMurid">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modPindah">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Pindah Kelas Pelajar</h3>
+      <div class="fg"><label>Pilih Kelas Baharu</label><select id="selTargetPindah"></select></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modPindah">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnConfirmPindah">Sahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modExport">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Laporan &amp; Eksport</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-wa" id="btnWaReport">Salin Laporan WhatsApp</button>
+        <button type="button" class="btn btn-navy" id="btnCsvReport">Muat Turun CSV (Excel)</button>
+        <button type="button" class="btn btn-light" id="btnJsonBackup">Muat Turun Sandaran JSON</button>
+        <button type="button" class="btn btn-light" id="btnPrintReport">Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-light" data-close="modExport">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modSync">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Pangkalan Data &amp; Penyegerakan</h3>
+      <p style="font-size:0.78rem; color:var(--ink-500); margin-bottom:8px;">
+        Google Sheet ID: <strong>1WFB1Z_f_u-f8wLsLEzgROAPr-tPDGAlNR5AsAJAqwVw</strong>
+      </p>
+      <div class="fg">
+        <label>Web App URL (/exec) — Tertanam &amp; Dikunci</label>
+        <input type="text" id="inpSyncExecUrl" readonly aria-readonly="true" style="background:var(--bg-muted);color:var(--navy-900);font-weight:700;" value="https://script.google.com/macros/s/AKfycbwlT76iVrX5MUX4VTEwRW-BqUnXxpeg5gXzxlZppSskEgxNW1feJQQ_byoIAzcoLKY4/exec" />
+      </div>
+      <div id="syncDiagMsg" style="font-size:0.75rem; color:var(--ink-700); background:var(--bg-muted); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:10px;">
+        Semua guru boleh membuka portal ini terus pada mana-mana pelayar tanpa memasukkan URL.
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-navy" id="btnSaveSyncUrl">Segerak Sekarang</button>
+        <button type="button" class="btn btn-light" id="btnPushNowModal">Hantar Data</button>
+        <button type="button" class="btn btn-light" data-close="modSync">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-bg" id="modEditGuru">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Nama &amp; Jawatan Guru</h3>
+      <input type="hidden" id="editGuruId" />
+      <div class="fg"><label>Nama Penuh Guru</label><input type="text" id="inpEditGuruName" /></div>
+      <div class="fg"><label>Jawatan</label><input type="text" id="inpEditGuruRole" /></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modEditGuru">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveEditGuru">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modEditMurid">
+    <div class="modal-card">
+      <h3 style="font-weight:800; margin-bottom:10px;">Edit Nama &amp; Kelas Pelajar</h3>
+      <input type="hidden" id="editMuridId" />
+      <div class="fg"><label>Nama Penuh Pelajar</label><input type="text" id="inpEditMuridName" /></div>
+      <div class="fg"><label>Kelas</label><select id="selEditMuridClass"></select></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-light" data-close="modEditMurid">Batal</button>
+        <button type="button" class="btn btn-navy" id="btnSaveEditMurid">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script id="seedCls" type="application/json">[{"name": "1 SYAFIE", "teacher": ""}, {"name": "1 HANAFI", "teacher": ""}, {"name": "2 SYAFIE", "teacher": ""}, {"name": "2 HANAFI", "teacher": ""}, {"name": "3 SYAFIE", "teacher": "USTAZAH FARAHWAHIDA"}, {"name": "3 HANAFI", "teacher": "USTAZAH ASMAA"}, {"name": "3 HAMBALI", "teacher": "USTAZAH NORIDA"}, {"name": "4 SYAFIE", "teacher": ""}, {"name": "4 HANAFI", "teacher": ""}, {"name": "4 HAMBALI", "teacher": ""}, {"name": "5 SYAFIE", "teacher": ""}, {"name": "5 HANAFI", "teacher": ""}, {"name": "5 MALIKI", "teacher": ""}, {"name": "5 HAMBALI", "teacher": ""}]</script>
+  <script id="seedStu" type="application/json">[{"id": "m_1", "name": "ADELIA NUR HADIRAH BINTI MUHAMMAD LUTFI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_2", "name": "AISY MEDINA BINTI MOHD AMIR AMRIE", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_3", "name": "AISYAH HUMAIRA BINTI MUHD NUR HAKIMIE", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_4", "name": "ANNUR DAMIAA BINTI MUHAMAD AKMAL HAKIM", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_5", "name": "DANIE EUSOFF BIN MOHD RIDZUAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_6", "name": "DHIYAT IFFAT NAWFAL BIN M0HD SAIFUL", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_7", "name": "HANNAN FARRAR BINTI MOHD AMIR", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_8", "name": "INDAH NUR ZULAIKHA BINTI ALIYAS", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_9", "name": "MUAYYAD UZAIR BIN MUKMIN ALI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_10", "name": "MUHAMMAD ADEEF IZZ RIFQI BIN MOHAMMAD SHUKRI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_11", "name": "MUHAMMAD AFIQ IMAN BIN MOHD ASROM", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_12", "name": "MUHAMMAD ALFAWWAZ BIN MOHAMAD HAFIZAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_13", "name": "MUHAMMAD ALFAYYAD BIN MOHAMAD HAFIZAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_14", "name": "MUHAMMAD AMMAR YUSUF BIN ZULKIFLI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_15", "name": "MUHAMMAD ARASH ARYAN BIN MOHD AMINUDIN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_16", "name": "MUHAMMAD AZAM BIN MOHD.AZHAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_17", "name": "MUHAMMAD HAFIY ZIQRI BIN ZULFAZLI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_18", "name": "MUHAMMAD IRFAN SOLEHIN BIN MOHD ALHADHI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_19", "name": "MUHAMMAD YUSUF ASHRAF BIN MOHAMAD FAUZI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_20", "name": "NUR AISY HADIRAH BINTI ZAKARIA", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_21", "name": "NUR HAFIY KHAYRA BINTI MOHD SYAFIEE", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_22", "name": "NUR HAYRA FARISYA BINTI MOHD HAFIZUDDIN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_23", "name": "NUR IRDINA RUMAISHA BINTI MOHAMED RIZAL", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_24", "name": "NUR KHALISHA RAIHANAH BINTI MOHD HAMIDI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_25", "name": "NUR NAURAH MEDINA BINTI MOHD SHADZRUL AZUAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_26", "name": "NURHAURA FIKRIYANI BINTI MUHAMMAD FIKRI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_27", "name": "NURSYIFFA AISYAH BINTI ASFZAN AQMAL", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_28", "name": "NURUL HUDA BINTI NOR HADI", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_29", "name": "PUTERA UMAR ANAQI BIN MOHD SHALIZAN", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_30", "name": "WAN MUHAMMAD WAZIF BIN WAN MOHD AL-AFIS", "kelas": "3 SYAFIE", "status": "aktif"}, {"id": "m_31", "name": "AINUR TASNEEM BINTI KHAIRUL IKHWAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_32", "name": "AMNA SOFEA BINTI HAFIZZUL AMRI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_33", "name": "AYREEN MARISSA BINTI ASHRAF FIRDHAUS", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_34", "name": "AZ-ZAYNA NUR FAQEEHA BINTI MOHD HANIFA", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_35", "name": "DARWISY ANAQI BIN MOHAMAD EZUAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_36", "name": "HAYYAN ANAQI BIN MOHAMAD HAIZAM", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_37", "name": "MUHAMMAD AARIZ ARRYAN BIN MOHD RUSDAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_38", "name": "MUHAMMAD AKIF BIN AWANG", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_39", "name": "MUHAMMAD AMMAR MIKHAIL BIN ANAS", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_40", "name": "MUHAMMAD AMSYAR FAKHRULLAH BIN NASRULLAH", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_41", "name": "MUHAMMAD FAIQ FAWWAZ BIN MOHD RIZAL HASSANI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_42", "name": "MUHAMMAD IQBAL HAQ BIN MOHD ZULHAFIZ", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_43", "name": "MUHAMMAD MIKHAIL BIN MOHD AZMI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_44", "name": "MUHAMMAD SYAHNAZ ZUFAIRY BIN MOHD HAHRIZAL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_45", "name": "MUHAMMAD UMAR ASHRAF BIN ABDUL RAHMAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_46", "name": "NUR AISY MIKAYLA BINTI MOHD HELMI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_47", "name": "NUR HANIS ZULAIKHA BINTI KHAIRUL NIZAM", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_48", "name": "NUR IFRA MIKAYLA BINTI MOHD ROSDI", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_49", "name": "NUR IZZARA SOFIA BINTI MUHAMMAD HAFIZ", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_50", "name": "NUR MEDINA MIKAYLA BINTI NASRUL NAIM", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_51", "name": "NUR SYAKILA HUMAIRA BINTI MOHD ROHAIZAL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_52", "name": "NUR ZULAIKHA EDINA BINTI MOHAMAD YUSOF", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_53", "name": "PUTERI NUR HANNAN UFAIRA BINTI UMAR ABDUL AZIZ", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_54", "name": "RIYYADH MUKHRIZ BIN AHMAD FAIZAL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_55", "name": "TENGKU ARSYAD BIN TENGKU OMAR IHSAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_56", "name": "TUAN ADHWA HASEEF BIN TUAN MOHD AIMAN", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_57", "name": "WAN AAIRA HANA BINTI WAN AZIZOL", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_58", "name": "WAN HUMAIRA TASNEEM BINTI WAN OMAR", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_59", "name": "ZAHRATUL SYIFA' HIJRAHTULLAH BINTI MOHD FAJAR HIJRAHTULLAH", "kelas": "3 HANAFI", "status": "aktif"}, {"id": "m_60", "name": "AALI THAQIF BIN MUHAMMAD AZRIFIKA", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_61", "name": "ADRA MARYAM BINTI MUHAMMAD ADAM", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_62", "name": "AMSYAR ARYAN BIN MOHD MAZLI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_63", "name": "ARIF BIN AFIF", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_64", "name": "BAHIRAH FATANAH BIN MUHAMMAD RAMLEE", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_65", "name": "DHIA NUR SYIFAA BINTI MOHD ELYAS", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_66", "name": "HAIKAL ARSYAD BIN MOHD SHAHFIFI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_67", "name": "HANNAN HAYFA BINTI MOHD FIKRI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_68", "name": "HASSAN DANIAL BIN MOHD AZIZIL ALIMIN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_69", "name": "INARA AISYAH BINTI MOHAMAD SAIFUL ANUAR", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_70", "name": "IZZAH SUMAYYAH BINTI MOHD ROSMAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_71", "name": "LUTH RAYYAN BIN MUHAMMAD AMIRUL FIRDAUS", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_72", "name": "MOHAMAD SAIF ANAS BIN MOHAMMAD SHAHREEN ANUAR", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_73", "name": "MUHAMMAD ALIFF BIN ZULKIFLI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_74", "name": "MUHAMMAD AMMAR HAKIM BIN HUZAIRI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_75", "name": "MUHAMMAD QAYYUM ERMAN BIN ABDUL ROFAR", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_76", "name": "MUHAMMAD RAIF RIFQI BIN ROZAMi", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_77", "name": "MUHAMMAD SAQEEF ARIQIN BIN MOHAMAD SAZWAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_78", "name": "MUHAMMAD YUSUF BIN MOHAMAD FAIZAL", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_79", "name": "MUHAMMAD ZAID HARITHSHAH BIN KAMARULSHAM", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_80", "name": "NOAH MIKHAEL AHMAD SUKRI BIN ABDUL HAKIM", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_81", "name": "NOUR ADNI BINTI MOHD AZRUL", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_82", "name": "NUR ADWAA AUREYLIA BINTI MOHD AZRI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_83", "name": "NUR AIMATUL ALFIA BINTI ALIF AZWAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_84", "name": "NUR ALMIRA RAISSA BINTI MOHD AZHARI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_85", "name": "NUR ARISSA SYAFIRA BINTI AHMAD KHAIRUDDIN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_86", "name": "NUR IMANI BINTI ZAINAL FARID", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_87", "name": "QIRANIA NAY AYRA BINTI MOHD FARHAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_88", "name": "SITI KHADEEJA BINTI MUHAMMAD FADZUAN", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_89", "name": "MUHAMMAD ALIEF IDHAM BIN MOHD MARZUKI", "kelas": "3 HAMBALI", "status": "aktif"}, {"id": "m_90", "name": "AISYAA QHAIRA BINTI MUHAMAD SHAHRUL SYUKRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_91", "name": "AISYAH NUR HUMAIRA BINTI HASBULLAH SUHAIMI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_92", "name": "ALEENA AISYAH BINTI NORSAHARULAZWA", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_93", "name": "IMAN SOFIA BINTI MOHAMMAD AMIRUL FIRDAUS", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_94", "name": "KAMIL QAID FIRASSALAM BIN KAMIL NASUHA", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_95", "name": "KHAYRA ALISHA BINTI ZULKIFLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_96", "name": "MARYAM SOFIA BINTI URWAH AS SAYUTHY", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_97", "name": "MUHAMMAD AIDIL ZAFRAN BIN MOHD SAFUAN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_98", "name": "MUHAMMAD AZRI AZIZI BIN ALIAS", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_99", "name": "MUHAMMAD FARIS ASYRAF BIN ZULKEFLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_100", "name": "MUHAMMAD FARIS NAUFAL BIN MOHD KHAIRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_101", "name": "MUHAMMAD FIRAS HARRAZ BIN MOHD ZULFAZLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_102", "name": "MUHAMMAD HADIF AMSYAR BIN ABDUL RAHMAN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_103", "name": "MUHAMMAD KHAIRINNUAIM BIN MOHAMAD ZAMRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_104", "name": "MUHAMMAD KHAIRUL SYAHMI BIN MOHD KHAIRULNIZAM", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_105", "name": "MUHAMMAD LUTH HAFIZ ZULKIFLI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_106", "name": "MUHAMMAD UMAR RAYYAN BIN MOHD ROSASRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_107", "name": "MUHAMMAD UWAIS BIN MOHD SYAWALLUDIN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_108", "name": "MUHAMMAD ZUL FARHAN BIN MUHAMMAD ZUL FATTAAH", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_109", "name": "NUR ESHAL BINTI MOHD FAIZAL", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_110", "name": "NUR FATHIAH IRDINA BINTI MOHAMAD HAFIZ", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_111", "name": "NUR IFFAT AMANI BINTI NUR IZUDDIN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_112", "name": "NUR JANNAH KAIYYISA BINTI MOHD KHAIRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_113", "name": "NUR JANNAH KHALILAH BINTI MOHD KHAIRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_114", "name": "NUR NADIA HUSNA BINTI MUHAMMAD ZAMRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_115", "name": "NUR NAJLA ARDEENA BINTI MOHD IZWAN FIKRI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_116", "name": "NUR SAFFA RAYHANA BINTI MUHD NURSYAHMI", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_117", "name": "NUR ZHAFEERAH HANAN BINTI AZIZ", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_118", "name": "PUTERI NUR AISYAH BINTI ZULHISAM", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_119", "name": "PUTRA AHNAF RIYADH BIN MOHD SYAFIRUL ADNAN", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_120", "name": "RAZEEN IRSYAD BIN MOHAMAD ZULKAINAL", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_121", "name": "SAQEEF ZYAD BIN MOHD AKMAL", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_122", "name": "SOFIA ARISSA BINTI MOHD SYAHRIL AMRIE", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_123", "name": "WAN AFIQ IRFAN BIN WAN KAMARUL RAFIQ", "kelas": "4 HAMBALI", "status": "aktif"}, {"id": "m_124", "name": "ADEEBA NUR SUMAYYAH BINTI MOHD ANUARUL FAIZ", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_125", "name": "AHMAD NURSHAHZHARIFF BIN AHMAD NURSHAHMRI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_126", "name": "AISHA ZARA ZALIYA BINTI AHAYMEE SHAH", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_127", "name": "AMMARA EL MEDINA BINTI MOHAMMAD HAZWAN HAFIZUDDIN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_128", "name": "ANGGUN MIKAYLA BINTI MOHD SHAHRUZZAMAN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_129", "name": "ARISSA IRDINA BINTI AZWARDI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_130", "name": "AUNA LUTHFA BINTI AHMAD AZAREEY", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_131", "name": "MALEK BIN MUHAMMAD ADHAM", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_132", "name": "MARYAM KHALIDA BINTI M SANI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_133", "name": "MEOR WAZIR AD DARWISH BIN MEOR AHMAD ARIFF", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_134", "name": "MIQAILA AMIRA RAIHANNA BINTI ABDUL RAHIM", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_135", "name": "MUAZ UKASYAH BIN MUKMIN ALI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_136", "name": "MUHAMAD FARIS DANISH BIN MD. DARUS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_137", "name": "MUHAMMAD AIDAN SOLIHIN BIN MOHD ALIAS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_138", "name": "MUHAMMAD AMRIN QHALIFF BIN MOHD AZMAN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_139", "name": "MUHAMMAD HAIDAR HAKEEM BIN MOHD HAFIZI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_140", "name": "MUHAMMAD HAZIQ BIN MOHD AZRUL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_141", "name": "MUHAMMAD MIZAN HARRAZ BIN KHAIRUL AZRI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_142", "name": "MUHAMMAD SHAUQI BIN MOHD SHAH FIZZAT", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_143", "name": "MUHAMMAD ZAIM ADHWA BIN MOHAMAD AMRI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_144", "name": "NIK MUHAMMAD ILMAN BIN NIK MOHD SARIFUDIN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_145", "name": "NOR AMANI MAISARAH BT MOHD NAZIR", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_146", "name": "NUR ADIRA RAMADHINA BINTI MOHD FIRDAUS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_147", "name": "NUR AINUL MARDHIAH BINTI ABDULLAH", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_148", "name": "NUR AISYAH HUMAIRA BINTI ANAS", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_149", "name": "NUR AYRA MEDINA BT ABDUL QAYYUM", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_150", "name": "NUR AYRA RIZQAH BINTI JAMALUDDIN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_151", "name": "NUR HUMAIRA BINTI AWANG", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_152", "name": "NUR JANNAHTUL MARDHIAH BINTI MOHD FAISAL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_153", "name": "NUR MARDHIYAH BINTI MALEK ANUAR", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_154", "name": "NUR SAHIRA RAMADHANI BINTI ABDUL RAHMAN", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_155", "name": "NURAINA AN NISAA' BINTI MOHD HAIZADIRUL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_156", "name": "NURHUMAIRA FIKRIYATI BINTI ABDUL ADL", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_157", "name": "NURUL DANIA RAISYA BINTI MOHAMAD SUHAIDI", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_158", "name": "RAISHA HASNA BINTI FAKHRUL ANWAR", "kelas": "4 HANAFI", "status": "aktif"}, {"id": "m_159", "name": "ADEEQ NAJWAN BIN MOHAMAD AIDIL SHAHRUL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_160", "name": "AHMAD AIMI ARIF AMMAR BIN HAMIZAL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_161", "name": "MUHAMMAD AMMAR DANIYAL BIN NOR AZAM", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_162", "name": "AMMAR MIKAIL BIN MOHD RIZUAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_163", "name": "AQIEF FIRASH BIN ABD SHUKOR", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_164", "name": "AYDAN EUSOFF BIN AHMAD YUSSAINI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_165", "name": "HARUN DARWISY BIN MOHD AZIZIL ALIMIN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_166", "name": "DANIAL ABDUL WAFI BIN MOHD EFFENDY", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_167", "name": "MUHAMMAD AFIF DARWISY BIN MAIZATULAXMAMI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_168", "name": "MUHAMMAD AIDIL ILHAM BIN MOHD IDZLAN AZLAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_169", "name": "MUHAMMAD AMMAR AMSYAR BIN SUKRI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_170", "name": "MUHAMMAD AQIL HAIKAL BIN OMAR", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_171", "name": "MUHAMMAD EILYAS BIN MOHD NOR HIZWAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_172", "name": "MUHAMMAD UWAIS MIKAIL BIN MOHD HADZMIE", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_173", "name": "MUHAMMAD YUSUF BIN FAIROL GHAZANI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_174", "name": "NOR FATEH MIKAIL BIN NOR AZFARRIZAL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_175", "name": "RIZQI NUR HAYYAN BIN MOHD A ROHIM", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_176", "name": "SHEIKH AMIRUL AQIL BIN SHEIKH AHMAD NAZRI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_177", "name": "IMAN IMANI ABDUL HAKIM", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_178", "name": "IRDINA AISYAH BINTI FAIZUL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_179", "name": "IZZ RAYSHA RAMADHANI BINTI MOHD NURHADI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_180", "name": "KHAYLA ARISHA BINTI JOHAN TASDIQI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_181", "name": "KHAYLA AYESHA BINTI JOHAN TASDIQI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_182", "name": "MIKAYLA AIESYAH BINTI MOHD FIRDOUS", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_183", "name": "NUR 'AISYAH ADAWIYAH BINTI MOHD KHAIRIL ADHWA'", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_184", "name": "NUR ALYA QAISARA BINTI CHE MOHD AZUAN", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_185", "name": "NUR DARWISYAH QAISARA BINTI ABDUL FALZAL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_186", "name": "NUR IRDINA AMANINA BINTI MOHD HAFIZUL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_187", "name": "NUR MAYA ALISHA BINTI ABDUL RAZZAQ", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_188", "name": "NUR NAWRA QADEEJA BINTI AHMAD FAUZI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_189", "name": "NUR SUMAYYAH BINTI ROSLI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_190", "name": "NUR SYAFIQAH AMANI BINTI MOHD ASROL", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_191", "name": "NURUL HIDAYATI HUSNA BINTI AL MALEK", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_192", "name": "SITI NUR AMMARA ZAHRA BINTI MOHD SYUKRI", "kelas": "4 SYAFIE", "status": "aktif"}, {"id": "m_193", "name": "AISY SYAHMIHADI BIN ZAKARIA", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_194", "name": "AMNA HAANIY BINTI AHMAD AZAREEY", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_195", "name": "AQIL ZIQRI BIN MOHD NASIR", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_196", "name": "AYDI ZAREER BIN AZUARDI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_197", "name": "DHIA UMAIRAH BINTI MOHAMAD SAIFUL", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_198", "name": "HARRAZ ILHAM BIN AMIR ZAIRI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_199", "name": "KHAIIZ AMSYAR BIN KHAIRYL BAZLILAH", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_200", "name": "MARYAM ADLINA BINTI MOHAMAD AZLI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_201", "name": "MOHAMAD RAQIB BIN MOHD RAFIDI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_202", "name": "MOHAMAD SYAHMI NAUFAL BIN MOHD AZEMAN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_203", "name": "MUHAMMAD ALIF DANIAL BIN MOHD AZHARI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_204", "name": "MUHAMMAD AMSYAR RAMADAN BIN MOHD AZRUL EFFENDI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_205", "name": "MUHAMMAD IMAN FARIS BIN ROSTAM", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_206", "name": "MUHAMMAD MUAZ BIN MOHD NOR HIZWAN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_207", "name": "MUHAMMAD SUFI SUFYAN BIN SHARIMI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_208", "name": "MUHAMMAD UMAR FATTAH BIN MOHD SYAWALLUDIN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_209", "name": "MUHAMMAD ZAIM HARRAZ BIN ZAMHANA", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_210", "name": "NORUL FATIN IFFAH BINTI AHMAD FAIZWAN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_211", "name": "NUR AISYAH BINTI MOHD SAIFUDDIN", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_212", "name": "NUR AMNA NASUHA BINTI MOHD SHAHRIL ADHA", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_213", "name": "NUR LUTHFIA BINTI MOHD DZULFAHMI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_214", "name": "NUR RANIA HUMAYRA BINTI YUSRI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_215", "name": "NUR WAZIRAH HUWAIDA BINTI MOHAMED NIZAM", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_216", "name": "NURALESYA ZAHRA BINTI MOHAMAD NASEER", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_217", "name": "REEFHAN AHMAD BIN LUTFI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_218", "name": "SITI NUR AMANDA ZAHRA BINTI ABDULLAH", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_219", "name": "SYIFA' NURQISYA BINTI MOHAMMAD ZULKIFLI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_220", "name": "UKKASYAH BIN JOHAN TASDIQI", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_221", "name": "WAN MUHAMMAD AL FURQAN BIN WAN MOHD AL-AFIS", "kelas": "5 HAMBALI", "status": "aktif"}, {"id": "m_222", "name": "ADZ RAIHANNA NASUHA BT KAMIL NASUHA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_223", "name": "AHMAD HARRAZ BIN AHMAD FADZLI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_224", "name": "AIN NUR QIESHA BINTI MUHAMAD HURAIRAH ADHA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_225", "name": "AMMAR MUQRI BIN NOR AZLAN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_226", "name": "AQIL TALHA BIN ROSMI RIZAL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_227", "name": "AZ-ZUHAA NUR MILLIY BINTI MOHD HANIFA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_228", "name": "AZZIM QHAIDIR BIN MOHAMAD AIDIL SHAHRUL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_229", "name": "HAFIY ZAIM BIN MOHD HAMIDI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_230", "name": "KHAIRUL NAU'FAL RAMADHAN BIN KHAIRUL NIZAM", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_231", "name": "MARYAM SABRINA BINTI MOHD SABRI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_232", "name": "MAYA FIDELIA BINTI MUHAMMAD FIRDAUS", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_233", "name": "MIKHAAILA IZANDRA BINTI HAIRUL ANUAR", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_234", "name": "MOHAMAD SAIF AMMAR BIN MOHAMAD SHAHREEN ANUAR", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_235", "name": "MUHAMMAD AFFAN EIMAN BIN AHMAD FAHMI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_236", "name": "MUHAMMAD AKIF BIN SYAH LOKMAN LUDZA", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_237", "name": "MUHAMMAD ARIQ BAIHAQI BIN MOHD TIRMIZI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_238", "name": "MUHAMMAD DAHIN AL IBAD BIN AL KHOTOB", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_239", "name": "MUHAMMAD FAROUQ HIJRAHTULLAH BIN MOHD FAJAR HIJRAHTULLAH", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_240", "name": "MUHAMMAD FIRASH ADHANI BIN MOHD FADILAH", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_241", "name": "MUHAMMAD HAZIQ ISKANDAR BIN ISMAIL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_242", "name": "MUHAMMAD IRSYAD AL HAKIM BIN MOHD ALIF", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_243", "name": "NOAH KARL RIDZQI BIN MOHD RIDZUAN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_244", "name": "NOR AISYAH BINTI AHMAD NOR FAKARUDDIN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_245", "name": "NUR AFIFA FITIYA BINTI NAJMUDDIN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_246", "name": "NUR AISYA HUMAIRAH BINTI SAIFULNIZAM", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_247", "name": "NUR AISYAH SOFIA BINTI MOHD AZRI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_248", "name": "NUR AULIA IZZATUNNISA BINTI MOHD ASROM", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_249", "name": "NUR DARWISYAH QASIH BINTI ADBUL FALZAL", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_250", "name": "NUR SYAMIMIE AIRIS BINTI AZMAN", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_251", "name": "SITI DAMIA TASNEEM BINTI MOHD ZIKRULLAH", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_252", "name": "ZARA NUR SUMAYYAH BINTI MOHD ZUWAIRIE ZAILANI", "kelas": "5 SYAFIE", "status": "aktif"}, {"id": "m_253", "name": "ALHAM RIFQI BIN AHMAD KUSYAIRI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_254", "name": "AYRA SAFIYA BINTI MOHAMAD NADZRIE", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_255", "name": "DANEAL MIKAIL BIN MOHAMMAD DANEAL AZWAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_256", "name": "FATHIYAH HUSNA BINTI MOHAMAD HAFIZAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_257", "name": "IDRIS MIKHAEL BIN MOHD NOORZAIDI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_258", "name": "MARSYA BINTI MUHAMAD ZAIFUL ASMI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_259", "name": "MOHAMAD ISKANDAR PUTRA BIN MOHAMAD SIRRI RAHMAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_260", "name": "MOHAMAD SHARHAN BIN MOHD SHUKRI SAIFULDIN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_261", "name": "MUHAMMAD ADAM RAYYAN BIN ANAS", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_262", "name": "MUHAMMAD AIDIL SHAHQIL BIN MOHD RIDUAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_263", "name": "MUHAMMAD AMMAR AMSYAR BIN MOHD AFFENDI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_264", "name": "MUHAMMAD FATHULLAH FAWWAZ BIN MOHD RIZAL HASSANI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_265", "name": "MUHAMMAD IMAN FIRDAUS BIN MUHAMAD HAMDAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_266", "name": "MUHAMMAD MUAZ HARRAZ BIN MOHD HAFIZUL", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_267", "name": "MUHAMMAD NAZRUL FAlZ BIN KHAIRUL MOHD AL HAFIZ", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_268", "name": "MUHAMMAD RAYYAN RAFIQQI BIN ROZAMI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_269", "name": "MUHAMMAD RIDWAN BIN FAIROL GHAZANI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_270", "name": "NUR AFRINA SOFIA BINTI MUHAMMAD NUR SYANIM", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_271", "name": "NUR ELENA ZULEYKHA BINTI ABDUL AZIZ", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_272", "name": "NUR IRIS MEDINA BINTI MOHAMAD YUSOF", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_273", "name": "NUR MIHRIMAH AL AZWA BINTI MUHAMMAD ADHAM", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_274", "name": "NUR QAISARA BATRISYIA BINTI MOHD ZULKIFLI", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_275", "name": "NUR RAANIYA HUMAYRAA BINTI SHAZLAN FAISH", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_276", "name": "PUTERI DZAKIRA AFTANI BINTI MOHD SHALIZAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_277", "name": "SHEIKH KHALISH HAKEEM BIN SHEIKH HADIZAN", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_278", "name": "SYED ZAKWAN RIFQI BIN SYED PUTERA NUR HISYAM", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_279", "name": "WAN MUHAMMAD FIRAS BIN WAN MOHD FAIZAL", "kelas": "5 MALIKI", "status": "aktif"}, {"id": "m_280", "name": "ADAM JOE MIKHAEL BIN ABDUL KHAFIDH", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_281", "name": "ADDEENA MU'AZARAH BINTI MOHD AFIQ", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_282", "name": "AMAL HAKEEMAH BINTI AHMAD TAKHAIRI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_283", "name": "AMEERUL HAADZIQ QISMIL BIN SAIFULAZRI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_284", "name": "ANGGUN AZAHRA BINTI MOHD KHAIRUDDIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_285", "name": "FAREESSA NUR EDREENA BINTI MOHAMMAD SABREE", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_286", "name": "FATIMATUZZAHRA SOFEA BINTI BADARUDDIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_287", "name": "HAIZAARA BINTI HASHIMY", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_288", "name": "HAZEQAH AMANY BINTI MOHAMAD AKRAM", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_289", "name": "KAYLA AISYA IRDINA BINTI MOHAMAD SYAKIR SAFWAT", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_290", "name": "MUHAMMAD ADIB IZZ ZIKRI BIN MOHAMMAD SHUKRI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_291", "name": "MUHAMMAD AMIR HAKIM BIN MUHAMMAD LUTFI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_292", "name": "MUHAMMAD AMMAR RIFQI BIN BAIHAQY", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_293", "name": "MUHAMMAD HAZIQ BIN MOHD AZMI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_294", "name": "MUHAMMAD UMAR SHAMIL BIN HISHAM", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_295", "name": "MUHAMMAD ZHARIF SUFI BIN ZULKEFLI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_296", "name": "NUR AMNA ZAFRA BINTI MOHAMAD IKHWAN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_297", "name": "NUR ARISSA BINTI KHAIRUL ABIDIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_298", "name": "NUR HUMAIRAH BINTI MUHAMMAD HANIFF", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_299", "name": "NUR ILYANA BINTI AZHAR", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_300", "name": "NUR LIYANA HAZIQAH BINTI MUHAMMAD FAIZ", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_301", "name": "NUR LIYANA SYAKIRAH BINTI MUHAMMAD FAIZ", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_302", "name": "NUR MUAZARA ULFA BINTI ABDUL MUKMIN", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_303", "name": "NUR ZAIRA SYAFINA BINTI ZULKIFLI", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_304", "name": "UMMI KALSUM MAISARA BINTI MOHD AZHAR", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_305", "name": "WAN HUMAIRA RAISSA BINTI WAN OMAR", "kelas": "5 HANAFI", "status": "aktif"}, {"id": "m_306", "name": "ZULFA MARYAM BINTI QUMEYZA SAFWAN", "kelas": "5 HANAFI", "status": "aktif"}]</script>
+  <script>
+    (function () {
+      var STORE_KEY = "kafa_skss_v12_state";
+      var SYNC_KEY = "kafa_skss_v12_sync_url";
+      var EMBEDDED_EXEC_URL = "https://script.google.com/macros/s/AKfycbwlT76iVrX5MUX4VTEwRW-BqUnXxpeg5gXzxlZppSskEgxNW1feJQQ_byoIAzcoLKY4/exec";
+      var DEF_LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NiIgZmlsbD0iIzJlMTA2NSIgc3Ryb2tlPSIjZmFjYzE1IiBzdHJva2Utd2lkdGg9IjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmVmMDhhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMyIvPgogIDx0ZXh0IHg9IjYwIiB5PSI1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZkZTA0NyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI5MDAiPktBRkE8L3RleHQ+CiAgPHRleHQgeD0iNjAiIHk9IjcxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMS41IiBmb250LXdlaWdodD0iODAwIj5TSyBTVU5HQUkgU09JPC90ZXh0PgogIDx0ZXh0IHg9IjYwIiB5PSI4OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZlZjA4YSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOS41IiBmb250LXdlaWdodD0iNzAwIj5LVUFOVEFOPC90ZXh0Pgo8L3N2Zz4=";
+      var DEF_JATA = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NiIgZmlsbD0iIzExMTgyNyIgc3Ryb2tlPSIjZmFjYzE1IiBzdHJva2Utd2lkdGg9IjUiLz4KICA8cmVjdCB4PSIyOCIgeT0iMzYiIHdpZHRoPSI2NCIgaGVpZ2h0PSIyMiIgZmlsbD0iI2ZmZmZmZiIvPgogIDxyZWN0IHg9IjI4IiB5PSI1OCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjIyIiBmaWxsPSIjMTExODI3Ii8+CiAgPHRleHQgeD0iNjAiIHk9IjI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmRlMDQ3IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCI+TkVHRVJJIFBBSEFORzwvdGV4dD4KICA8dGV4dCB4PSI2MCIgeT0iOTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZWYwOGEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iODAwIj5KQVRBIFJBU01JPC90ZXh0Pgo8L3N2Zz4=";
+      var DEF_GURU = [
+        { id: "g_1", name: "ASMAA BINTI SHAFIE", role: "Ketua Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_2", name: "AIN NADHIRAH BINTI ROSDI", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_3", name: "NOR IDAYU BINTI MUSA", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_4", name: "HALIAH UMIRAH BT HAMILUDIN", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_5", name: "ROHAIZAN BINT ZAINUDDIN", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_6", name: "NURUL NAJIHAH BINTI MT AZIZI", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_7", name: "MAZZAITUL 'AMIRAH BINTI MOHD NAZRI", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_8", name: "NORIDA BINTI ISMAIL", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_9", name: "FARAH WAHIDAH BINTI ABDUL RAZAK", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_10", name: "NUR AIN AQILAH BINTI MOHD JIZAT", role: "Guru KAFA", initSakit: 0, initCrk: 0 },
+        { id: "g_11", name: "NURULHUSNA FARHANA BINTI MOHD AMZAN", role: "Guru KAFA", initSakit: 0, initCrk: 0 }
+      ];
+
+      var memStore = {};
+      function getS(k) { try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); } catch (e) { return memStore[k] || null; } }
+      function setS(k, v) {
+        memStore[k] = v;
+        try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
+        if (k === STORE_KEY) {
+          try { window.name = "KAFA_STATE:" + v; } catch (e) {}
+        }
+      }
+      try { if (window.localStorage) window.localStorage.removeItem(SYNC_KEY); } catch (e) {}
+      setS(SYNC_KEY, EMBEDDED_EXEC_URL);
+      function getSyncUrl() { return EMBEDDED_EXEC_URL; }
+
+      function todayStr() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0]; }
+      function nowStr() { return new Date().toLocaleTimeString("ms-MY", { hour: "2-digit", minute: "2-digit" }); }
+      function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function toast(m) {
+        var el = document.getElementById("toastBox"); if (!el) return;
+        el.textContent = m; el.classList.add("show");
+        clearTimeout(window.__tTimer); window.__tTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+      }
+
+      function loadInitialState() {
+        try {
+          var raw = getS(STORE_KEY);
+          if (!raw && typeof window !== "undefined" && window.name && window.name.indexOf("KAFA_STATE:") === 0) {
+            raw = window.name.slice(11);
+          }
+          if (raw) { var p = JSON.parse(raw); if (p && Array.isArray(p.guruList) && p.guruList.length && Array.isArray(p.classes) && Array.isArray(p.muridList)) return p; }
+        } catch (e) {}
+        return {
+          sessionYear: 2027, jawiName: "كافا سكوله كبڠساءن سوڠاي سوي",
+          schoolName: "KAFA SEKOLAH KEBANGSAAN SUNGAI SOI", address: "25150 KUANTAN, PAHANG.",
+          email: "kafasksgsoi2024@gmail.com", schoolCode: "CBA 4104", upkkCode: "C04075",
+          headTeacher: "USTAZAH ASMAA BINTI SHAFIE", kafaWeekdays: [1, 2, 4],
+          customLogo: "", customJata: "", guruList: DEF_GURU.slice(),
+          classes: JSON.parse(document.getElementById("seedCls").textContent),
+          muridList: JSON.parse(document.getElementById("seedStu").textContent), records: {}
+        };
+      }
+
+      var state = loadInitialState();
+      var STREAM_RANK = { "SYAFIE": 1, "HANAFI": 2, "MALIKI": 3, "HAMBALI": 4 };
+      function compareClassOrder(a, b) {
+        var an = String((a && a.name) || a || "").trim().toUpperCase(), bn = String((b && b.name) || b || "").trim().toUpperCase();
+        var ma = an.match(/^(\d+)\s*(.*)$/), mb = bn.match(/^(\d+)\s*(.*)$/);
+        if (ma && mb) {
+          var ya = parseInt(ma[1], 10), yb = parseInt(mb[1], 10);
+          if (ya !== yb) return ya - yb;
+          var sa = ma[2].trim(), sb = mb[2].trim();
+          var ra = STREAM_RANK[sa] || 99, rb = STREAM_RANK[sb] || 99;
+          return ra !== rb ? ra - rb : sa.localeCompare(sb);
+        }
+        return an.localeCompare(bn);
+      }
+      function sortClasses() { if (Array.isArray(state.classes)) state.classes.sort(compareClassOrder); }
+      sortClasses();
+
+      var VIEW_KEY = "kafa_skss_v12_view";
+      var savedView = {};
+      try {
+        var rawV = getS(VIEW_KEY) || (window.name && window.name.indexOf("KAFA_VIEW:") === 0 ? window.name.slice(10) : "");
+        if (rawV) savedView = JSON.parse(rawV) || {};
+      } catch (e) {}
+      var activeTab = (savedView.tab && ["guru", "murid", "kalendar", "baki_cuti", "analisis"].indexOf(savedView.tab) !== -1) ? savedView.tab : "guru";
+      var activeDate = (savedView.date && /^\d{4}-\d{2}-\d{2}$/.test(savedView.date)) ? savedView.date : todayStr();
+      var activeClass = (savedView.kelas) ? savedView.kelas : ((state.classes[0] && state.classes[0].name) ? state.classes[0].name : "1 SYAFIE");
+      var selectedIds = {};
+      var __lastLocalEditTs = 0;
+
+      var guruFilter = "all";
+      var muridFilter = "all";
+      var PENDING_KEY = "kafa_skss_pending_sync";
+
+      function updateSyncBadge(mode, txt) {
+        var el = document.getElementById("syncStatusBadge");
+        if (!el) return;
+        el.className = "sync-badge " + (mode || "ok");
+        el.textContent = "● " + txt;
+      }
+
+      function markPendingSync(isPending) {
+        try {
+          if (window.localStorage) {
+            if (isPending) window.localStorage.setItem(PENDING_KEY, "1");
+            else window.localStorage.removeItem(PENDING_KEY);
+          }
+        } catch (e) {}
+      }
+      function hasPendingSync() {
+        try { return window.localStorage && window.localStorage.getItem(PENDING_KEY) === "1"; } catch (e) { return false; }
+      }
+
+
+      function saveViewState() {
+        var payload = JSON.stringify({ tab: activeTab, date: activeDate, kelas: activeClass });
+        setS(VIEW_KEY, payload);
+        try { window.name = "KAFA_VIEW:" + payload; } catch (e) {}
+      }
+
+      function persist(skipPush) {
+        if (!skipPush) {
+          __lastLocalEditTs = Date.now();
+          state.updatedAt = new Date().toISOString();
+        }
+        setS(STORE_KEY, JSON.stringify(state));
+        saveViewState();
+        if (!skipPush) pushCloud();
+      }
+      function getDayObj() { if (!state.records) state.records = {}; if (!state.records[activeDate]) state.records[activeDate] = { guru: {}, murid: {} }; return state.records[activeDate]; }
+      function isKafaDay(iso) { var p = iso.split("-"); var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); return (state.kafaWeekdays || [1, 2, 4]).indexOf(dt.getDay()) !== -1; }
+      function calcLeave(g) {
+        var yr = String(state.sessionYear || 2027), s = Number(g.initSakit || 0), c = Number(g.initCrk || 0);
+        Object.keys(state.records || {}).forEach(function (dk) {
+          if (dk.indexOf(yr + "-") === 0 && state.records[dk] && state.records[dk].guru && state.records[dk].guru[g.id]) {
+            var st = state.records[dk].guru[g.id].status;
+            if (st === "cuti_sakit") s++; else if (st === "cuti_crk") c++;
+          }
+        });
+        return { s: s, rs: Math.max(0, 15 - s), c: c, rc: Math.max(0, 7 - c) };
+      }
+
+      function setSyncLabel(txt) {
+        ["railSyncTxt", "mSyncTxt"].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = txt; });
+      }
+      function renderEmblems() {
+        var lSrc = (state.customLogo && state.customLogo.length > 20) ? state.customLogo : DEF_LOGO;
+        var jSrc = (state.customJata && state.customJata.length > 20) ? state.customJata : DEF_JATA;
+        if (!state.customLogo) state.customLogo = DEF_LOGO;
+        if (!state.customJata) state.customJata = DEF_JATA;
+        ["boxLogo", "railLogo"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + lSrc + "' alt='Logo Sekolah' />"; });
+        ["boxJata", "railJata"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = "<img src='" + jSrc + "' alt='Jata Negeri Pahang' />"; });
+      }
+
+      function renderTopMeta() {
+        var yr = state.sessionYear || 2027;
+        ["dispYear", "railYear", "dispCalYear", "dispCutiYear", "dispAnYear"].forEach(function (id) { document.getElementById(id).textContent = yr; });
+        document.getElementById("dispJawi").textContent = state.jawiName || "";
+        document.getElementById("dispSchoolName").textContent = state.schoolName || "";
+        document.getElementById("dispSchoolAddr").textContent = state.address || "";
+        document.getElementById("dispEmail").textContent = state.email || "-";
+        document.getElementById("dispCode").textContent = state.schoolCode || "-";
+        document.getElementById("dispUpkk").textContent = state.upkkCode || "-";
+        document.getElementById("dispHead").textContent = state.headTeacher || "-";
+        document.getElementById("inpDate").value = activeDate;
+        ["hdrGuruCount", "navGuruCnt", "railGuruCnt"].forEach(function (id) { document.getElementById(id).textContent = state.guruList.length; });
+        document.getElementById("dispDayBanner").textContent = (isKafaDay(activeDate) ? "HARI KAFA • " : "TIADA KAFA • ") + activeDate;
+      }
+
+      function renderKpis() {
+        var dr = getDayObj(), tot = 0, h = 0, s = 0, c = 0, r = 0;
+        if (activeTab !== "murid") {
+          tot = state.guruList.length;
+          state.guruList.forEach(function (g) {
+            var st = dr.guru[g.id] && dr.guru[g.id].status;
+            if (st === "hadir") h++; else if (st === "cuti_sakit") s++; else if (st === "cuti_crk") c++; else if (st === "rasmi") r++;
+          });
+          document.getElementById("klTotal").textContent = "Guru";
+          document.getElementById("klSakit").textContent = "Sakit (15H)";
+          document.getElementById("klCuti").textContent = "CRK (7H)";
+          document.getElementById("klRasmi").textContent = "Rasmi";
+        } else {
+          var list = state.muridList.filter(function (m) { return m.status !== "berhenti" && (activeClass === "SEMUA" || m.kelas === activeClass); });
+          tot = list.length;
+          list.forEach(function (m) {
+            var st = dr.murid[m.id] && dr.murid[m.id].status;
+            if (st === "hadir") h++; else if (st === "sakit") s++; else if (st === "urusan_keluarga") c++; else if (st === "tidak_hadir") r++;
+          });
+          document.getElementById("klTotal").textContent = activeClass === "SEMUA" ? "Murid" : activeClass;
+          document.getElementById("klSakit").textContent = "Sakit";
+          document.getElementById("klCuti").textContent = "Keluarga";
+          document.getElementById("klRasmi").textContent = "T. Hadir";
+        }
+        document.getElementById("kpiTotal").textContent = tot;
+        document.getElementById("kpiHadir").textContent = h;
+        document.getElementById("kpiSakit").textContent = s;
+        document.getElementById("kpiCuti").textContent = c;
+        document.getElementById("kpiRasmi").textContent = r;
+      }
+
+      function renderGuru() {
+        var q = (document.getElementById("inpSearchGuru").value || "").trim().toLowerCase(), dr = getDayObj();
+        var list = state.guruList.filter(function (g) { var stNow = dr.guru[g.id] && dr.guru[g.id].status; var matchF = guruFilter === "all" || !stNow; return matchF && (!q || g.name.toLowerCase().indexOf(q) !== -1 || (g.role || "").toLowerCase().indexOf(q) !== -1); });
+        document.getElementById("guruListWrap").innerHTML = list.map(function (g, i) {
+          var rec = dr.guru[g.id] || {}, st = rec.status || "", lv = calcLeave(g);
+          return "<div class='row-card'><div class='row-left'><span class='row-idx'>" + (i + 1) + "</span><div style='flex:1;min-width:0;'><div class='row-name'>" + esc(g.name) + "</div><div class='row-sub'><span>" + esc(g.role || "Guru KAFA") + (rec.time ? " • " + esc(rec.time) : "") + "</span><span class='pill-info'>Sakit: " + lv.s + "/15</span><span class='pill-info'>CRK: " + lv.c + "/7</span></div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-guru='" + g.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "cuti_sakit" ? "on-cuti_sakit" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_sakit'>Sakit</button><button type='button' class='st-btn " + (st === "cuti_crk" ? "on-cuti_crk" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='cuti_crk'>CRK</button><button type='button' class='st-btn " + (st === "rasmi" ? "on-rasmi" : "") + "' data-kind='guru' data-id='" + g.id + "' data-st='rasmi'>Rasmi</button></div><input type='text' class='note-box' data-nkind='guru' data-id='" + g.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+        }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada guru ditemui.</p>";
+        renderKpis();
+      }
+
+      function getActiveMuridList() { return state.muridList.filter(function (m) { return m.status !== "berhenti"; }); }
+      function updateSelUI(visList) {
+        var keys = Object.keys(selectedIds).filter(function (k) { return selectedIds[k]; });
+        document.getElementById("dispSelCount").textContent = "(" + keys.length + ")";
+        ["btnBulkPindah", "btnBulkBerhenti", "btnBulkBuang"].forEach(function (id) { document.getElementById(id).disabled = keys.length === 0; });
+        document.getElementById("chkAllMurid").checked = !!(visList && visList.length && visList.every(function (m) { return !!selectedIds[m.id]; }));
+      }
+
+      function renderMurid() {
+        sortClasses();
+        var activeAll = getActiveMuridList(), sel = document.getElementById("selClass");
+        var opts = "<option value='SEMUA'" + (activeClass === "SEMUA" ? " selected" : "") + ">SEMUA KELAS (" + activeAll.length + ")</option>";
+        state.classes.forEach(function (c) {
+          var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
+          opts += "<option value='" + esc(c.name) + "'" + (activeClass === c.name ? " selected" : "") + ">" + esc(c.name) + " (" + cnt + ")</option>";
+        });
+        sel.innerHTML = opts;
+        var chips = "<button type='button' class='cls-chip " + (activeClass === "SEMUA" ? "active" : "") + "' data-cls='SEMUA'>Semua (" + activeAll.length + ")</button>";
+        state.classes.forEach(function (c) {
+          var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
+          chips += "<button type='button' class='cls-chip " + (activeClass === c.name ? "active" : "") + "' data-cls='" + esc(c.name) + "'>" + esc(c.name) + " (" + cnt + ")</button>";
+        });
+var cObj = state.classes.find(function (c) { return c.name === activeClass; });
+        document.getElementById("dispClassTeacher").textContent = cObj && cObj.teacher ? ("Guru Kelas: " + cObj.teacher) : ("Kelas Aktif: " + activeClass);
+
+        var q = (document.getElementById("inpSearchMurid").value || "").trim().toLowerCase(), dr = getDayObj();
+        var vis = activeAll.filter(function (m) { var stNow = dr.murid[m.id] && dr.murid[m.id].status; var matchF = muridFilter === "all" || !stNow; return matchF && (activeClass === "SEMUA" || m.kelas === activeClass) && (!q || m.name.toLowerCase().indexOf(q) !== -1); });
+        updateSelUI(vis);
+        document.getElementById("muridListWrap").innerHTML = vis.map(function (m, i) {
+          var rec = dr.murid[m.id] || {}, st = rec.status || "", chk = !!selectedIds[m.id];
+          return "<div class='row-card'><div class='row-left'><input type='checkbox' class='row-chk' data-mid='" + m.id + "' " + (chk ? "checked" : "") + " style='width:18px;height:18px;margin-top:4px;' /><div style='flex:1;min-width:0;'><div class='row-name'>" + (i + 1) + ". " + esc(m.name) + "</div></div><button type='button' class='btn btn-light' style='padding:4px 9px;min-height:30px;font-size:0.72rem;' data-edit-murid='" + m.id + "'>Edit</button></div><div class='row-right'><div class='status-grid'><button type='button' class='st-btn " + (st === "hadir" ? "on-hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='hadir'>Hadir</button><button type='button' class='st-btn " + (st === "urusan_keluarga" ? "on-urusan_keluarga" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='urusan_keluarga'>Keluarga</button><button type='button' class='st-btn " + (st === "sakit" ? "on-sakit" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='sakit'>Sakit</button><button type='button' class='st-btn " + (st === "tidak_hadir" ? "on-tidak_hadir" : "") + "' data-kind='murid' data-id='" + m.id + "' data-st='tidak_hadir'>T. Hadir</button></div><input type='text' class='note-box' data-nkind='murid' data-id='" + m.id + "' placeholder='Catatan...' value='" + esc(rec.note || "") + "' /></div></div>";
+        }).join("") || "<p style='text-align:center;padding:14px;color:#6b7280;'>Tiada pelajar.</p>";
+        renderKpis();
+      }
+
+      function renderCalendar() {
+        var yr = Number(state.sessionYear || 2027), mNames = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"], html = "";
+        for (var m = 1; m <= 12; m++) {
+          var first = new Date(yr, m - 1, 1).getDay(), totalD = new Date(yr, m, 0).getDate(), cells = "<tr>", col = first;
+          for (var e = 0; e < first; e++) cells += "<td></td>";
+          for (var d = 1; d <= totalD; d++) {
+            var iso = yr + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+            var cls = (isKafaDay(iso) ? "kafa-day " : "") + (iso === activeDate ? "sel-day" : "");
+            cells += "<td class='" + cls + "' data-calpick='" + iso + "'>" + d + "</td>";
+            col++; if (col === 7 && d < totalD) { cells += "</tr><tr>"; col = 0; }
+          }
+          while (col > 0 && col < 7) { cells += "<td></td>"; col++; }
+          html += "<div class='cal-card'><div class='cal-head'>" + mNames[m - 1] + " " + yr + "</div><table class='cal-tbl'><thead><tr><th>Ahd</th><th>Isn</th><th>Sel</th><th>Rab</th><th>Kha</th><th>Jum</th><th>Sab</th></tr></thead><tbody>" + cells + "</tr></tbody></table></div>";
+        }
+        document.getElementById("calMonthsWrap").innerHTML = html;
+      }
+
+      function renderCuti() {
+        document.getElementById("cutiListWrap").innerHTML = "<table class='tbl'><thead><tr><th>Nama Guru</th><th>Cuti Sakit (15H)</th><th>Cuti CRK (7H)</th><th>Status</th></tr></thead><tbody>" + state.guruList.map(function (g, i) {
+          var lv = calcLeave(g);
+          var warn = (lv.rs <= 3 || lv.rc <= 2);
+          var badge = warn ? "<span class='leave-warn'>Hampir Habis</span>" : "<span class='leave-ok'>Normal</span>";
+          return "<tr><td><strong>" + (i + 1) + ". " + esc(g.name) + "</strong></td><td>" + lv.s + "/15 (Baki " + lv.rs + ")</td><td>" + lv.c + "/7 (Baki " + lv.rc + ")</td><td>" + badge + "</td></tr>";
+        }).join("") + "</tbody></table>";
+      }
+
+
+      function renderAnalisis() {
+        var yr = String(state.sessionYear || 2027);
+        var modeEl = document.getElementById("selAnMode");
+        var catEl = document.getElementById("selAnCat");
+        var dateEl = document.getElementById("inpAnDate");
+        var monthEl = document.getElementById("selAnMonth");
+        var clsEl = document.getElementById("selAnClass");
+        if (!modeEl || !catEl) return;
+
+        var mode = modeEl.value;
+        var cat = catEl.value;
+        if (!dateEl.value) dateEl.value = activeDate;
+        if (!monthEl.value) monthEl.value = activeDate.slice(5, 7);
+
+        document.getElementById("wrapAnDate").classList.toggle("hidden", mode !== "harian");
+        document.getElementById("wrapAnMonth").classList.toggle("hidden", mode !== "bulanan");
+        document.getElementById("wrapAnClass").classList.toggle("hidden", cat !== "murid");
+
+        // Populate class dropdown
+        var prevCls = clsEl.value || "SEMUA";
+        sortClasses();
+        clsEl.innerHTML = "<option value='SEMUA'>SEMUA KELAS</option>" + state.classes.map(function (c) {
+          return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>";
+        }).join("");
+        if ([].slice.call(clsEl.options).some(function (o) { return o.value === prevCls; })) clsEl.value = prevCls;
+
+        var targetDates = [];
+        var allRecKeys = Object.keys(state.records || {}).sort();
+        if (mode === "harian") {
+          targetDates = [dateEl.value || activeDate];
+        } else {
+          var ymPrefix = yr + "-" + monthEl.value + "-";
+          targetDates = allRecKeys.filter(function (dk) { return dk.indexOf(ymPrefix) === 0; });
+        }
+
+        var items = [];
+        var labels = [];
+        if (cat === "guru") {
+          items = state.guruList.slice();
+          labels = ["Hadir", "Sakit", "CRK", "Rasmi"];
+        } else {
+          var selK = clsEl.value || "SEMUA";
+          items = getActiveMuridList().filter(function (m) { return selK === "SEMUA" || m.kelas === selK; });
+          labels = ["Hadir", "Sakit", "Keluarga", "T. Hadir"];
+        }
+
+        var stKeys = cat === "guru"
+          ? ["hadir", "cuti_sakit", "cuti_crk", "rasmi"]
+          : ["hadir", "sakit", "urusan_keluarga", "tidak_hadir"];
+
+        var totH = 0, totS = 0, totC = 0, totR = 0, totSlots = 0;
+        var rowsHtml = items.map(function (item, idx) {
+          var cH = 0, cS = 0, cC = 0, cR = 0, notes = [];
+          targetDates.forEach(function (dk) {
+            var dayMap = state.records && state.records[dk] && state.records[dk][cat];
+            var rec = dayMap && dayMap[item.id];
+            if (rec && rec.status) {
+              if (rec.status === stKeys[0]) cH++;
+              else if (rec.status === stKeys[1]) cS++;
+              else if (rec.status === stKeys[2]) cC++;
+              else if (rec.status === stKeys[3]) cR++;
+              if (rec.note && mode === "harian") notes.push(rec.note);
+            }
+          });
+          totH += cH; totS += cS; totC += cC; totR += cR;
+          var recorded = cH + cS + cC + cR;
+          totSlots += recorded;
+          var pct = recorded > 0 ? Math.round((cH / recorded) * 100) + "%" : "-";
+          var sub = cat === "guru" ? esc(item.role || "Guru KAFA") : "";
+          return "<tr>" +
+            "<td>" + (idx + 1) + "</td>" +
+            "<td><strong>" + esc(item.name) + "</strong>" + (sub ? "<br><small style='color:var(--ink-500);'>" + sub + "</small>" : "") + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#15803d;'>" + cH + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#c2410c;'>" + cS + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#1f3566;'>" + cC + "</td>" +
+            "<td style='text-align:center;font-weight:700;color:#b45309;'>" + cR + "</td>" +
+            "<td style='text-align:center;font-weight:800;'>" + pct + "</td>" +
+            (mode === "harian" ? "<td>" + esc(notes.join("; ") || "-") + "</td>" : "") +
+          "</tr>";
+        }).join("");
+
+        var overallPct = totSlots > 0 ? Math.round((totH / totSlots) * 100) + "%" : "0%";
+        document.getElementById("anSummaryCards").innerHTML =
+          "<div class='kpi'><div class='n'>" + items.length + "</div><div class='l'>" + (cat === "guru" ? "Jumlah Guru" : "Jumlah Murid") + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#15803d;'><div class='n' style='color:#15803d;'>" + totH + "</div><div class='l'>" + labels[0] + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#c2410c;'><div class='n' style='color:#c2410c;'>" + totS + "</div><div class='l'>" + labels[1] + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#1f3566;'><div class='n' style='color:#1f3566;'>" + totC + "</div><div class='l'>" + labels[2] + "</div></div>" +
+          "<div class='kpi' style='border-top-color:#b45309;'><div class='n' style='color:#b45309;'>" + overallPct + "</div><div class='l'>Peratus Hadir</div></div>";
+
+        var periodTitle = mode === "harian"
+          ? ("Tarikh: " + (dateEl.value || activeDate))
+          : ("Bulan: " + monthEl.options[monthEl.selectedIndex].text + " " + yr + " (" + targetDates.length + " hari direkod)");
+
+        var pm = document.getElementById("anPrintMeta");
+        if (pm) pm.textContent = "Dicetak pada: " + new Date().toLocaleString("ms-MY") + " • " + periodTitle;
+        var sh = document.getElementById("anSignHead");
+        if (sh) sh.textContent = state.headTeacher || "USTAZAH ASMAA BINTI SHAFIE";
+        document.getElementById("anTableWrap").innerHTML =
+          "<div style='padding:10px 12px;background:var(--bg-muted);border-bottom:1px solid var(--line);font-size:0.8rem;font-weight:700;color:var(--navy-900);'>" +
+            "Laporan " + (mode === "harian" ? "Harian" : "Bulanan") + " • " + (cat === "guru" ? "Guru KAFA" : ("Murid KAFA (" + (clsEl.value || "SEMUA") + ")")) + " • " + periodTitle +
+          "</div>" +
+          "<table class='tbl'><thead><tr>" +
+            "<th>Bil</th><th>Nama</th><th style='text-align:center;'>" + labels[0] + "</th><th style='text-align:center;'>" + labels[1] + "</th><th style='text-align:center;'>" + labels[2] + "</th><th style='text-align:center;'>" + labels[3] + "</th><th style='text-align:center;'>% Hadir</th>" +
+            (mode === "harian" ? "<th>Catatan</th>" : "") +
+          "</tr></thead><tbody>" + (rowsHtml || "<tr><td colspan='8' style='text-align:center;padding:14px;color:#6b7280;'>Tiada rekod.</td></tr>") + "</tbody></table>";
+      }
+
+      function renderClassModalList() {
+        sortClasses(); var activeAll = getActiveMuridList();
+        document.getElementById("listExistingClasses").innerHTML = state.classes.map(function (c) {
+          var cnt = activeAll.filter(function (m) { return m.kelas === c.name; }).length;
+          return "<div style='display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--bg-muted);border-radius:8px;border:1px solid var(--line);'><div><strong>" + esc(c.name) + "</strong> (" + cnt + ")<br><small style='color:var(--ink-500);'>" + esc(c.teacher || "Tiada guru kelas") + "</small></div><button type='button' class='btn btn-danger' style='padding:4px 8px;min-height:28px;font-size:0.72rem;' data-delcls='" + esc(c.name) + "'>Padam</button></div>";
+        }).join("");
+      }
+
+      function switchTab(t) {
+        activeTab = t;
+        document.querySelectorAll(".nav-tab, .rail-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === t); });
+        document.getElementById("panelGuru").classList.toggle("hidden", t !== "guru");
+        document.getElementById("panelMurid").classList.toggle("hidden", t !== "murid");
+        document.getElementById("panelKalendar").classList.toggle("hidden", t !== "kalendar");
+        document.getElementById("panelCuti").classList.toggle("hidden", t !== "baki_cuti");
+        document.getElementById("panelAnalisis").classList.toggle("hidden", t !== "analisis");
+        if (t === "kalendar") renderCalendar(); else if (t === "baki_cuti") renderCuti(); else if (t === "analisis") renderAnalisis();
+        saveViewState();
+        renderKpis();
+      }
+
+
+      function triggerPrint() {
+        if (activeTab === "analisis" && typeof renderAnalisis === "function") {
+          renderAnalisis();
+        }
+        try {
+          window.focus();
+          window.print();
+        } catch (e) {
+          toast("Gunakan Ctrl+P / Cmd+P untuk mencetak.");
+        }
+      }
+
+      function openMod(id) { document.getElementById(id).classList.add("open"); }
+      function closeMod(id) { document.getElementById(id).classList.remove("open"); }
+
+      function pushCloud() {
+        var u = getSyncUrl();
+        if (!u || typeof fetch !== "function" || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+          markPendingSync(true);
+          updateSyncBadge("pending", "Tersimpan tempatan (Menunggu internet)");
+          return;
+        }
+        updateSyncBadge("pending", "Menyegerak...");
+        fetch(u, { method: "POST", mode: "no-cors", redirect: "follow", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(state) })
+          .then(function () {
+            markPendingSync(false);
+            updateSyncBadge("ok", "Tersimpan & disegerak");
+          })
+          .catch(function () {
+            markPendingSync(true);
+            updateSyncBadge("err", "Gagal segerak (Akan cuba lagi)");
+          });
+      }
+
+      var __isPulling = false;
+      function mergeRemoteState(d) {
+        if (!d || typeof d !== "object" || d.empty) return false;
+        var changed = false;
+        if (d.sessionYear) { state.sessionYear = Number(d.sessionYear); changed = true; }
+        if (typeof d.jawiName === "string") { state.jawiName = d.jawiName; changed = true; }
+        if (typeof d.schoolName === "string" && d.schoolName) { state.schoolName = d.schoolName; changed = true; }
+        if (typeof d.address === "string") { state.address = d.address; changed = true; }
+        if (typeof d.headTeacher === "string") { state.headTeacher = d.headTeacher; changed = true; }
+        if (typeof d.customLogo === "string" && d.customLogo.length > 20) { state.customLogo = d.customLogo; changed = true; }
+        if (typeof d.customJata === "string" && d.customJata.length > 20) { state.customJata = d.customJata; changed = true; }
+        if (Array.isArray(d.guruList) && d.guruList.length) { state.guruList = d.guruList; changed = true; }
+        if (Array.isArray(d.classes) && d.classes.length) { state.classes = d.classes; sortClasses(); if (!state.classes.some(function (c) { return c.name === activeClass; }) && activeClass !== "SEMUA") activeClass = state.classes[0].name; changed = true; }
+        if (Array.isArray(d.muridList) && d.muridList.length) { state.muridList = d.muridList; changed = true; }
+        if (d.records && typeof d.records === "object") {
+          if (!state.records) state.records = {};
+          Object.keys(d.records).forEach(function (dt) {
+            if (!state.records[dt]) state.records[dt] = { guru: {}, murid: {} };
+            var rg = (d.records[dt] && d.records[dt].guru) || {}, rm = (d.records[dt] && d.records[dt].murid) || {};
+            Object.keys(rg).forEach(function (gid) { state.records[dt].guru[gid] = rg[gid]; });
+            Object.keys(rm).forEach(function (mid) { state.records[dt].murid[mid] = rm[mid]; });
+          });
+          changed = true;
+        }
+        return changed;
+      }
+
+      function pullViaJsonp(u) {
+        return new Promise(function (resolve, reject) {
+          var cbName = "__kafaCb_" + Date.now() + "_" + Math.floor(Math.random() * 99999);
+          var scr = document.createElement("script"), done = false;
+          var timer = setTimeout(function () { if (!done) { done = true; cleanup(); reject(new Error("Tamad masa")); } }, 9000);
+          function cleanup() { clearTimeout(timer); try { delete window[cbName]; } catch (e) { window[cbName] = undefined; } if (scr && scr.parentNode) scr.parentNode.removeChild(scr); }
+          window[cbName] = function (p) { if (!done) { done = true; cleanup(); resolve(p); } };
+          scr.onerror = function () { if (!done) { done = true; cleanup(); reject(new Error("Ralat JSONP")); } };
+          var sep = u.indexOf("?") === -1 ? "?" : "&";
+          scr.src = u + sep + "callback=" + encodeURIComponent(cbName) + "&t=" + Date.now();
+          document.body.appendChild(scr);
+        });
+      }
+
+      function pullCloud(showMsg) {
+        var u = getSyncUrl(); if (!u || __isPulling) return;
+        if (!showMsg && (Date.now() - __lastLocalEditTs) < 10000) return;
+        __isPulling = true; setSyncLabel("Menyegerak...");
+        var sep = u.indexOf("?") === -1 ? "?" : "&";
+        var p = (typeof fetch === "function")
+          ? fetch(u + sep + "t=" + Date.now(), { method: "GET", redirect: "follow", credentials: "omit" }).then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); })
+          : Promise.reject(new Error("Tiada fetch"));
+        p.catch(function () { return pullViaJsonp(u); })
+          .then(function (d) {
+            if (d && d.empty) { setSyncLabel("Segerak Aktif"); pushCloud(); }
+            else if (mergeRemoteState(d)) { persist(true); renderEmblems(); renderTopMeta(); renderGuru(); renderMurid(); if (activeTab === "kalendar") renderCalendar(); else if (activeTab === "baki_cuti") renderCuti(); setSyncLabel("Segerak Aktif"); if (showMsg) toast("Data disegerakkan."); }
+            else setSyncLabel("Segerak Aktif");
+          })
+          .catch(function () { setSyncLabel("Mod Tempatan"); if (showMsg) toast("Gagal sambung ke Web App."); })
+          .finally(function () { __isPulling = false; });
+      }
+
+      function removeMuridIds(ids) {
+        if (!ids || !ids.length || !confirm("Buang " + ids.length + " rekod pelajar?")) return;
+        var map = {}; ids.forEach(function (id) { map[id] = true; delete selectedIds[id]; });
+        state.muridList = state.muridList.filter(function (m) { return !map[m.id]; });
+        persist(false); renderMurid(); toast("Pelajar dibuang.");
+      }
+
+      document.addEventListener("click", function (e) {
+        var tabB = e.target.closest(".nav-tab, .rail-btn"); if (tabB) { switchTab(tabB.getAttribute("data-tab")); return; }
+
+        var gfBtn = e.target.closest("[data-gflt]");
+        if (gfBtn) {
+          guruFilter = gfBtn.getAttribute("data-gflt");
+          document.querySelectorAll("[data-gflt]").forEach(function (b) { b.classList.toggle("active", b === gfBtn); });
+          renderGuru(); return;
+        }
+        var mfBtn = e.target.closest("[data-mflt]");
+        if (mfBtn) {
+          muridFilter = mfBtn.getAttribute("data-mflt");
+          document.querySelectorAll("[data-mflt]").forEach(function (b) { b.classList.toggle("active", b === mfBtn); });
+          renderMurid(); return;
+        }
+        if (e.target.closest("#btnBakiGuruHadir")) {
+          var drBG = getDayObj();
+          state.guruList.forEach(function (g) { if (!drBG.guru[g.id] || !drBG.guru[g.id].status) drBG.guru[g.id] = { status: "hadir", time: nowStr(), note: "" }; });
+          persist(false); renderGuru(); renderCuti(); toast("Baki guru ditanda Hadir."); return;
+        }
+        if (e.target.closest("#btnClearGuruDay")) {
+          if (confirm("Kosongkan semua status kehadiran guru untuk tarikh " + activeDate + "?")) {
+            var drCG = getDayObj(); drCG.guru = {}; persist(false); renderGuru(); renderCuti(); toast("Rekod guru hari ini dikosongkan.");
+          } return;
+        }
+        if (e.target.closest("#btnBakiMuridHadir")) {
+          var drBM = getDayObj();
+          getActiveMuridList().forEach(function (m) {
+            if ((activeClass === "SEMUA" || m.kelas === activeClass) && (!drBM.murid[m.id] || !drBM.murid[m.id].status)) {
+              drBM.murid[m.id] = { status: "hadir", note: "" };
+            }
+          });
+          persist(false); renderMurid(); toast("Baki murid ditanda Hadir."); return;
+        }
+        if (e.target.closest("#btnClearMuridDay")) {
+          if (confirm("Kosongkan status murid bagi kelas " + activeClass + " pada tarikh " + activeDate + "?")) {
+            var drCM = getDayObj();
+            getActiveMuridList().forEach(function (m) { if (activeClass === "SEMUA" || m.kelas === activeClass) delete drCM.murid[m.id]; });
+            persist(false); renderMurid(); toast("Rekod murid dikosongkan.");
+          } return;
+        }
+        if (e.target.closest("#btnJsonBackup")) {
+          var jBlob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8;" });
+          var jUrl = URL.createObjectURL(jBlob), ja = document.createElement("a");
+          ja.href = jUrl; ja.download = "Sandaran_KAFA_SKSS_" + todayStr() + ".json"; ja.click();
+          URL.revokeObjectURL(jUrl); closeMod("modExport"); toast("Sandaran JSON dimuat turun."); return;
+        }
+
+
+        var egBtn = e.target.closest("[data-edit-guru]");
+        if (egBtn) {
+          var gid = egBtn.getAttribute("data-edit-guru");
+          var gObj = state.guruList.find(function (g) { return g.id === gid; });
+          if (gObj) {
+            document.getElementById("editGuruId").value = gObj.id;
+            document.getElementById("inpEditGuruName").value = gObj.name || "";
+            document.getElementById("inpEditGuruRole").value = gObj.role || "Guru KAFA";
+            openMod("modEditGuru");
+          }
+          return;
+        }
+        var emBtn = e.target.closest("[data-edit-murid]");
+        if (emBtn) {
+          var mid = emBtn.getAttribute("data-edit-murid");
+          var mObj = state.muridList.find(function (m) { return m.id === mid; });
+          if (mObj) {
+            document.getElementById("editMuridId").value = mObj.id;
+            document.getElementById("inpEditMuridName").value = mObj.name || "";
+            var sEl = document.getElementById("selEditMuridClass");
+            sEl.innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join("");
+            sEl.value = mObj.kelas;
+            openMod("modEditMurid");
+          }
+          return;
+        }
+
+        var clsB = e.target.closest("[data-close]"); if (clsB) { closeMod(clsB.getAttribute("data-close")); return; }
+        var calPick = e.target.closest("[data-calpick]"); if (calPick) { activeDate = calPick.getAttribute("data-calpick"); renderTopMeta(); renderGuru(); renderMurid(); switchTab("guru"); return; }
+        var stBtn = e.target.closest(".st-btn");
+        if (stBtn) {
+          var kind = stBtn.getAttribute("data-kind"), id = stBtn.getAttribute("data-id"), st = stBtn.getAttribute("data-st"), dr = getDayObj();
+          if (!dr[kind][id]) dr[kind][id] = {};
+          if (dr[kind][id].status === st) { delete dr[kind][id].status; delete dr[kind][id].time; } else { dr[kind][id].status = st; if (kind === "guru") dr[kind][id].time = nowStr(); }
+          persist(false); if (kind === "guru") { renderGuru(); renderCuti(); } else renderMurid(); return;
+        }
+        var clsChip = e.target.closest(".cls-chip"); if (clsChip) { activeClass = clsChip.getAttribute("data-cls"); selectedIds = {}; renderMurid(); return; }
+        var delCls = e.target.closest("[data-delcls]");
+        if (delCls) {
+          var cname = delCls.getAttribute("data-delcls");
+          if (state.classes.length <= 1) return toast("Sekurang-kurangnya 1 kelas diperlukan.");
+          if (confirm("Padam kelas " + cname + "?")) { state.classes = state.classes.filter(function (c) { return c.name !== cname; }); if (activeClass === cname) activeClass = state.classes[0].name; persist(false); renderClassModalList(); renderMurid(); }
+          return;
+        }
+
+
+        if (e.target.closest("#btnSaveEditGuru")) {
+          var gid2 = document.getElementById("editGuruId").value;
+          var nm2 = document.getElementById("inpEditGuruName").value.trim().toUpperCase();
+          var rl2 = (document.getElementById("inpEditGuruRole").value || "Guru KAFA").trim();
+          var g2 = state.guruList.find(function (g) { return g.id === gid2; });
+          if (g2 && nm2) { g2.name = nm2; g2.role = rl2; persist(false); renderTopMeta(); renderGuru(); renderCuti(); closeMod("modEditGuru"); toast("Nama guru dikemas kini."); }
+          return;
+        }
+        if (e.target.closest("#btnSaveEditMurid")) {
+          var mid2 = document.getElementById("editMuridId").value;
+          var nm3 = document.getElementById("inpEditMuridName").value.trim().toUpperCase();
+          var kl3 = document.getElementById("selEditMuridClass").value;
+          var m3 = state.muridList.find(function (m) { return m.id === mid2; });
+          if (m3 && nm3) { m3.name = nm3; if (kl3) m3.kelas = kl3; persist(false); renderMurid(); closeMod("modEditMurid"); toast("Nama pelajar dikemas kini."); }
+          return;
+        }
+
+        if (e.target.closest("#btnToday")) { activeDate = todayStr(); renderTopMeta(); renderGuru(); renderMurid(); }
+        else if (e.target.closest("#btnSyncNow, #btnSaveSyncUrl")) { pushCloud(); pullCloud(true); }
+        else if (e.target.closest("#railBtnSync, #mBtnSync")) { openMod("modSync"); }
+        else if (e.target.closest("#btnPushNowModal")) { pushCloud(); toast("Data dihantar."); }
+        else if (e.target.closest("#btnOpenYear, #railBtnYear, #btnCalYear")) { document.getElementById("inpYearVal").value = state.sessionYear || 2027; openMod("modYear"); }
+        else if (e.target.closest("#btnSaveYear")) {
+          var yv = Number(document.getElementById("inpYearVal").value);
+          if (yv >= 2020 && yv <= 2050) { state.sessionYear = yv; persist(false); renderTopMeta(); renderGuru(); renderMurid(); renderCalendar(); renderCuti(); closeMod("modYear"); }
+        } else if (e.target.closest("#railBtnSchool, #mBtnSchool")) {
+          document.getElementById("inpJawiVal").value = state.jawiName || ""; document.getElementById("inpSchoolVal").value = state.schoolName || "";
+          document.getElementById("inpAddrVal").value = state.address || ""; document.getElementById("inpHeadVal").value = state.headTeacher || "";
+          openMod("modSchool");
+        } else if (e.target.closest("#btnSaveSchool")) {
+          state.jawiName = document.getElementById("inpJawiVal").value.trim();
+          state.schoolName = (document.getElementById("inpSchoolVal").value || state.schoolName).trim().toUpperCase();
+          state.address = (document.getElementById("inpAddrVal").value || state.address).trim().toUpperCase();
+          state.headTeacher = (document.getElementById("inpHeadVal").value || state.headTeacher).trim().toUpperCase();
+          persist(false); renderTopMeta(); closeMod("modSchool");
+        } else if (e.target.closest("#boxLogo, #railLogo, #btnPickLogo")) { document.getElementById("inpLogoFile").click(); }
+        else if (e.target.closest("#boxJata, #railJata, #btnPickJata")) { document.getElementById("inpJataFile").click(); }
+        else if (e.target.closest("#btnResetEmblems")) { state.customLogo = DEF_LOGO; state.customJata = DEF_JATA; persist(false); renderEmblems(); }
+        else if (e.target.closest("#btnAllGuruHadir")) { var drG = getDayObj(); state.guruList.forEach(function (g) { drG.guru[g.id] = { status: "hadir", time: nowStr(), note: (drG.guru[g.id] && drG.guru[g.id].note) || "" }; }); persist(false); renderGuru(); renderCuti(); }
+        else if (e.target.closest("#btnAllMuridHadir")) { var drM = getDayObj(); state.muridList.forEach(function (m) { if (m.status !== "berhenti" && (activeClass === "SEMUA" || m.kelas === activeClass)) drM.murid[m.id] = { status: "hadir", note: (drM.murid[m.id] && drM.murid[m.id].note) || "" }; }); persist(false); renderMurid(); }
+        else if (e.target.closest("#btnAddGuru")) { document.getElementById("inpNewGuruNames").value = ""; openMod("modAddGuru"); }
+        else if (e.target.closest("#btnConfirmAddGuru")) { var lG = document.getElementById("inpNewGuruNames").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean), rG = (document.getElementById("inpNewGuruRole").value || "Guru KAFA").trim(); lG.forEach(function (nm, i) { state.guruList.push({ id: "g_" + Date.now() + "_" + i, name: nm.toUpperCase(), role: rG, initSakit: 0, initCrk: 0 }); }); persist(false); renderTopMeta(); renderGuru(); renderCuti(); closeMod("modAddGuru"); }
+        else if (e.target.closest("#btnResetGuru")) { if (confirm("Pulihkan 11 Guru KAFA asal?")) { state.guruList = DEF_GURU.slice(); persist(false); renderTopMeta(); renderGuru(); renderCuti(); } }
+        else if (e.target.closest("#btnAddMurid")) { var ms = document.getElementById("inpNewMuridClass"); ms.innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join(""); if (activeClass !== "SEMUA") ms.value = activeClass; document.getElementById("inpNewMuridNames").value = ""; openMod("modAddMurid"); }
+        else if (e.target.closest("#btnConfirmAddMurid")) { var cM = document.getElementById("inpNewMuridClass").value, lM = document.getElementById("inpNewMuridNames").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); lM.forEach(function (nm, i) { state.muridList.push({ id: "m_" + Date.now() + "_" + i, name: nm.toUpperCase(), kelas: cM, status: "aktif" }); }); activeClass = cM; persist(false); renderMurid(); closeMod("modAddMurid"); }
+        else if (e.target.closest("#btnAddClass")) { document.getElementById("inpNewClsName").value = ""; document.getElementById("inpNewClsTeacher").value = ""; renderClassModalList(); openMod("modClass"); }
+        else if (e.target.closest("#btnConfirmAddClass")) { var ncn = document.getElementById("inpNewClsName").value.trim().toUpperCase(), nct = document.getElementById("inpNewClsTeacher").value.trim().toUpperCase(); if (ncn && !state.classes.some(function (c) { return c.name === ncn; })) { state.classes.push({ name: ncn, teacher: nct }); sortClasses(); activeClass = ncn; persist(false); renderClassModalList(); renderMurid(); } }
+        else if (e.target.closest("#btnEditTeacher")) { if (activeClass === "SEMUA") return; var co = state.classes.find(function (c) { return c.name === activeClass; }), tn = prompt("Nama Guru Kelas " + activeClass + ":", (co && co.teacher) || ""); if (tn !== null && co) { co.teacher = tn.trim().toUpperCase(); persist(false); renderMurid(); } }
+        else if (e.target.closest("#btnSelectMode")) { var vM = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }), anyU = vM.some(function (m) { return !selectedIds[m.id]; }); vM.forEach(function (m) { if (anyU) selectedIds[m.id] = true; else delete selectedIds[m.id]; }); renderMurid(); }
+        else if (e.target.closest("#btnBulkPindah")) { document.getElementById("selTargetPindah").innerHTML = state.classes.map(function (c) { return "<option value='" + esc(c.name) + "'>" + esc(c.name) + "</option>"; }).join(""); openMod("modPindah"); }
+        else if (e.target.closest("#btnConfirmPindah")) { var dest = document.getElementById("selTargetPindah").value; Object.keys(selectedIds).forEach(function (id) { if (selectedIds[id]) { var so = state.muridList.find(function (m) { return m.id === id; }); if (so) so.kelas = dest; } }); selectedIds = {}; activeClass = dest; persist(false); renderMurid(); closeMod("modPindah"); }
+        else if (e.target.closest("#btnBulkBerhenti")) { var bIds = Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; }); if (bIds.length && confirm("Rekod " + bIds.length + " pelajar Berhenti?")) { bIds.forEach(function (id) { var so = state.muridList.find(function (m) { return m.id === id; }); if (so) so.status = "berhenti"; delete selectedIds[id]; }); persist(false); renderMurid(); } }
+        else if (e.target.closest("#btnBulkBuang")) { removeMuridIds(Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; })); }
+        else if (e.target.closest("#btnBuangMuridTop")) { var tIds = Object.keys(selectedIds).filter(function (id) { return selectedIds[id]; }); if (tIds.length) removeMuridIds(tIds); else { var vT = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }); if (vT.length) removeMuridIds([vT[0].id]); } }
+        else if (e.target.closest("#railBtnExport, #mBtnExport")) { openMod("modExport"); }
+        else if (e.target.closest("#btnWaReport")) { var drW = getDayObj(), hW = 0; state.guruList.forEach(function (g) { if (drW.guru[g.id] && drW.guru[g.id].status === "hadir") hW++; }); var txt = "*" + state.schoolName + "*\nTarikh: *" + activeDate + "*\nGuru Hadir: " + hW + "/" + state.guruList.length; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); closeMod("modExport"); toast("Laporan disalin."); }
+        else if (e.target.closest("#btnCsvReport")) { var drC = getDayObj(), csv = "Tarikh,Nama,Status\n" + state.guruList.map(function (g) { return '"' + activeDate + '","' + g.name + '","' + ((drC.guru[g.id] && drC.guru[g.id].status) || "Belum") + '"'; }).join("\n"); var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }); var url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "Kehadiran_" + activeDate + ".csv"; a.click(); URL.revokeObjectURL(url); closeMod("modExport"); }
+        else if (e.target.closest("#btnPrintAnalisis")) { closeMod("modExport"); setTimeout(triggerPrint, 60); }
+        else if (e.target.closest("#btnPrintReport")) { closeMod("modExport"); setTimeout(triggerPrint, 60); }
+      });
+
+      document.addEventListener("change", function (e) {
+        if (e.target.id === "inpDate" && e.target.value) { activeDate = e.target.value; saveViewState(); renderTopMeta(); renderGuru(); renderMurid(); }
+        else if (["selAnMode", "selAnCat", "inpAnDate", "selAnMonth", "selAnClass"].indexOf(e.target.id) !== -1) { renderAnalisis(); }
+        else if (e.target.id === "selClass") { activeClass = e.target.value; saveViewState(); selectedIds = {}; renderMurid(); }
+        else if (e.target.id === "chkAllMurid") { var vA = getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; }); vA.forEach(function (m) { if (e.target.checked) selectedIds[m.id] = true; else delete selectedIds[m.id]; }); renderMurid(); }
+        else if (e.target.classList.contains("row-chk")) { var mid = e.target.getAttribute("data-mid"); if (e.target.checked) selectedIds[mid] = true; else delete selectedIds[mid]; updateSelUI(getActiveMuridList().filter(function (m) { return activeClass === "SEMUA" || m.kelas === activeClass; })); }
+        else if (e.target.id === "inpLogoFile" && e.target.files && e.target.files[0]) { var r1 = new FileReader(); r1.onload = function (ev) { state.customLogo = ev.target.result; persist(false); renderEmblems(); }; r1.readAsDataURL(e.target.files[0]); }
+        else if (e.target.id === "inpJataFile" && e.target.files && e.target.files[0]) { var r2 = new FileReader(); r2.onload = function (ev) { state.customJata = ev.target.result; persist(false); renderEmblems(); }; r2.readAsDataURL(e.target.files[0]); }
+      });
+
+      document.addEventListener("input", function (e) {
+        if (e.target.id === "inpSearchGuru") renderGuru();
+        else if (e.target.id === "inpSearchMurid") renderMurid();
+        else if (e.target.hasAttribute("data-nkind")) { var nk = e.target.getAttribute("data-nkind"), nid = e.target.getAttribute("data-id"), drN = getDayObj(); if (!drN[nk][nid]) drN[nk][nid] = {}; drN[nk][nid].note = e.target.value; persist(false); }
+      });
+
+
+      var PORTAL_PASS = "Soi2003";
+      var AUTH_KEY = "kafa_skss_auth_ok";
+      function checkAuthGate() {
+        var gate = document.getElementById("authGate");
+        if (!gate) return;
+        var ok = false;
+        try { ok = window.sessionStorage && window.sessionStorage.getItem(AUTH_KEY) === "1"; } catch (e) {}
+        gate.classList.toggle("hidden", ok);
+      }
+      function submitAuthPass() {
+        var inp = document.getElementById("inpAuthPass");
+        var err = document.getElementById("authErrMsg");
+        var val = (inp && inp.value) ? inp.value.trim() : "";
+        if (val === PORTAL_PASS) {
+          try { if (window.sessionStorage) window.sessionStorage.setItem(AUTH_KEY, "1"); } catch (e) {}
+          if (err) err.textContent = "";
+          checkAuthGate();
+          toast("Akses portal berjaya.");
+        } else {
+          if (err) err.textContent = "Kata laluan tidak sah.";
+        }
+      }
+      var authBtn = document.getElementById("btnAuthLogin");
+      var authInp = document.getElementById("inpAuthPass");
+      if (authBtn) authBtn.addEventListener("click", submitAuthPass);
+      if (authInp) authInp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submitAuthPass(); });
+      checkAuthGate();
+
+      renderEmblems(); renderTopMeta(); renderGuru(); renderMurid(); if (activeTab !== "guru") switchTab(activeTab);
+      pullCloud(false);
+      setInterval(function () { if (!document.hidden) pullCloud(false); }, 15000);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (hasPendingSync()) pushCloud(); pullCloud(false); } });
+
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("online", function () { if (hasPendingSync()) pushCloud(); });
+      }
+
+    })();
+  </script>
+</body>
+</html>
