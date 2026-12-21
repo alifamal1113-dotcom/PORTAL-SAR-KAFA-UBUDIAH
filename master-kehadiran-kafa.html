@@ -266,17 +266,17 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div class="card-title" style="margin:0;">👦 Rekod Kehadiran Harian Murid</div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <input type="date" id="muridDateInput" style="width:auto; min-height:38px;" onchange="renderMuridTable()" />
+            <input type="date" id="muridDateInput" style="width:auto; min-height:38px;" onchange="renderMuridTable(); saveUiState();" />
             <span id="syncStatusPill" class="badge badge-paid">⚡ Mod Lokal</span>
           </div>
         </div>
 
         <div class="class-pills" id="muridClassPills">
-          <button type="button" class="class-btn active" data-tahun="2" onclick="selectTahun(2, this)">Tahun 2</button>
+          <button type="button" class="class-btn active" data-tahun="1" onclick="selectTahun(1, this)">Tahun 1</button>
+          <button type="button" class="class-btn" data-tahun="2" onclick="selectTahun(2, this)">Tahun 2</button>
           <button type="button" class="class-btn" data-tahun="3" onclick="selectTahun(3, this)">Tahun 3</button>
           <button type="button" class="class-btn" data-tahun="4" onclick="selectTahun(4, this)">Tahun 4</button>
           <button type="button" class="class-btn" data-tahun="5" onclick="selectTahun(5, this)">Tahun 5</button>
-          <button type="button" class="class-btn" data-tahun="1" onclick="selectTahun(1, this)">Tahun 1</button>
           <button type="button" class="class-btn" data-tahun="ALL" onclick="selectTahun('ALL', this)">Semua</button>
         </div>
 
@@ -316,7 +316,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div class="card-title" style="margin:0;">👩‍🏫 Rekod Kehadiran &amp; Cuti Guru</div>
-          <input type="date" id="guruDateInput" style="width:auto; min-height:38px;" onchange="renderGuruTable()" />
+          <input type="date" id="guruDateInput" style="width:auto; min-height:38px;" onchange="renderGuruTable(); saveUiState();" />
         </div>
 
         <div class="table-wrap">
@@ -343,7 +343,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div class="card-title" style="margin:0;">📊 Analisis Kehadiran Bulanan</div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <input type="month" id="analisisMonthInput" style="width:auto; min-height:38px;" onchange="renderAnalisis()" />
+            <input type="month" id="analisisMonthInput" style="width:auto; min-height:38px;" onchange="renderAnalisis(); saveUiState();" />
             <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak Laporan</button>
           </div>
         </div>
@@ -1441,7 +1441,10 @@
       guruAtt: {}     // { "YYYY-MM-DD": { teacherId: "H"|"S"|"C"|"TH" } }
     };
 
-    let currentTahun = 2;
+    let currentTahun = 1;
+    let currentTab = 'murid';
+    let isLoggedIn = false;
+    const UI_STATE_KEY = 'kafa_ubudiah_kehadiran_ui_v1';
 
     function todayIso() {
       const d = new Date();
@@ -1491,6 +1494,62 @@
       });
     }
 
+
+    function saveUiState() {
+      try {
+        const st = {
+          isLoggedIn: Boolean(isLoggedIn),
+          currentTab: currentTab || "murid",
+          currentTahun: currentTahun,
+          muridDate: (document.getElementById("muridDateInput") || {}).value || "",
+          guruDate: (document.getElementById("guruDateInput") || {}).value || "",
+          analisisMonth: (document.getElementById("analisisMonthInput") || {}).value || "",
+          scrollY: window.scrollY || window.pageYOffset || 0
+        };
+        sessionStorage.setItem(UI_STATE_KEY, JSON.stringify(st));
+        localStorage.setItem(UI_STATE_KEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+
+    function restoreUiState() {
+      try {
+        const raw = sessionStorage.getItem(UI_STATE_KEY) || localStorage.getItem(UI_STATE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        if (st.muridDate && document.getElementById("muridDateInput")) {
+          document.getElementById("muridDateInput").value = st.muridDate;
+        }
+        if (st.guruDate && document.getElementById("guruDateInput")) {
+          document.getElementById("guruDateInput").value = st.guruDate;
+        }
+        if (st.analisisMonth && document.getElementById("analisisMonthInput")) {
+          document.getElementById("analisisMonthInput").value = st.analisisMonth;
+        }
+        if (st.currentTahun !== undefined) {
+          currentTahun = st.currentTahun;
+          document.querySelectorAll("#muridClassPills .class-btn").forEach(b => {
+            b.classList.toggle("active", String(b.getAttribute("data-tahun")) === String(currentTahun));
+          });
+        }
+        if (st.isLoggedIn) {
+          isLoggedIn = true;
+          document.getElementById("loginScreen").classList.add("hidden");
+          document.getElementById("mainNav").style.display = "block";
+          switchTab(st.currentTab || "murid");
+        }
+        if (typeof st.scrollY === "number" && st.scrollY > 0) {
+          requestAnimationFrame(() => setTimeout(() => window.scrollTo(0, st.scrollY), 60));
+        }
+      } catch (e) {}
+    }
+
+    let _scrollSaveTm = null;
+    window.addEventListener("scroll", () => {
+      clearTimeout(_scrollSaveTm);
+      _scrollSaveTm = setTimeout(saveUiState, 150);
+    }, { passive: true });
+    window.addEventListener("beforeunload", saveUiState);
+
     function handleLogin(e) {
       e.preventDefault();
       const val = document.getElementById("loginPassInput").value.trim();
@@ -1498,8 +1557,10 @@
       if (AUTHORIZED_PASSES.has(clean) || AUTHORIZED_PASSES.has(val)) {
         document.getElementById("loginPassInput").value = "";
         document.getElementById("loginScreen").classList.add("hidden");
+        isLoggedIn = true;
         document.getElementById("mainNav").style.display = "block";
-        switchTab("murid");
+        switchTab(currentTab || "murid");
+        saveUiState();
         showToast("Log masuk berjaya.");
         if (getSyncUrl()) pullFromServer(false);
       } else {
@@ -1508,6 +1569,9 @@
     }
 
     function logoutPortal() {
+      isLoggedIn = false;
+      currentTab = "murid";
+      saveUiState();
       document.getElementById("mainNav").style.display = "none";
       ["tabMurid", "tabGuru", "tabAnalisis", "tabUrus"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById("loginScreen").classList.remove("hidden");
@@ -1515,6 +1579,7 @@
     }
 
     function switchTab(name) {
+      currentTab = name;
       ["tabMurid", "tabGuru", "tabAnalisis", "tabUrus"].forEach(id => document.getElementById(id).classList.add("hidden"));
       ["navMurid", "navGuru", "navAnalisis", "navUrus"].forEach(id => document.getElementById(id).classList.remove("active"));
       if (name === "murid") {
@@ -1533,6 +1598,7 @@
         document.getElementById("tabUrus").classList.remove("hidden");
         document.getElementById("navUrus").classList.add("active");
       }
+      saveUiState();
     }
 
     function selectTahun(thn, btn) {
@@ -1540,11 +1606,24 @@
       document.querySelectorAll("#muridClassPills .class-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       renderMuridTable();
+      saveUiState();
+    }
+
+    function sortStudentsList(list) {
+      return [...list].sort((a, b) => {
+        const tDiff = (Number(a.tahun) || 0) - (Number(b.tahun) || 0);
+        if (tDiff !== 0) return tDiff;
+        const cDiff = String(a.className || "").localeCompare(String(b.className || ""));
+        if (cDiff !== 0) return cDiff;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      });
     }
 
     function getFilteredMurid() {
-      if (currentTahun === "ALL") return state.students;
-      return state.students.filter(s => Number(s.tahun) === Number(currentTahun));
+      const base = (currentTahun === "ALL")
+        ? state.students
+        : state.students.filter(s => Number(s.tahun) === Number(currentTahun));
+      return sortStudentsList(base);
     }
 
     function setMuridStatus(id, status) {
@@ -1789,6 +1868,7 @@ Kelas: ${lbl}
     document.getElementById("muridDateInput").value = todayIso();
     document.getElementById("guruDateInput").value = todayIso();
     document.getElementById("analisisMonthInput").value = todayIso().slice(0, 7);
+    restoreUiState();
     updateSyncPill();
     if (getSyncUrl()) pullFromServer(false);
   </script>
