@@ -415,6 +415,8 @@
   <script>
     const STORAGE_KEY = "kafa_ubudiah_kehadiran_data_v1";
     const SYNC_URL_KEY = "kafa_ubudiah_kehadiran_sync_url_v1";
+    const DEFAULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbx4oajQ41Tq4qBCIfwsuPuCQHnJ4vOF7FskNqTM0MgiLuT40n-ZLfw_4bR077Cflt6KIw/exec";
+    const SHEET_ID = "1rxxCmgjrlpw8LSlfRno7y6mQPvJmqm2Igwe11WNc1q8";
 
     const AUTHORIZED_PASSES = new Set([
       "871027035670", "871115035398", "950203065496", "841023065090",
@@ -1477,7 +1479,7 @@
     }
 
     function getSyncUrl() {
-      return (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+      return (localStorage.getItem(SYNC_URL_KEY) || DEFAULT_SYNC_URL).trim();
     }
 
     function updateSyncPill() {
@@ -1760,7 +1762,7 @@ Kelas: ${lbl}
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "saveAll", data: state })
+          body: JSON.stringify({ action: "saveAll", sheetId: SHEET_ID, data: state })
         });
         if (res.ok) showToast("Data berjaya dimuat naik ke Google Sheet.");
         else showToast("Gagal memuat naik data.");
@@ -1770,7 +1772,8 @@ Kelas: ${lbl}
       const url = getSyncUrl();
       if (!url) return;
       try {
-        const res = await fetch(url + "?_t=" + Date.now());
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(url + sep + "sheetId=" + encodeURIComponent(SHEET_ID) + "&_t=" + Date.now());
         const json = await res.json();
         if (json && json.ok && json.data && Array.isArray(json.data.students)) {
           state = json.data;
@@ -1787,6 +1790,7 @@ Kelas: ${lbl}
     document.getElementById("guruDateInput").value = todayIso();
     document.getElementById("analisisMonthInput").value = todayIso().slice(0, 7);
     updateSyncPill();
+    if (getSyncUrl()) pullFromServer(false);
   </script>
 </body>
 </html>
