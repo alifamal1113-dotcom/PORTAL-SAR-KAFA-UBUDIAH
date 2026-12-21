@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kehadiran KAFA" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>SISTEM KEHADIRAN GURU &amp; MURID - SAR KAFA UBUDIAH AL JARIAH</title>
+  <style>
+    :root {
+      --green-950: #022c22;
+      --green-900: #064e3b;
+      --green-800: #065f46;
+      --green-700: #047857;
+      --green-600: #059669;
+      --green-100: #d1fae5;
+      --green-50: #ecfdf5;
+      --gold-500: #eab308;
+      --gold-400: #facc15;
+      --gold-200: #fef08a;
+      --gold-100: #fef9c3;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --red-700: #b91c1c;
+      --red-100: #fee2e2;
+      --amber-800: #92400e;
+      --amber-100: #fef3c7;
+      --blue-800: #1e40af;
+      --blue-100: #dbeafe;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f3f6f4; color: var(--slate-900); line-height: 1.45;
+    }
+    body { padding-bottom: 32px; }
+
+    /* Header Rasmi */
+    .school-header {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(245,158,11,0.14) 1px, transparent 1px);
+      background-size: 24px 24px; background-position: 0 0, 12px 12px;
+      color: #fff; padding: calc(14px + var(--safe-top)) 16px 14px;
+      border-bottom: 3px solid var(--gold-400);
+      box-shadow: 0 4px 20px rgba(6,78,59,0.25);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    }
+    .crest-wrap {
+      width: 78px; height: 78px; border-radius: 50%; background: #fff; padding: 3px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28); overflow: hidden;
+    }
+    .crest-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .jawi-title {
+      font-family: "Traditional Arabic", "Scheherazade New", "Amiri", serif;
+      font-size: clamp(1.3rem, 4.2vw, 1.8rem); font-weight: 700; color: var(--gold-200);
+      direction: rtl; line-height: 1.3;
+    }
+    .school-name { font-size: clamp(1.05rem, 3.2vw, 1.32rem); font-weight: 800; margin: 0; letter-spacing: 0.03em; }
+    .school-meta { font-size: 0.78rem; color: #dcfce7; margin: 0; max-width: 640px; }
+    .main-banner-title {
+      margin: 8px 0 0; padding: 9px 16px; width: 100%;
+      background: rgba(255,255,255,0.11); border: 1.5px solid rgba(250,204,21,0.55);
+      border-radius: 14px; font-size: clamp(1.1rem, 4vw, 1.5rem); font-weight: 900;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: #064e3b; border-bottom: 2px solid #047857; padding: 8px 12px;
+      box-shadow: 0 3px 12px rgba(6,78,59,0.18);
+    }
+    .top-nav-inner {
+      max-width: 1200px; margin: 0 auto; display: flex; gap: 8px;
+      justify-content: center; overflow-x: auto; scrollbar-width: none;
+    }
+    .top-nav-inner::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 38px;
+      padding: 6px 12px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08); color: #d1fae5;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      border-radius: 10px; white-space: nowrap; cursor: pointer;
+    }
+    .nav-tab.active { background: #fff; color: #064e3b; border-color: #fff; font-weight: 800; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm); padding: 18px; margin-bottom: 16px;
+    }
+    .card-title { font-size: 1.02rem; font-weight: 800; color: var(--green-900); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
+    input[type="text"], input[type="date"], input[type="password"], input[type="month"], select {
+      width: 100%; min-height: 44px; padding: 9px 12px; font-size: 15px; font-family: inherit;
+      color: var(--slate-900); background: #fff; border: 2px solid var(--slate-300);
+      border-radius: var(--radius-md); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green-700); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; padding: 8px 14px; font-size: 0.88rem; font-weight: 700;
+      font-family: inherit; border-radius: var(--radius-md); border: 1.5px solid transparent;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-primary { background: var(--green-800); color: #fff; }
+    .btn-primary:hover { background: var(--green-900); }
+    .btn-gold { background: var(--gold-400); color: var(--green-950); font-weight: 800; }
+    .btn-outline { background: #fff; color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-danger { background: var(--red-100); color: var(--red-700); border-color: #fecaca; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.78rem; border-radius: var(--radius-sm); }
+
+    .status-btn {
+      min-height: 32px; padding: 4px 9px; font-size: 0.76rem; font-weight: 800;
+      border-radius: 8px; border: 1.5px solid var(--slate-300); background: #fff;
+      color: var(--slate-600); cursor: pointer; font-family: inherit;
+    }
+    .status-btn.active-H { background: var(--green-100); border-color: var(--green-700); color: var(--green-900); }
+    .status-btn.active-S { background: var(--amber-100); border-color: #d97706; color: var(--amber-800); }
+    .status-btn.active-K { background: var(--blue-100); border-color: #2563eb; color: var(--blue-800); }
+    .status-btn.active-TH { background: var(--red-100); border-color: var(--red-700); color: var(--red-700); }
+    .status-btn.active-C { background: var(--slate-100); border-color: var(--slate-500); color: var(--slate-800); }
+
+    .class-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .class-btn {
+      min-height: 40px; padding: 7px 14px; border-radius: 999px;
+      border: 1.5px solid var(--slate-300); background: #fff; color: var(--slate-700);
+      font-weight: 800; font-size: 0.84rem; white-space: nowrap; cursor: pointer;
+    }
+    .class-btn.active { background: var(--green-800); color: #fff; border-color: var(--green-800); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md); padding: 10px 12px;
+    }
+    .stat-box.green { background: var(--green-50); border-color: var(--green-600); }
+    .stat-box.red { background: #fff1f2; border-color: #fda4af; }
+    .stat-box.amber { background: var(--amber-100); border-color: #f59e0b; }
+    .stat-label { font-size: 0.72rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; }
+    .stat-val { font-size: 1.25rem; font-weight: 900; color: var(--slate-900); margin-top: 2px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--slate-200); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--slate-200); text-align: left; }
+    th { background: var(--green-900); color: #fff; font-size: 0.78rem; white-space: nowrap; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .badge-paid { background: var(--green-100); color: var(--green-900); }
+    .badge-partial { background: var(--amber-100); color: var(--amber-800); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.62);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 520px; max-height: 88vh;
+      overflow-y: auto; border-radius: 18px; padding: 18px;
+    }
+
+    .toast {
+      position: fixed; top: calc(16px + var(--safe-top)); left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: var(--slate-900); color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 700; z-index: 100;
+      transition: transform 0.25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    /* Login Overlay */
+    #loginScreen { max-width: 440px; margin: 28px auto; }
+
+    @media print {
+      .no-print, .top-nav, .school-header { display: none !important; }
+      body { background: #fff !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000; }
+      td { border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- HEADER RASMI SEKOLAH -->
+  <header class="school-header">
+    <div class="header-inner">
+      <div class="crest-wrap">
+        <img src="data:image/jpeg;base64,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" alt="Logo Rasmi SAR KAFA Ubudiah Al Jariah" />
+      </div>
+      <div class="jawi-title">سار (كافا) العبوديه الجاريه</div>
+      <h1 class="school-name">SAR KAFA UBUDIAH AL JARIAH</h1>
+      <p class="school-meta">
+        LORONG KARYAWAN 20, TAMAN GURU 25150, KUANTAN, PAHANG DARUL MAKMUR<br />
+        Tel: 014-8229441 / 019-9509137 &bull; E-mel: sarkafa.alubudiahaljariah@gmail.com<br />
+        Ketua Guru: <strong id="hdrKetuaGuru">USTAZAH ASANAH BINTI MOHAMED RASHID</strong>
+      </p>
+      <div class="main-banner-title">PORTAL KEHADIRAN GURU &amp; MURID SESI 2027</div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav class="top-nav no-print" id="mainNav" style="display:none;">
+    <div class="top-nav-inner">
+      <button type="button" class="nav-tab active" id="navMurid" onclick="switchTab('murid')">👦 Kehadiran Murid</button>
+      <button type="button" class="nav-tab" id="navGuru" onclick="switchTab('guru')">👩‍🏫 Kehadiran Guru</button>
+      <button type="button" class="nav-tab" id="navAnalisis" onclick="switchTab('analisis')">📊 Analisis &amp; Cetak</button>
+      <button type="button" class="nav-tab" id="navUrus" onclick="switchTab('urus')">⚙️ Urus Data</button>
+      <button type="button" class="nav-tab" onclick="openSyncModal()">☁️ Segerak Server</button>
+      <button type="button" class="nav-tab" style="background:#b91c1c; color:#fff; border-color:#b91c1c;" onclick="logoutPortal()">🔒 Log Keluar</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== SKRIN LOG MASUK (NAMA SEKOLAH) ==================== -->
+    <section id="loginScreen">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2rem; margin-bottom:6px;">🔐</div>
+        <h2 style="margin:0 0 4px; font-size:1.15rem; color:var(--green-900);">SAR KAFA UBUDIAH AL JARIAH</h2>
+        <p style="font-size:0.84rem; color:var(--slate-600); margin:0 0 16px;">
+          Sila log masuk untuk mengakses Portal Kehadiran Guru &amp; Murid
+        </p>
+        <form onsubmit="handleLogin(event)" style="text-align:left;">
+          <label for="loginPassInput">No. IC Guru / Kata Laluan Pentadbir</label>
+          <input type="password" id="loginPassInput" inputmode="numeric" placeholder="Masukkan kata laluan" required />
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Log Masuk</button>
+        </form>
+        <div style="margin-top:14px; font-size:0.75rem; color:var(--slate-500);">
+          <span id="syncPillLogin" class="badge badge-paid">⚡ Mod Pantas (Lokal)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: KEHADIRAN MURID ==================== -->
+    <section id="tabMurid" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div class="card-title" style="margin:0;">👦 Rekod Kehadiran Harian Murid</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <input type="date" id="muridDateInput" style="width:auto; min-height:38px;" onchange="renderMuridTable()" />
+            <span id="syncStatusPill" class="badge badge-paid">⚡ Mod Lokal</span>
+          </div>
+        </div>
+
+        <div class="class-pills" id="muridClassPills">
+          <button type="button" class="class-btn active" data-tahun="2" onclick="selectTahun(2, this)">Tahun 2</button>
+          <button type="button" class="class-btn" data-tahun="3" onclick="selectTahun(3, this)">Tahun 3</button>
+          <button type="button" class="class-btn" data-tahun="4" onclick="selectTahun(4, this)">Tahun 4</button>
+          <button type="button" class="class-btn" data-tahun="5" onclick="selectTahun(5, this)">Tahun 5</button>
+          <button type="button" class="class-btn" data-tahun="1" onclick="selectTahun(1, this)">Tahun 1</button>
+          <button type="button" class="class-btn" data-tahun="ALL" onclick="selectTahun('ALL', this)">Semua</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box"><div class="stat-label">Jumlah Murid</div><div class="stat-val" id="mStatTotal">0</div></div>
+          <div class="stat-box green"><div class="stat-label">Hadir (H)</div><div class="stat-val" id="mStatH">0</div></div>
+          <div class="stat-box amber"><div class="stat-label">Sakit (S)</div><div class="stat-val" id="mStatS">0</div></div>
+          <div class="stat-box"><div class="stat-label">Urusan Keluarga (K)</div><div class="stat-val" id="mStatK">0</div></div>
+          <div class="stat-box red"><div class="stat-label">Tidak Hadir (TH)</div><div class="stat-val" id="mStatTH">0</div></div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="markAllMurid('H')">✔ Tanda Semua Hadir</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="shareWhatsAppSummary()">📲 Hantar Rumusan WhatsApp</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportMuridCsv()">📤 Eksport CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:38px;" class="text-center">#</th>
+                <th>NAMA MURID</th>
+                <th style="width:105px;">KELAS</th>
+                <th class="text-center" style="min-width:260px;">STATUS KEHADIRAN</th>
+              </tr>
+            </thead>
+            <tbody id="muridTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KEHADIRAN GURU ==================== -->
+    <section id="tabGuru" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div class="card-title" style="margin:0;">👩‍🏫 Rekod Kehadiran &amp; Cuti Guru</div>
+          <input type="date" id="guruDateInput" style="width:auto; min-height:38px;" onchange="renderGuruTable()" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:38px;" class="text-center">#</th>
+                <th>NAMA GURU</th>
+                <th>KELAS / PERANAN</th>
+                <th class="text-center">STATUS HARI INI</th>
+                <th class="text-center">SAKIT (15)</th>
+                <th class="text-center">CRK (7)</th>
+              </tr>
+            </thead>
+            <tbody id="guruTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ANALISIS BULANAN ==================== -->
+    <section id="tabAnalisis" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div class="card-title" style="margin:0;">📊 Analisis Kehadiran Bulanan</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="month" id="analisisMonthInput" style="width:auto; min-height:38px;" onchange="renderAnalisis()" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak Laporan</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>KELAS / TAHUN</th>
+                <th class="text-center">BIL MURID</th>
+                <th class="text-center">HADIR (H)</th>
+                <th class="text-center">SAKIT (S)</th>
+                <th class="text-center">KELUARGA (K)</th>
+                <th class="text-center">TIDAK HADIR (TH)</th>
+                <th class="text-center">% KEHADIRAN</th>
+              </tr>
+            </thead>
+            <tbody id="analisisTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: URUS DATA MURID ==================== -->
+    <section id="tabUrus" class="hidden">
+      <div class="card">
+        <div class="card-title">⚙️ Tambah / Urus Senarai Murid</div>
+        <form onsubmit="addNewStudent(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-bottom:14px;">
+          <input type="text" id="newStuName" placeholder="Nama Penuh Murid" required />
+          <select id="newStuTahun">
+            <option value="1">Tahun 1</option>
+            <option value="2" selected>Tahun 2</option>
+            <option value="3">Tahun 3</option>
+            <option value="4">Tahun 4</option>
+            <option value="5">Tahun 5</option>
+          </select>
+          <input type="text" id="newStuClass" placeholder="Kelas (cth: 2 TAQWA)" required />
+          <input type="text" id="newStuIc" placeholder="No. MyKid / IC" />
+          <button type="submit" class="btn btn-primary">+ Tambah Murid</button>
+        </form>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportBackupJson()">💾 Sandaran JSON</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">♻️ Pulih JSON</button>
+          <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importBackupJson(event)" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL SEGERAK SERVER -->
+  <div id="syncModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1rem; color:var(--green-900);">☁️ Tetapan Segerak Google Sheets</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSyncModal()">✕ Tutup</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--slate-600); margin:0 0 10px;">
+        Masukkan pautan Web App <code>/exec</code> daripada <code>Code.gs</code> untuk menyegerakkan data kehadiran merentas peranti.
+      </p>
+      <label for="syncUrlInput">URL Web App Google Apps Script</label>
+      <input type="text" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveSyncUrl()">Simpan &amp; Segerak</button>
+        <button type="button" class="btn btn-gold" onclick="pushToServer()">📤 Muat Naik</button>
+        <button type="button" class="btn btn-outline" onclick="pullFromServer(true)">📥 Muat Turun</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kafa_ubudiah_kehadiran_data_v1";
+    const SYNC_URL_KEY = "kafa_ubudiah_kehadiran_sync_url_v1";
+
+    const AUTHORIZED_PASSES = new Set([
+      "871027035670", "871115035398", "950203065496", "841023065090",
+      "920105065444", "780508065164", "950607065740", "861219335441", "admin123"
+    ]);
+
+    const DEFAULT_TEACHERS = [
+      { id: "T1", name: "NORHAYATI BINTI MOHD AYUB", role: "Guru Kelas Tahun 1" },
+      { id: "T2", name: "HUSNAL HUDA BINTI MUHAMMAD ZIN", role: "Guru Kelas Tahun 2" },
+      { id: "T3", name: "ASANAH BINTI MOHAMMED RASHID", role: "Ketua Guru / Tahun 3" },
+      { id: "T4", name: "NUR AUNI SYAMIMI BINTI MOHD TAIB", role: "Guru Kelas Tahun 4" },
+      { id: "T5", name: "SAIDATUL NAIM BINTI ABDUL SANI", role: "Guru Kelas Tahun 5" }
+    ];
+
+    const DEFAULT_STUDENTS = [
+  {
+    "id": "S1",
+    "name": "ABU NAQIB BIN MOHD AMIRUL IHSAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190323060893",
+    "phone": "0139321289"
+  },
+  {
+    "id": "S2",
+    "name": "ADRIANA ARISSA AYODELE BINTI ABDULLAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190527060676",
+    "phone": "01164510422"
+  },
+  {
+    "id": "S3",
+    "name": "AHMAD ISA BIN YAHYA",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190313060363",
+    "phone": "01110514482"
+  },
+  {
+    "id": "S4",
+    "name": "AHSANUL HILMAN BIN ABDURRAHMAN HILMIE",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190403060527",
+    "phone": "0148229441"
+  },
+  {
+    "id": "S5",
+    "name": "ARISHA HUMAIRA BINTI MUHAMMAD MUNZIR",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190714060460",
+    "phone": "0182060626"
+  },
+  {
+    "id": "S6",
+    "name": "AULIA FAREEHA BINTI MUHAMMAD AMIRUL",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191217060026",
+    "phone": "01123016578"
+  },
+  {
+    "id": "S7",
+    "name": "CHE NUR ANARA SYAKILLA BINTI CHE MOHD ABIDIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190408060120",
+    "phone": "01169554155"
+  },
+  {
+    "id": "S8",
+    "name": "DARWISHAH SAFIYA BINTI MUHAMMAD ASYRAF",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191212060246",
+    "phone": "0179338706"
+  },
+  {
+    "id": "S9",
+    "name": "FUDHAIL IYADH BIN MOHAMAD FIRDAUDS",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "200101080297",
+    "phone": "0149094604"
+  },
+  {
+    "id": "S10",
+    "name": "MOHAMAD ARYAN DANISH BIN MOHAMAD HAZARBUDIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191227060265",
+    "phone": "0175569593"
+  },
+  {
+    "id": "S11",
+    "name": "MOHAMAD ILMAN HAKEEM BIN ABD AZIZ",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190406102753",
+    "phone": "0137788391"
+  },
+  {
+    "id": "S12",
+    "name": "MOHAMMAD AMMAR QUSYAIRI BIN MOHD SUHAIRI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190122060117",
+    "phone": "0143197749"
+  },
+  {
+    "id": "S13",
+    "name": "MUHAMMAD AQIL RIFQI BIN MOHD AIZUDDIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190630060359",
+    "phone": "01159610343"
+  },
+  {
+    "id": "S14",
+    "name": "MUHAMMAD ARIQ MATEEN BIN MOHD ZUL AIDIL",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190314060453",
+    "phone": "0179806787"
+  },
+  {
+    "id": "S15",
+    "name": "MUHAMMAD AYDEN BIN HABIL HAFIDZ",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190724060755",
+    "phone": "0199105929"
+  },
+  {
+    "id": "S16",
+    "name": "MUHAMMAD DAIYAN ZUFAR BIN MOHD FAQRULLAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "201029060105",
+    "phone": "0134508384"
+  },
+  {
+    "id": "S17",
+    "name": "MUHAMMAD DANISH ZIQRI BIN MOHD FAQRULLAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190509060197",
+    "phone": "0134503384"
+  },
+  {
+    "id": "S18",
+    "name": "MUHAMMAD FAHRI BIN MOHAMAD FIRDAUS",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190925060065",
+    "phone": "0148032209"
+  },
+  {
+    "id": "S19",
+    "name": "MUHAMMAD HAFIY DAARIS BIN MUHAMMAD SAFWAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190510060039",
+    "phone": "0199093505"
+  },
+  {
+    "id": "S20",
+    "name": "MUHAMMAD NADIEN NIZAM BIN MUHAMMAD MUIZZ",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191030060819",
+    "phone": "01126967053"
+  },
+  {
+    "id": "S21",
+    "name": "NUR ANEESA AQILAH BINTI AZIAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191024060230",
+    "phone": "0199006977"
+  },
+  {
+    "id": "S22",
+    "name": "NUR FALISYA SAFIYYAH BINTI ABDUL FATTAH",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190823060486",
+    "phone": "0132113459"
+  },
+  {
+    "id": "S23",
+    "name": "NUR RAISHA NELYDIA BINTI MUHAMMAD NAZMI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190617060418",
+    "phone": "01163696113"
+  },
+  {
+    "id": "S24",
+    "name": "NURUL HANA BINTI MUHAMMAD ALI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190507060054",
+    "phone": "0199938832"
+  },
+  {
+    "id": "S25",
+    "name": "NURUL INARA FALISHA BINTI MOHD IZUAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190519060692",
+    "phone": "0169203393"
+  },
+  {
+    "id": "S26",
+    "name": "PUTERI NUR AYRA MIKAYLA BINTI MOHD AZLAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191113060750",
+    "phone": "01124000474"
+  },
+  {
+    "id": "S27",
+    "name": "RAUDHAH AMEERA BINTI ABD ROSMADI",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190508080540",
+    "phone": "0177263036"
+  },
+  {
+    "id": "S28",
+    "name": "SARAH ARISSA BINTI ABDUL MUHAIMIN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "190207060482",
+    "phone": "01123093530"
+  },
+  {
+    "id": "S29",
+    "name": "SHARIFAH SAFIYYAH KHAULAH BINTI SAYID SALMAN",
+    "tahun": 2,
+    "className": "2 TAQWA",
+    "ic": "191203060324",
+    "phone": "0169541462"
+  },
+  {
+    "id": "S30",
+    "name": "AAIRA NAFEESA BINTI ZAIDI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180220060410",
+    "phone": "017-8227472"
+  },
+  {
+    "id": "S31",
+    "name": "ABDUL RAUF BIN ABDUL AZIZ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180815110069",
+    "phone": "0189096983"
+  },
+  {
+    "id": "S32",
+    "name": "ANGGUN MARISSA BINTI ABDUL MUHAIMIN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181220060036",
+    "phone": "013-3532553"
+  },
+  {
+    "id": "S33",
+    "name": "AUNI AAFIYAH BINTI AHMAD NAUFAL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180729060480",
+    "phone": "0148182081"
+  },
+  {
+    "id": "S34",
+    "name": "DHIYA HUMAIRA MIKAYLA BIN AFRIZAL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181119060680",
+    "phone": "01131214171"
+  },
+  {
+    "id": "S35",
+    "name": "HAURA AMEENA BINTI HASBULLAH",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180829060330",
+    "phone": "016-9305675"
+  },
+  {
+    "id": "S36",
+    "name": "HAZIM IRSYAD BIN IBRAHIM",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180815060807",
+    "phone": "019-9298343"
+  },
+  {
+    "id": "S37",
+    "name": "MALIK ILMAN BIN MUHAMMAD MAUDUDI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181119060621",
+    "phone": "0148130106"
+  },
+  {
+    "id": "S38",
+    "name": "MALIKA MARISSA BINTI MOHAMAD KHAIZIR",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180710060720",
+    "phone": "01110021525"
+  },
+  {
+    "id": "S39",
+    "name": "MARYAM MADEENA BINTI MOHD SAHIRIL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180226060526",
+    "phone": "011-18574041"
+  },
+  {
+    "id": "S40",
+    "name": "MAULA MARITZA BINTI ROSMAN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "190208060302",
+    "phone": "0129687590"
+  },
+  {
+    "id": "S41",
+    "name": "MELISSA MEDINA BINTI MOHD SHALWADI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181110060510",
+    "phone": "019-9692682"
+  },
+  {
+    "id": "S42",
+    "name": "MOHAMAD DARWISY WILDAN BIN MOHD ROZALI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180612011095",
+    "phone": "01125605870"
+  },
+  {
+    "id": "S43",
+    "name": "MOHAMMAD AFIF NAUFAL BIN NOR ADILIEY ISRANI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181006060393",
+    "phone": "011-10104290"
+  },
+  {
+    "id": "S44",
+    "name": "MUHAMMAD AIREL ZAFAR BIN ROSMADI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180509060577",
+    "phone": "011-19900377"
+  },
+  {
+    "id": "S45",
+    "name": "MUHAMMAD ARIQ RAYYAN BIN ABDULLAH",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180308060669",
+    "phone": "0122244837"
+  },
+  {
+    "id": "S46",
+    "name": "MUHAMMAD DARWISY NAFIZ BIN MUAZ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180422060275",
+    "phone": "011-25635057"
+  },
+  {
+    "id": "S47",
+    "name": "MUHAMMAD DENIAL AMSYAR BIN MOHAMAD SOFI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180120080633",
+    "phone": "01115115106"
+  },
+  {
+    "id": "S48",
+    "name": "MUHAMMAD DENISH AMSYAR BIN MOHAMAD SOFI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180120080641",
+    "phone": "01115115106"
+  },
+  {
+    "id": "S49",
+    "name": "MUHAMMAD IRFAN AATHIF BIN MOHD SYAFIQ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180510060507",
+    "phone": "016-4213447"
+  },
+  {
+    "id": "S50",
+    "name": "MUHAMMAD MIQDAD AZRAL BIN MUHAMMAD WAJHUDDIN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180310060609",
+    "phone": "01112969822"
+  },
+  {
+    "id": "S51",
+    "name": "MUHAMMAD RAMADHAN AIMAN BIN AZHAR",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180608060783",
+    "phone": "013-9361715"
+  },
+  {
+    "id": "S52",
+    "name": "MUHAMMAD WEESAM BIN MUHAMMAD SHAZZRII",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181123060229",
+    "phone": "011-94299378"
+  },
+  {
+    "id": "S53",
+    "name": "MUHAMMAD ZAYYAN BIN ABDUL ZAHIR",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180512060033",
+    "phone": "0109693963"
+  },
+  {
+    "id": "S54",
+    "name": "NUR AAFIYAH BINTI MOHD JAFARI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180414060048",
+    "phone": "011-36783844"
+  },
+  {
+    "id": "S55",
+    "name": "NUR AFIAA NAJWA BINTI MOHD SHAHRUL NIZAM",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180920060438",
+    "phone": "0107003536"
+  },
+  {
+    "id": "S56",
+    "name": "NUR ALISHA QAISARA BINTI KHAZARUDIN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180226060382",
+    "phone": "0179716623"
+  },
+  {
+    "id": "S57",
+    "name": "NUR ESHAL BINTI MOHD ALIF HAKIM",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180519010880",
+    "phone": "0177126797"
+  },
+  {
+    "id": "S58",
+    "name": "NUR NAZIHAH SUMAYYAH BINTI AHMAD HAFIZI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180309060468",
+    "phone": "017-9487870"
+  },
+  {
+    "id": "S59",
+    "name": "NUR RAISHA HANNANI BINTI MUHAMMAD NADZREEN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181218060344",
+    "phone": "0164176890"
+  },
+  {
+    "id": "S60",
+    "name": "PUTERI NUR KHAIALEESA BINTI KHAIRUZZAMAN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181009060460",
+    "phone": "01137463995"
+  },
+  {
+    "id": "S61",
+    "name": "SITI FAUZIAH BINTI MOHD RIZAL",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180403110580",
+    "phone": "011-69348329"
+  },
+  {
+    "id": "S62",
+    "name": "TUAN FARIS RIFQI BIN TUAN IQBAL FARIQ",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180621060147",
+    "phone": "014-5006822"
+  },
+  {
+    "id": "S63",
+    "name": "UZZAM HAQQANI BIN SOFFIAN",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "181205060687",
+    "phone": "017-2966867"
+  },
+  {
+    "id": "S64",
+    "name": "WAN DANISH HAYYAN BIN WAN SUHAIMI",
+    "tahun": 3,
+    "className": "3 TAQWA",
+    "ic": "180507060151",
+    "phone": "0179024551"
+  },
+  {
+    "id": "S65",
+    "name": "AAIRA NADEERA BINTI MOHD ALHASIB",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171128060042",
+    "phone": "017-9433098"
+  },
+  {
+    "id": "S66",
+    "name": "AHMAD MIRZA NAUFAL BIN RASIDI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170504060173",
+    "phone": "0193945698"
+  },
+  {
+    "id": "S67",
+    "name": "AISYA NURDAMIA BINTI MOHAMAD RIDZUAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "120423060408",
+    "phone": "0139054598"
+  },
+  {
+    "id": "S68",
+    "name": "ALEESYA MAISARAH BINTI MOHD AYEOB",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171220060328",
+    "phone": "0129298786"
+  },
+  {
+    "id": "S69",
+    "name": "FISKA HADINA BINTI MOHAMAD FIRDAUS",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171002080750",
+    "phone": "0149094604"
+  },
+  {
+    "id": "S70",
+    "name": "IRHAM IZZ ZAKWAN BIN NAZRI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170330060279",
+    "phone": "0143853176"
+  },
+  {
+    "id": "S71",
+    "name": "MATEEN HADIFF BIN MUHAMMAD HILMI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171001060491",
+    "phone": "0166071182"
+  },
+  {
+    "id": "S72",
+    "name": "MEGAT ZAYDAN ARYAN BIN MEGAT MOHAMAD ROSLAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170906060723",
+    "phone": "0123768670"
+  },
+  {
+    "id": "S73",
+    "name": "MEGAT ZAYYAN ARFAN BIN MEGAT MOHAMAD ROSLAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170906060715",
+    "phone": "0123768670"
+  },
+  {
+    "id": "S74",
+    "name": "MUHAMMAD AIRIL DARWISH BIN MOHAMAD HAZARBUDIN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170701060105",
+    "phone": "0175569593"
+  },
+  {
+    "id": "S75",
+    "name": "MUHAMMAD DAENG MIKHAIL BIN DAENG ISMAIL",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170822110359",
+    "phone": "011-39220426"
+  },
+  {
+    "id": "S76",
+    "name": "MUHAMMAD FIRAS BIN MOHAMAD FIRDAUS",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170409060327",
+    "phone": "0148032209"
+  },
+  {
+    "id": "S77",
+    "name": "MUHAMMAD HAFIZ BIN MUHAMMAD ALI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170214060837",
+    "phone": "0199938832"
+  },
+  {
+    "id": "S78",
+    "name": "MUHAMMAD HARRAZ ZHARFAN BIN ZUHAIMI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171219060291",
+    "phone": "0139152740"
+  },
+  {
+    "id": "S79",
+    "name": "MUHAMMAD HUD FIRAS BIN MOHD IZUAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170802060593",
+    "phone": "0169203393"
+  },
+  {
+    "id": "S80",
+    "name": "MUHAMMAD MARWAN BIN MUHAMMAD KHUZIR",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170729060465",
+    "phone": "0139277109"
+  },
+  {
+    "id": "S81",
+    "name": "MUHAMMAD QHASIFF RAZQI BIN EDI HARYANI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170123060145",
+    "phone": "0169213326"
+  },
+  {
+    "id": "S82",
+    "name": "NIK MUHAMMAD RAHMATULLAH BIN NIK RAZMAN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170722060091",
+    "phone": "0139022066"
+  },
+  {
+    "id": "S83",
+    "name": "NUR AFRINA BINTI MOHD SHAHRIL",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171110060060",
+    "phone": "0179987986"
+  },
+  {
+    "id": "S84",
+    "name": "NUR AIRA ZAHIRA BINTI ABDUL FATTAH",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170429060324",
+    "phone": "0107660087"
+  },
+  {
+    "id": "S85",
+    "name": "NUR FATIN AMANI BINTI NORHISAM",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170803060106",
+    "phone": "0139514198"
+  },
+  {
+    "id": "S86",
+    "name": "NUR KHAYLA HAZALIA BINTI MOHD HANIF",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171021060026",
+    "phone": "0169326096"
+  },
+  {
+    "id": "S87",
+    "name": "NUR RAIQA ZAKHYRA BINTI MOHAMAD ZAKARIA",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170813060142",
+    "phone": "0179230345"
+  },
+  {
+    "id": "S88",
+    "name": "NURUL SYUHADA' BINTI MUHAMMAD TAQIYUDDIN",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170517060770",
+    "phone": "0132379133"
+  },
+  {
+    "id": "S89",
+    "name": "PUTRI NUR INDAH BINTI SUHAIMI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170526060238",
+    "phone": "01126081027"
+  },
+  {
+    "id": "S90",
+    "name": "QAISARA AFRINA BINTI MOHD HAFIS BUKHARI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170329060108",
+    "phone": "0182124900"
+  },
+  {
+    "id": "S91",
+    "name": "SHARIFAH NUSAIBAH ZAHRA BINTI SAYID SALMAN MALIK",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "170720011202",
+    "phone": "0169541462"
+  },
+  {
+    "id": "S92",
+    "name": "SITI HANNAH ADAWIYYAH BINTI ABDUL AHMAD DANI",
+    "tahun": 4,
+    "className": "4 TAQWA",
+    "ic": "171014060458",
+    "phone": "0139495600"
+  },
+  {
+    "id": "S93",
+    "name": "AAMAL HAFIZAH BINTI ABDURRAHMAN HILMIE",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160828060162",
+    "phone": "0108308441"
+  },
+  {
+    "id": "S94",
+    "name": "AFEEYA FAIHA BINTI ASNAWIE",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160214060408",
+    "phone": "0199252597"
+  },
+  {
+    "id": "S95",
+    "name": "AISYAH HUMAIRAH BINTI MOHD FAIZAL ANUAR",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161211060140",
+    "phone": "0163167842"
+  },
+  {
+    "id": "S96",
+    "name": "ALISHA SHAFIYYAH BINTI SOFFIAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160317060240",
+    "phone": "0129537071"
+  },
+  {
+    "id": "S97",
+    "name": "ALISHBA AISYAH LAI BINTI MOHD NASRULLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160914140142",
+    "phone": "016-9353656"
+  },
+  {
+    "id": "S98",
+    "name": "ALIY NAQIUDDIN BIN MOHD AMIRUL IHSAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160122060427",
+    "phone": "0139321289"
+  },
+  {
+    "id": "S99",
+    "name": "ALZAMAKHSYARI HASSAN BIN NOR ALKAMARUL",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160406060357",
+    "phone": "0123130704"
+  },
+  {
+    "id": "S100",
+    "name": "ANEESA NASUHA BINTI ABD AZIZ",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160604060294",
+    "phone": "0137778785"
+  },
+  {
+    "id": "S101",
+    "name": "ARVIENA BINTI ABDULLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160805060530",
+    "phone": "01139929015"
+  },
+  {
+    "id": "S102",
+    "name": "AUNI HUMAIRAH BINTI ABDUL RAHIM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161110060846",
+    "phone": "0148182081"
+  },
+  {
+    "id": "S103",
+    "name": "AYRA IZZARYN BINTI AHMAD ZAKI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161125060224",
+    "phone": "0139202176"
+  },
+  {
+    "id": "S104",
+    "name": "ELEANOUR KHADEEJA BINTI HASBULLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160801060402",
+    "phone": "0129295675"
+  },
+  {
+    "id": "S105",
+    "name": "FATIN NUR HUSNA BINTI MOHD ASRULIZAM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160227060044",
+    "phone": "0167074671"
+  },
+  {
+    "id": "S106",
+    "name": "HAURA ELAIRA BINTI FAID HAMZI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160713060824",
+    "phone": "0192139577"
+  },
+  {
+    "id": "S107",
+    "name": "MOHAMAD FAWWAZ AL FATEH BIN MOHD SUKRI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160613060771",
+    "phone": "0139935136"
+  },
+  {
+    "id": "S108",
+    "name": "MUHAMMAD ADAM HAZIQ BIN MOHD ASYRAF",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160304060233",
+    "phone": "0178237023"
+  },
+  {
+    "id": "S109",
+    "name": "MUHAMMAD AHNAF WAFIQ BIN AZIAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160715060377",
+    "phone": "0199006977"
+  },
+  {
+    "id": "S110",
+    "name": "MUHAMMAD AZROY RAYYAN PUTRA BIN MOHD AZLAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160213060887",
+    "phone": "01124000474"
+  },
+  {
+    "id": "S111",
+    "name": "MUHAMMAD DANISH LUZMAN BIN RAZIMAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161207060025",
+    "phone": "0178221341"
+  },
+  {
+    "id": "S112",
+    "name": "MUHAMMAD FIRAS DARWISY BIN AFRIZAL",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160903060251",
+    "phone": "0179524470"
+  },
+  {
+    "id": "S113",
+    "name": "MUHAMMAD FIRAS IMTIYAZ BIN MOHD ALIF HAKIM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160208060049",
+    "phone": "0177126797"
+  },
+  {
+    "id": "S114",
+    "name": "MUHAMMAD HAFIQZUL",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "",
+    "phone": "0145050983"
+  },
+  {
+    "id": "S115",
+    "name": "MUHAMMAD HARIZ SAFWAN BIN MOHD HAFENDI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161211060263",
+    "phone": "0199222127"
+  },
+  {
+    "id": "S116",
+    "name": "MUHAMMAD HARRAZ HAZIQ BIN ISA",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160404110365",
+    "phone": "0199976085"
+  },
+  {
+    "id": "S117",
+    "name": "MUHAMMAD KHALIF NAUFAL BIN MUHAMMAD KASYIDI HAKIM",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161110060379",
+    "phone": "0179136959"
+  },
+  {
+    "id": "S118",
+    "name": "MUHAMMAD UKASYAH AUFA BIN UBAIDILLAH",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160323060335",
+    "phone": "0148182648"
+  },
+  {
+    "id": "S119",
+    "name": "MUHAMMAD YUSUFF HARITH BIN AHMAD YASIN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160206060475",
+    "phone": "0187902115"
+  },
+  {
+    "id": "S120",
+    "name": "MUSTAFA ALFATEH BIN MUHAMMAD WAJHUDDIN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160330060413",
+    "phone": "01112969822"
+  },
+  {
+    "id": "S121",
+    "name": "NUR ASSYIFATU HAIFA BINTI ALUWI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161207060084",
+    "phone": "0199869692"
+  },
+  {
+    "id": "S122",
+    "name": "NUR AYRA NAIFA BINTI MOHAMAD SHAFIQ",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161005060430",
+    "phone": "0129906122"
+  },
+  {
+    "id": "S123",
+    "name": "NUR SHAKIRA QAISARA BINTI MOHD SHAZWAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161229060210",
+    "phone": "0145124534"
+  },
+  {
+    "id": "S124",
+    "name": "PUTERI NUR KHAISOFIA BINTI KHAIRUZZAMAN",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "161113060446",
+    "phone": "01137463995"
+  },
+  {
+    "id": "S125",
+    "name": "RABIYATUL ARISSA BINTI ABDUL ROSMADI",
+    "tahun": 5,
+    "className": "5 TAQWA",
+    "ic": "160930080282",
+    "phone": "010-2399947"
+  }
+];
+
+    let state = {
+      students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
+      teachers: JSON.parse(JSON.stringify(DEFAULT_TEACHERS)),
+      muridAtt: {},   // { "YYYY-MM-DD": { studentId: "H"|"S"|"K"|"TH" } }
+      guruAtt: {}     // { "YYYY-MM-DD": { teacherId: "H"|"S"|"C"|"TH" } }
+    };
+
+    let currentTahun = 2;
+
+    function todayIso() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students)) {
+            state = {
+              students: parsed.students,
+              teachers: Array.isArray(parsed.teachers) && parsed.teachers.length ? parsed.teachers : DEFAULT_TEACHERS,
+              muridAtt: parsed.muridAtt || {},
+              guruAtt: parsed.guruAtt || {}
+            };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateSyncPill();
+    }
+
+    function getSyncUrl() {
+      return (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+    }
+
+    function updateSyncPill() {
+      const url = getSyncUrl();
+      const txt = url ? "☁️ Segerak Awan Aktif" : "⚡ Mod Pantas (Lokal)";
+      ["syncStatusPill", "syncPillLogin"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById("loginPassInput").value.trim();
+      const clean = val.replace(/\D/g, "");
+      if (AUTHORIZED_PASSES.has(clean) || AUTHORIZED_PASSES.has(val)) {
+        document.getElementById("loginPassInput").value = "";
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("mainNav").style.display = "block";
+        switchTab("murid");
+        showToast("Log masuk berjaya.");
+        if (getSyncUrl()) pullFromServer(false);
+      } else {
+        showToast("Kata laluan / No. IC tidak sah.");
+      }
+    }
+
+    function logoutPortal() {
+      document.getElementById("mainNav").style.display = "none";
+      ["tabMurid", "tabGuru", "tabAnalisis", "tabUrus"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("loginScreen").classList.remove("hidden");
+      showToast("Telah log keluar.");
+    }
+
+    function switchTab(name) {
+      ["tabMurid", "tabGuru", "tabAnalisis", "tabUrus"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      ["navMurid", "navGuru", "navAnalisis", "navUrus"].forEach(id => document.getElementById(id).classList.remove("active"));
+      if (name === "murid") {
+        document.getElementById("tabMurid").classList.remove("hidden");
+        document.getElementById("navMurid").classList.add("active");
+        renderMuridTable();
+      } else if (name === "guru") {
+        document.getElementById("tabGuru").classList.remove("hidden");
+        document.getElementById("navGuru").classList.add("active");
+        renderGuruTable();
+      } else if (name === "analisis") {
+        document.getElementById("tabAnalisis").classList.remove("hidden");
+        document.getElementById("navAnalisis").classList.add("active");
+        renderAnalisis();
+      } else if (name === "urus") {
+        document.getElementById("tabUrus").classList.remove("hidden");
+        document.getElementById("navUrus").classList.add("active");
+      }
+    }
+
+    function selectTahun(thn, btn) {
+      currentTahun = thn;
+      document.querySelectorAll("#muridClassPills .class-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderMuridTable();
+    }
+
+    function getFilteredMurid() {
+      if (currentTahun === "ALL") return state.students;
+      return state.students.filter(s => Number(s.tahun) === Number(currentTahun));
+    }
+
+    function setMuridStatus(id, status) {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      if (!state.muridAtt[date]) state.muridAtt[date] = {};
+      state.muridAtt[date][id] = status;
+      saveState();
+      renderMuridTable();
+    }
+
+    function markAllMurid(status) {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      if (!state.muridAtt[date]) state.muridAtt[date] = {};
+      getFilteredMurid().forEach(s => state.muridAtt[date][s.id] = status);
+      saveState();
+      renderMuridTable();
+      showToast("Semua murid ditanda Hadir.");
+    }
+
+    function renderMuridTable() {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      const dayMap = state.muridAtt[date] || {};
+      const list = getFilteredMurid();
+      let cH = 0, cS = 0, cK = 0, cTH = 0;
+
+      const rows = list.map((s, idx) => {
+        const st = dayMap[s.id] || "";
+        if (st === "H") cH++;
+        else if (st === "S") cS++;
+        else if (st === "K") cK++;
+        else if (st === "TH") cTH++;
+        return `
+          <tr>
+            <td class="text-center">${idx + 1}</td>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.className}</td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" class="status-btn ${st === 'H' ? 'active-H' : ''}" onclick="setMuridStatus('${s.id}','H')">Hadir</button>
+              <button type="button" class="status-btn ${st === 'S' ? 'active-S' : ''}" onclick="setMuridStatus('${s.id}','S')">Sakit</button>
+              <button type="button" class="status-btn ${st === 'K' ? 'active-K' : ''}" onclick="setMuridStatus('${s.id}','K')">Keluarga</button>
+              <button type="button" class="status-btn ${st === 'TH' ? 'active-TH' : ''}" onclick="setMuridStatus('${s.id}','TH')">TH</button>
+            </td>
+          </tr>`;
+      }).join("");
+
+      document.getElementById("muridTableBody").innerHTML = rows || `<tr><td colspan="4" class="text-center">Tiada murid bagi tahun ini.</td></tr>`;
+      document.getElementById("mStatTotal").textContent = list.length;
+      document.getElementById("mStatH").textContent = cH;
+      document.getElementById("mStatS").textContent = cS;
+      document.getElementById("mStatK").textContent = cK;
+      document.getElementById("mStatTH").textContent = cTH;
+    }
+
+    function setGuruStatus(id, status) {
+      const date = document.getElementById("guruDateInput").value || todayIso();
+      if (!state.guruAtt[date]) state.guruAtt[date] = {};
+      state.guruAtt[date][id] = status;
+      saveState();
+      renderGuruTable();
+    }
+
+    function renderGuruTable() {
+      const date = document.getElementById("guruDateInput").value || todayIso();
+      const dayMap = state.guruAtt[date] || {};
+      const yr = date.slice(0, 4);
+
+      const rows = state.teachers.map((t, idx) => {
+        const st = dayMap[t.id] || "";
+        let sakitUsed = 0, crkUsed = 0;
+        Object.keys(state.guruAtt).forEach(d => {
+          if (d.startsWith(yr)) {
+            if (state.guruAtt[d][t.id] === "S") sakitUsed++;
+            if (state.guruAtt[d][t.id] === "C") crkUsed++;
+          }
+        });
+        return `
+          <tr>
+            <td class="text-center">${idx + 1}</td>
+            <td><strong>${t.name}</strong></td>
+            <td>${t.role}</td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" class="status-btn ${st === 'H' ? 'active-H' : ''}" onclick="setGuruStatus('${t.id}','H')">Hadir</button>
+              <button type="button" class="status-btn ${st === 'S' ? 'active-S' : ''}" onclick="setGuruStatus('${t.id}','S')">Sakit</button>
+              <button type="button" class="status-btn ${st === 'C' ? 'active-C' : ''}" onclick="setGuruStatus('${t.id}','C')">CRK</button>
+            </td>
+            <td class="text-center"><strong>${sakitUsed}</strong> / 15</td>
+            <td class="text-center"><strong>${crkUsed}</strong> / 7</td>
+          </tr>`;
+      }).join("");
+
+      document.getElementById("guruTableBody").innerHTML = rows;
+    }
+
+    function renderAnalisis() {
+      const ym = document.getElementById("analisisMonthInput").value || todayIso().slice(0, 7);
+      const years = [1, 2, 3, 4, 5];
+      const rows = years.map(y => {
+        const stuList = state.students.filter(s => Number(s.tahun) === y);
+        let cH = 0, cS = 0, cK = 0, cTH = 0;
+        Object.keys(state.muridAtt).forEach(d => {
+          if (d.startsWith(ym)) {
+            const dm = state.muridAtt[d];
+            stuList.forEach(s => {
+              if (dm[s.id] === "H") cH++;
+              else if (dm[s.id] === "S") cS++;
+              else if (dm[s.id] === "K") cK++;
+              else if (dm[s.id] === "TH") cTH++;
+            });
+          }
+        });
+        const tot = cH + cS + cK + cTH;
+        const pct = tot > 0 ? Math.round((cH / tot) * 100) : 0;
+        return `
+          <tr>
+            <td><strong>Tahun ${y}</strong></td>
+            <td class="text-center">${stuList.length}</td>
+            <td class="text-center">${cH}</td>
+            <td class="text-center">${cS}</td>
+            <td class="text-center">${cK}</td>
+            <td class="text-center">${cTH}</td>
+            <td class="text-center"><strong>${pct}%</strong></td>
+          </tr>`;
+      }).join("");
+      document.getElementById("analisisTableBody").innerHTML = rows;
+    }
+
+    function addNewStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById("newStuName").value.trim().toUpperCase();
+      const tahun = Number(document.getElementById("newStuTahun").value);
+      const className = document.getElementById("newStuClass").value.trim().toUpperCase();
+      const ic = document.getElementById("newStuIc").value.trim();
+      state.students.push({ id: "S" + Date.now(), name, tahun, className, ic, phone: "" });
+      saveState();
+      e.target.reset();
+      showToast(`Murid ${name} ditambah.`);
+    }
+
+    function shareWhatsAppSummary() {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      const lbl = currentTahun === "ALL" ? "SEMUA KELAS" : `TAHUN ${currentTahun}`;
+      const msg = `*RUMUSAN KEHADIRAN - SAR KAFA UBUDIAH AL JARIAH*
+Tarikh: ${date}
+Kelas: ${lbl}
+` +
+                  `Hadir: ${document.getElementById("mStatH").textContent}
+` +
+                  `Sakit: ${document.getElementById("mStatS").textContent}
+` +
+                  `Urusan Keluarga: ${document.getElementById("mStatK").textContent}
+` +
+                  `Tidak Hadir: ${document.getElementById("mStatTH").textContent}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function exportMuridCsv() {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      const dm = state.muridAtt[date] || {};
+      const lines = ["TARIKH,NAMA,TAHUN,KELAS,STATUS"];
+      state.students.forEach(s => {
+        lines.push(`${date},"${s.name}",${s.tahun},"${s.className}",${dm[s.id] || ""}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `kehadiran-ubudiah-${date}.csv`;
+      a.click();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sandaran-kehadiran-ubudiah.json";
+      a.click();
+    }
+
+    function importBackupJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (d && Array.isArray(d.students)) {
+            state = d;
+            saveState();
+            renderMuridTable();
+            showToast("Sandaran JSON berjaya dipulihkan.");
+          }
+        } catch (err) { showToast("Fail JSON tidak sah."); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    }
+
+    function openSyncModal() {
+      document.getElementById("syncUrlInput").value = getSyncUrl();
+      document.getElementById("syncModal").classList.add("open");
+    }
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.remove("open");
+    }
+    function saveSyncUrl() {
+      const url = document.getElementById("syncUrlInput").value.trim();
+      localStorage.setItem(SYNC_URL_KEY, url);
+      updateSyncPill();
+      closeSyncModal();
+      showToast(url ? "URL segerak disimpan." : "Mod lokal diaktifkan.");
+    }
+    async function pushToServer() {
+      const url = getSyncUrl() || document.getElementById("syncUrlInput").value.trim();
+      if (!url) { showToast("Sila masukkan URL /exec."); return; }
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "saveAll", data: state })
+        });
+        if (res.ok) showToast("Data berjaya dimuat naik ke Google Sheet.");
+        else showToast("Gagal memuat naik data.");
+      } catch (e) { showToast("Ralat rangkaian semasa muat naik."); }
+    }
+    async function pullFromServer(manual) {
+      const url = getSyncUrl();
+      if (!url) return;
+      try {
+        const res = await fetch(url + "?_t=" + Date.now());
+        const json = await res.json();
+        if (json && json.ok && json.data && Array.isArray(json.data.students)) {
+          state = json.data;
+          saveState();
+          renderMuridTable();
+          if (manual) showToast("Data berjaya disegerakkan daripada Google Sheet.");
+        }
+      } catch (e) { if (manual) showToast("Gagal memuat turun data."); }
+    }
+
+    // Mula
+    loadState();
+    document.getElementById("muridDateInput").value = todayIso();
+    document.getElementById("guruDateInput").value = todayIso();
+    document.getElementById("analisisMonthInput").value = todayIso().slice(0, 7);
+    updateSyncPill();
+  </script>
+</body>
+</html>
