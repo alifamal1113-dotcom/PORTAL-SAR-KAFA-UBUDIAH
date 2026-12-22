@@ -708,8 +708,668 @@
     }
 
     /* Cetakan A4 Rasmi */
+    /* Mesra iOS & Android: Elak limpahan mendatar pada grid & kad */
+    .card, .dash-charts-grid > *, .dash-two-col > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .dash-charts-grid, .dash-two-col {
+      width: 100%;
+      max-width: 100%;
+    }
+    #dashAuditCountBadge {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dash-arrear-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--slate-100);
+      min-width: 0;
+    }
+    .dash-arrear-meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .dash-arrear-name {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--slate-900);
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+    .dash-arrear-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .dash-audit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 0.78rem;
+      min-width: 0;
+    }
+    .modal-backdrop {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .modal-content, .modal-card {
+      max-width: 100%;
+      box-sizing: border-box;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    .table-wrap {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    body {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      -webkit-text-size-adjust: 100%;
+    }
+
+
+
+
+    /* Bar Penapis Tahun & Kedudukan Nama Pelajar Jelas pada Telefon */
+    @media (max-width: 768px) {
+      #manageYearFilterBar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        overflow-x: visible !important;
+      }
+      #manageYearFilterBar .class-btn {
+        width: 100% !important;
+        min-height: 36px !important;
+        padding: 5px 4px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+        justify-content: center !important;
+        border-radius: 9px !important;
+      }
+
+      #adminSearchInput, #manageSearchInput {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 8px 12px !important;
+        font-size: 15px !important;
+      }
+      .search-btn-pair .btn {
+        min-height: 36px !important;
+        padding: 5px 8px !important;
+        font-size: 0.76rem !important;
+      }
+      table.mobile-student-cards tr {
+        padding: 9px 11px !important;
+        margin-bottom: 7px !important;
+        gap: 4px 6px !important;
+        border-radius: 12px !important;
+      }
+      table.admin-cards td.mc-actions .btn-primary,
+      table.admin-cards td.mc-actions .btn-outline,
+      table.admin-cards td.mc-actions .btn-danger,
+      table.manage-cards td.mc-actions .btn-outline,
+      table.manage-cards td.mc-actions .btn-danger {
+        min-height: 36px !important;
+        font-size: 0.76rem !important;
+      }
+      .admin-search-row, .manage-search-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      .search-btn-pair {
+        display: flex !important;
+        width: 100% !important;
+      }
+      .search-btn-pair .btn {
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+        font-size: 0.78rem !important;
+      }
+      #classFilterBar, #parentYearFilterBar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        overflow-x: visible !important;
+      }
+      #classFilterBar .class-btn, #parentYearFilterBar .class-btn {
+        width: 100% !important;
+        min-height: 36px !important;
+        padding: 5px 4px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+        justify-content: center !important;
+        border-radius: 9px !important;
+      }
+      .parent-name-search-row {
+        grid-template-columns: 1fr !important;
+      }
+      .parent-name-search-row .btn {
+        width: 100% !important;
+      }
+      table.admin-cards td.mc-name {
+        grid-column: 1 / 3 !important;
+        padding-left: 30px !important;
+        padding-right: 4px !important;
+      }
+      table.admin-cards td.mc-name strong {
+        font-size: 0.88rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        line-height: 1.3 !important;
+      }
+      table.manage-cards td.mc-name strong {
+        font-size: 0.88rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        line-height: 1.3 !important;
+      }
+    }
+    /* Semua butang & tab navigasi kelihatan penuh pada telefon (tiada tolak ke tepi) */
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 6px 8px !important;
+      }
+      .top-nav-inner {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        overflow-x: visible !important;
+        width: 100% !important;
+      }
+      .nav-tab {
+        flex-direction: column !important;
+        gap: 2px !important;
+        min-height: 44px !important;
+        padding: 5px 4px !important;
+        font-size: 0.68rem !important;
+        line-height: 1.15 !important;
+        white-space: normal !important;
+        text-align: center !important;
+        border-radius: 9px !important;
+        width: 100% !important;
+        flex-shrink: 1 !important;
+      }
+      .nav-tab span:first-child {
+        font-size: 0.95rem !important;
+        line-height: 1 !important;
+      }
+      .admin-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+      }
+      .admin-toolbar > div {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      .admin-toolbar .btn {
+        flex: 1 1 calc(50% - 4px) !important;
+        min-height: 38px !important;
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: normal !important;
+        line-height: 1.15 !important;
+        padding: 6px 8px !important;
+        font-size: 0.76rem !important;
+      }
+      .search-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .search-actions .btn-primary {
+        grid-column: 1 / -1 !important;
+      }
+      #bulkActionBar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      #bulkActionBar > div {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      #bulkActionBar .btn {
+        min-height: 38px !important;
+        justify-content: center !important;
+        font-size: 0.76rem !important;
+      }
+      .btn {
+        white-space: normal;
+      }
+    }
+    /* Pengoptimuman Penuh Papan Pemuka Mesra Telefon (iOS & Android) */
+    @media (max-width: 768px) {
+      .dash-topbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      .dash-topbar-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px !important;
+        width: 100%;
+      }
+      .dash-topbar-actions .btn {
+        min-height: 40px !important;
+        justify-content: center;
+        font-size: 0.8rem !important;
+        white-space: nowrap;
+      }
+      .dash-topbar-actions .btn-danger {
+        grid-column: 1 / -1;
+      }
+      .dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .dash-kpi-grid > .card {
+        padding: 12px 10px !important;
+      }
+      .dash-kpi-grid #kpiCollected,
+      .dash-kpi-grid #kpiOutstanding,
+      .dash-kpi-grid #kpiRate,
+      .dash-kpi-grid #kpiStudents {
+        font-size: 1.18rem !important;
+        word-break: break-word;
+      }
+      .dash-stmt-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #dashChartWrap,
+      .dash-charts-grid canvas {
+        max-width: 100% !important;
+      }
+      #dashChartWrap {
+        height: 210px !important;
+      }
+      table.dash-mobile-table,
+      table.dash-mobile-table tbody {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      table.dash-mobile-table thead {
+        display: none;
+      }
+      table.dash-mobile-table td {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+        text-align: left !important;
+        min-width: 0;
+      }
+      /* Kad Penyata Bulanan */
+      table.dash-monthly-table tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 8px;
+        background: #ffffff;
+        border: 1px solid var(--slate-200);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+      table.dash-monthly-table td.dm-title {
+        grid-column: 1;
+        font-size: 0.84rem;
+        color: var(--slate-900);
+      }
+      table.dash-monthly-table td.dm-count {
+        grid-column: 2;
+        text-align: right !important;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--slate-600);
+      }
+      table.dash-monthly-table td.dm-amt,
+      table.dash-monthly-table td.dm-rem {
+        background: var(--slate-50) !important;
+        border: 1px solid var(--slate-200) !important;
+        border-radius: 8px;
+        padding: 5px 8px !important;
+        font-size: 0.78rem;
+      }
+      table.dash-monthly-table td.dm-amt::before {
+        content: "KUTIPAN";
+        display: block;
+        font-size: 0.62rem;
+        color: var(--slate-500);
+        font-weight: 700;
+      }
+      table.dash-monthly-table td.dm-rem::before {
+        content: "BAKI SASARAN";
+        display: block;
+        font-size: 0.62rem;
+        color: var(--slate-500);
+        font-weight: 700;
+      }
+      /* Kad Ringkasan Kelas */
+      table.dash-class-table tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 8px;
+        background: #ffffff;
+        border: 1px solid var(--slate-200);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      table.dash-class-table td.dc-class {
+        grid-column: 1;
+        font-size: 0.9rem;
+        color: var(--green-900);
+      }
+      table.dash-class-table td.dc-pct {
+        grid-column: 2;
+        text-align: right !important;
+      }
+      table.dash-class-table td.dc-teacher {
+        grid-column: 1 / -1;
+        font-size: 0.76rem;
+        color: var(--slate-600);
+      }
+      table.dash-class-table td.dc-teacher::before {
+        content: "Guru Kelas: ";
+        font-weight: 700;
+        color: var(--slate-500);
+      }
+      table.dash-class-table td.dc-count {
+        grid-column: 1 / -1;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--slate-700);
+        margin-bottom: 2px;
+      }
+      table.dash-class-table td.dc-annual,
+      table.dash-class-table td.dc-monthly,
+      table.dash-class-table td.dc-paid,
+      table.dash-class-table td.dc-bal {
+        background: var(--slate-50) !important;
+        border: 1px solid var(--slate-200) !important;
+        border-radius: 8px;
+        padding: 6px 8px !important;
+        font-size: 0.78rem;
+      }
+      table.dash-class-table td.dc-annual::before,
+      table.dash-class-table td.dc-monthly::before,
+      table.dash-class-table td.dc-paid::before,
+      table.dash-class-table td.dc-bal::before {
+        display: block;
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: var(--slate-500);
+        margin-bottom: 1px;
+      }
+      table.dash-class-table td.dc-annual::before { content: "TAHUNAN (A+B)"; }
+      table.dash-class-table td.dc-monthly::before { content: "BULANAN (C)"; }
+      table.dash-class-table td.dc-paid::before { content: "DITERIMA"; }
+      table.dash-class-table td.dc-bal::before { content: "BAKI BHG C"; }
+    }
+    /* Senarai Kad Murid Mesra Telefon (Tanpa Scroll Mendatar) */
+    @media (max-width: 768px) {
+      .admin-search-row {
+        grid-template-columns: 1fr !important;
+      }
+      .mobile-cards-wrap {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      table.mobile-student-cards,
+      table.mobile-student-cards tbody {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      table.mobile-student-cards thead {
+        display: none;
+      }
+      table.mobile-student-cards tr {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+        grid-auto-rows: auto;
+        gap: 6px 8px;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid var(--slate-200);
+        border-radius: 14px;
+        padding: 12px 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      }
+      table.mobile-student-cards td {
+        border: none !important;
+        padding: 0 !important;
+        min-width: 0;
+        text-align: left !important;
+        background: transparent !important;
+      }
+      /* Cell 1: Checkbox */
+      table.mobile-student-cards td.mc-check {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        padding-top: 2px !important;
+      }
+      /* Cell 2: Bilangan (sembunyikan dalam kad supaya jimat ruang) */
+      table.mobile-student-cards td.mc-num {
+        display: none;
+      }
+      /* Cell 3: Nama Pelajar */
+      table.mobile-student-cards td.mc-name {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 0.88rem;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+      table.mobile-student-cards td.mc-name strong {
+        font-size: 0.86rem !important;
+        display: block;
+      }
+      /* Cell 4: Kelas Badge */
+      table.mobile-student-cards td.mc-class {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        justify-self: end;
+      }
+      table.mobile-student-cards td.mc-class > span {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--green-50, #ecfdf5);
+        color: var(--green-900, #064e3b);
+        border: 1px solid #a7f3d0;
+        font-size: 0.72rem;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      /* Cell 5 & 6: IC & Phone */
+      table.mobile-student-cards td.mc-ic {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        font-size: 0.75rem;
+        color: var(--slate-600);
+      }
+      table.mobile-student-cards td.mc-ic::before {
+        content: "IC: ";
+        font-weight: 700;
+        color: var(--slate-500);
+      }
+      table.mobile-student-cards td.mc-phone {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
+        font-size: 0.75rem;
+        color: var(--slate-600);
+        white-space: nowrap;
+      }
+      table.mobile-student-cards td.mc-phone::before {
+        content: "Tel: ";
+        font-weight: 700;
+        color: var(--slate-500);
+      }
+      /* Admin table: Jumlah, Diterima, Baki as clean 3-col strip */
+      table.admin-cards td.mc-total,
+      table.admin-cards td.mc-paid,
+      table.admin-cards td.mc-bal {
+        grid-row: 3;
+        background: var(--slate-50) !important;
+        border: 1px solid var(--slate-200) !important;
+        border-radius: 8px;
+        padding: 6px 8px !important;
+        font-size: 0.78rem;
+        text-align: center !important;
+      }
+      table.admin-cards td.mc-total {
+        grid-column: 1 / 2;
+      }
+      table.admin-cards td.mc-total::before,
+      table.admin-cards td.mc-paid::before,
+      table.admin-cards td.mc-bal::before {
+        display: block;
+        font-size: 0.64rem;
+        font-weight: 700;
+        color: var(--slate-500);
+        text-transform: uppercase;
+        margin-bottom: 1px;
+      }
+      table.admin-cards td.mc-total::before { content: "Jumlah"; }
+      table.admin-cards td.mc-paid::before { content: "Diterima"; }
+      table.admin-cards td.mc-bal::before { content: "Baki"; }
+      table.admin-cards tr {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      table.admin-cards td.mc-check {
+        grid-column: 1 / 2;
+        width: 24px;
+      }
+      table.admin-cards td.mc-name {
+        grid-column: 1 / 3;
+        padding-left: 28px !important;
+      }
+      table.admin-cards td.mc-total { grid-column: 1; }
+      table.admin-cards td.mc-paid { grid-column: 2; }
+      table.admin-cards td.mc-bal { grid-column: 3; }
+      /* Action buttons full-width row */
+      table.admin-cards td.mc-actions {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        display: flex !important;
+        gap: 6px;
+        align-items: center;
+        white-space: normal !important;
+        margin-top: 2px;
+      }
+      table.admin-cards td.mc-actions .btn-primary {
+        flex: 1 1 auto;
+        min-height: 40px !important;
+        justify-content: center;
+      }
+      table.admin-cards td.mc-actions .btn-outline,
+      table.admin-cards td.mc-actions .btn-danger {
+        min-height: 40px !important;
+        min-width: 42px;
+      }
+      /* Manage table: status + actions */
+      table.manage-cards tr {
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+      }
+      table.manage-cards td.mc-status {
+        grid-column: 1 / 2;
+        grid-row: 3;
+        grid-column-end: 3;
+        justify-self: start;
+      }
+      table.manage-cards td.mc-actions {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        display: flex !important;
+        gap: 6px;
+        white-space: normal !important;
+      }
+      table.manage-cards td.mc-actions .btn-outline {
+        flex: 1 1 auto;
+        min-height: 40px !important;
+        justify-content: center;
+      }
+      table.manage-cards td.mc-actions .btn-danger {
+        min-height: 40px !important;
+        min-width: 44px;
+      }
+      table.mobile-student-cards td.mc-empty {
+        grid-column: 1 / -1;
+        text-align: center !important;
+        padding: 16px !important;
+      }
+      table.mobile-student-cards .inline-input {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 15px !important;
+        padding: 6px 8px !important;
+      }
+    }
     @media (max-width: 900px) {
-      .dash-charts-grid, .dash-two-col { grid-template-columns: 1fr !important; }
+      .dash-charts-grid, .dash-two-col {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .container {
+        padding: 10px 10px calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+      .card {
+        padding: 14px 12px !important;
+        border-radius: 14px;
+      }
+      input[type="text"], input[type="number"], input[type="password"], input[type="tel"], select, textarea {
+        font-size: 16px !important; /* Elak auto-zoom pada iOS Safari */
+      }
+      .dash-arrear-row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .dash-arrear-meta {
+        flex: 1 1 100%;
+      }
+      .dash-arrear-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dash-arrear-actions .btn {
+        min-height: 38px !important;
+        padding: 6px 16px !important;
+        font-size: 0.8rem !important;
+      }
+      .dash-audit-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      #dashChartWrap {
+        height: 220px !important;
+      }
     }
     @media print {
       @page {
@@ -1016,6 +1676,11 @@
           </div>
         </div>
 
+        <div class="search-mode-tabs" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:14px;">
+          <button type="button" id="modeIcBtn" class="btn btn-primary btn-sm" onclick="switchParentSearchMode('ic')" style="min-height:42px; justify-content:center;">🪪 Semak No. IC</button>
+          <button type="button" id="modeNameBtn" class="btn btn-outline btn-sm" onclick="switchParentSearchMode('name')" style="min-height:42px; justify-content:center;">👤 Semak Nama &amp; Tahun</button>
+        </div>
+
         <form id="searchForm" onsubmit="handleParentSearch(event)">
           <label for="icSearchInput">Masukkan No. MyKid / Kad Pengenalan Pelajar</label>
           <div class="ic-input-group">
@@ -1023,8 +1688,12 @@
               type="text"
               id="icSearchInput"
               class="ic-input-field"
-              inputmode="numeric"
+              inputmode="text"
               autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
               maxlength="14"
               placeholder="Contoh: 200101-06-5123"
               oninput="formatIcInput(this)"
@@ -1038,6 +1707,35 @@
             <button type="button" class="btn btn-outline" onclick="clearSearch()">Padam</button>
           </div>
         </form>
+
+        <div id="nameSearchPanel" class="hidden">
+          <div style="margin-bottom:10px;">
+            <label style="display:block; margin-bottom:6px;">Pilih Tahun</label>
+            <div id="parentYearFilterBar" class="class-pills" style="margin-bottom:0;">
+              <button type="button" class="class-btn active" data-py="ALL" onclick="selectParentYear('ALL', this)">Semua</button>
+              <button type="button" class="class-btn" data-py="2" onclick="selectParentYear(2, this)">Tahun 2</button>
+              <button type="button" class="class-btn" data-py="3" onclick="selectParentYear(3, this)">Tahun 3</button>
+              <button type="button" class="class-btn" data-py="4" onclick="selectParentYear(4, this)">Tahun 4</button>
+              <button type="button" class="class-btn" data-py="5" onclick="selectParentYear(5, this)">Tahun 5</button>
+            </div>
+          </div>
+          <label for="nameSearchInput">Taip Nama Murid</label>
+          <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:10px;" class="parent-name-search-row">
+            <input
+              type="text"
+              id="nameSearchInput"
+              inputmode="text"
+              autocomplete="off"
+              autocorrect="off"
+              enterkeyhint="search"
+              placeholder="Contoh: ABU NAQIB atau AISYAH"
+              oninput="renderParentNameResults()"
+            />
+            <button type="button" class="btn btn-primary btn-sm" onclick="renderParentNameResults()" style="min-height:44px; padding:0 16px;">Semak</button>
+          </div>
+          <div id="parentNameResultCount" style="font-size:0.78rem; font-weight:700; color:var(--slate-600); margin-bottom:8px;"></div>
+          <div id="parentNameResults" style="display:flex; flex-direction:column; gap:8px; max-height:380px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
+        </div>
       </div>
 
       <!-- Tiada Rekod Ditemui -->
@@ -1138,7 +1836,7 @@
         </p>
         <form onsubmit="handleTeacherLogin(event)">
           <label for="teacherPassInput">Kata Laluan</label>
-          <input type="password" id="teacherPassInput" inputmode="numeric" autocomplete="off" placeholder="Masukkan kata laluan" required />
+          <input type="password" id="teacherPassInput" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Masukkan kata laluan" required />
           <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">Log Masuk</button>
         </form>
       </div>
@@ -1203,22 +1901,27 @@
           </div>
           <div id="studentSummaryBar" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px; padding:7px 12px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px; font-size:0.8rem; color:var(--slate-700);"></div>
 
-          <!-- Carian & Tindakan Pukal -->
-          <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; margin-bottom:12px;">
+          <!-- Carian Nama & Tindakan Pukal -->
+          <div class="admin-search-row" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
             <input
               type="text"
-              id="adminSearchInput"
+              id="adminSearchInput" enterkeyhint="search" autocorrect="off"
               placeholder="Cari nama pelajar, kelas atau No. IC..."
               oninput="debouncedAdminSearch(this.value)"
+              style="flex:1 1 auto; width:100%; min-width:0; height:42px; min-height:42px; padding:8px 12px;"
             />
-            <button type="button" class="btn btn-outline btn-sm" id="unpaidFilterBtn" onclick="toggleUnpaidOnly(this)">🔔 Baki Bayaran Sahaja</button>
+            <div class="search-btn-pair" style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="triggerAdminSearchNow()" style="min-height:40px;">🔍 Cari Nama</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearAdminSearch()" style="min-height:40px;">✕ Padam</button>
+              <button type="button" class="btn btn-outline btn-sm" id="unpaidFilterBtn" onclick="toggleUnpaidOnly(this)" style="min-height:40px;">🔔 Baki Sahaja</button>
+            </div>
           </div>
 
           <div id="classTeacherBanner" style="margin-bottom:10px; padding:8px 12px; background:var(--green-50, #f0fdf4); border:1px solid var(--green-200, #bbf7d0); border-radius:8px; font-size:0.85rem; color:var(--green-900, #14532d); display:none;"></div>
 
           <!-- Jadual Rekod Pelajar Boleh Diedit -->
-          <div class="table-wrap">
-            <table>
+          <div class="table-wrap mobile-cards-wrap">
+            <table class="mobile-student-cards admin-cards">
               <thead>
                 <tr>
                   <th style="width:34px;" class="text-center"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllVisible(this.checked)" title="Pilih semua murid pada halaman ini" style="width:18px; height:18px; cursor:pointer; accent-color:var(--gold-400);" /></th>
@@ -1248,12 +1951,12 @@
     <!-- ==================== SKRIN PAPAN PEMUKA DETAIL BAYARAN (GAYA SK SG SOI) ==================== -->
     <section id="dashboardSection" class="hidden">
       <!-- Bar Atas: Ringkasan Kutipan & Penyata Kewangan KAFA -->
-      <div class="card" style="padding:14px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <div class="card dash-topbar" style="padding:14px 18px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
         <div>
           <div style="font-size:1.05rem; font-weight:800; color:var(--slate-900);">Ringkasan Kutipan &amp; Penyata Kewangan KAFA</div>
           <div style="font-size:0.78rem; color:var(--slate-500);">Jana dan cetak penyata kutipan bulanan atau tahunan secara pantas</div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="dash-topbar-actions" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn btn-primary btn-sm" onclick="printMonthlyAnnualStatement()">🖨️ Penyata Bulanan</button>
           <button type="button" class="btn btn-outline btn-sm" style="border-color:#0f766e; color:#0f766e; background:#f0fdfa;" onclick="printFeeDashboard()">📊 Penyata Tahunan</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacherPanel()">🔒 Kunci Panel</button>
@@ -1261,7 +1964,7 @@
       </div>
 
       <!-- 4 Kad KPI Utama (Gaya SK Sungai Soi) -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:14px;">
+      <div class="dash-kpi-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:14px;">
         <div class="card" style="padding:16px; margin-bottom:0;">
           <div style="display:flex; align-items:center; justify-content:space-between;">
             <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate-500);">JUMLAH KUTIPAN</span>
@@ -1304,7 +2007,7 @@
       </div>
 
       <!-- Baris Carta: Kutipan Yuran Bulanan (2/3) & Kutipan Mengikut Tahun (1/3) -->
-      <div class="dash-charts-grid" style="display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-bottom:14px;">
+      <div class="dash-charts-grid" style="display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:14px; margin-bottom:14px;">
         <div class="card" style="padding:16px; margin-bottom:0;">
           <div style="margin-bottom:10px;">
             <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Kutipan Yuran Bulanan (<span id="dashChartYearLbl">2027</span>)</div>
@@ -1328,11 +2031,11 @@
       </div>
 
       <!-- Baris Transaksi Terkini & Tunggakan Tertinggi -->
-      <div class="dash-two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+      <div class="dash-two-col" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin-bottom:14px;">
         <div class="card" style="padding:16px; margin-bottom:0;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
             <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Transaksi Terkini</div>
-            <button type="button" onclick="isFullAdmin() ? openHistoryModal() : switchTab('admin')" style="background:none; border:none; color:#047857; font-size:0.76rem; font-weight:700; cursor:pointer; padding:0;">Lihat semua &rarr;</button>
+            <button type="button" onclick="isFullAdmin() ? openHistoryModal() : switchTab('admin')" style="background:none; border:none; color:#047857; font-size:0.76rem; font-weight:700; cursor:pointer; padding:4px 0; white-space:nowrap; flex-shrink:0;">Lihat semua &rarr;</button>
           </div>
           <div id="dashRecentTxList" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
@@ -1340,7 +2043,7 @@
         <div class="card" style="padding:16px; margin-bottom:0;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
             <div style="font-size:0.95rem; font-weight:800; color:var(--slate-900);">Tunggakan Tertinggi</div>
-            <button type="button" onclick="switchTab('admin')" style="background:none; border:none; color:#047857; font-size:0.76rem; font-weight:700; cursor:pointer; padding:0;">Urus bayaran &rarr;</button>
+            <button type="button" onclick="switchTab('admin')" style="background:none; border:none; color:#047857; font-size:0.76rem; font-weight:700; cursor:pointer; padding:4px 0; white-space:nowrap; flex-shrink:0;">Urus bayaran &rarr;</button>
           </div>
           <div id="dashTopArrearsList" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
@@ -1367,9 +2070,9 @@
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="printMonthlyAnnualStatement()">🖨️ Print Penyata</button>
         </div>
-        <div id="dashStatementSummaryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;"></div>
-        <div class="table-wrap" style="overflow-x:auto; margin-bottom:14px;">
-          <table>
+        <div id="dashStatementSummaryGrid" class="dash-stmt-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;"></div>
+        <div class="table-wrap mobile-cards-wrap" style="overflow-x:auto; margin-bottom:14px;">
+          <table class="dash-mobile-table dash-monthly-table">
             <thead>
               <tr>
                 <th>BULAN (BAHAGIAN C &bull; RM 30/BLN)</th>
@@ -1382,8 +2085,8 @@
           </table>
         </div>
         <div style="font-weight:800; font-size:0.92rem; color:var(--green-900); margin-bottom:8px;">Ringkasan Detail Kutipan Mengikut Kelas</div>
-        <div class="table-wrap" style="overflow-x:auto;">
-          <table>
+        <div class="table-wrap mobile-cards-wrap" style="overflow-x:auto;">
+          <table class="dash-mobile-table dash-class-table">
             <thead>
               <tr>
                 <th>KELAS</th>
@@ -1415,10 +2118,26 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns: 1fr auto auto; gap:8px; margin-bottom:12px;">
-          <input type="text" id="manageSearchInput" placeholder="Cari nama pelajar, kelas, No. IC atau no. telefon..." oninput="debouncedManageSearch(this.value)" />
-          <button type="button" class="btn btn-primary" onclick="openAddStudentModal()">+ Murid</button>
-          <button type="button" class="btn btn-gold" onclick="openClassManagerModal()">➕ Urus Kelas</button>
+        <!-- Butang Tahun untuk Murid & Kelas -->
+        <div class="class-pills" id="manageYearFilterBar" style="margin-bottom:10px;">
+          <button type="button" class="class-btn active" data-my="ALL" onclick="selectManageYearFilter('ALL', this)">Semua</button>
+          <button type="button" class="class-btn" data-my="2" onclick="selectManageYearFilter(2, this)">Tahun 2</button>
+          <button type="button" class="class-btn" data-my="3" onclick="selectManageYearFilter(3, this)">Tahun 3</button>
+          <button type="button" class="class-btn" data-my="4" onclick="selectManageYearFilter(4, this)">Tahun 4</button>
+          <button type="button" class="class-btn" data-my="5" onclick="selectManageYearFilter(5, this)">Tahun 5</button>
+        </div>
+
+        <div class="manage-search-row" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:center;">
+          <input type="text" id="manageSearchInput" enterkeyhint="search" autocorrect="off" placeholder="Cari nama pelajar, kelas, No. IC atau no. telefon..." oninput="debouncedManageSearch(this.value)" style="flex:1 1 auto; width:100%; min-width:0; height:42px; min-height:42px; padding:8px 12px;" />
+          <div class="search-btn-pair" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="triggerManageSearchNow()" style="min-height:40px;">🔍 Cari Nama</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearManageSearch()" style="min-height:40px;">✕ Padam</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-bottom:12px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAddStudentModal()" style="min-height:40px; justify-content:center;">+ Tambah Murid</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openClassManagerModal()" style="min-height:40px; justify-content:center;">➕ Urus Kelas</button>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
@@ -1438,8 +2157,8 @@
           </div>
         </div>
 
-        <div class="table-wrap" style="overflow-x:auto;">
-          <table>
+        <div class="table-wrap mobile-cards-wrap" style="overflow-x:auto;">
+          <table class="mobile-student-cards manage-cards">
             <thead>
               <tr>
                 <th style="width:34px;" class="text-center"><input type="checkbox" id="selectAllManageCb" onchange="toggleSelectAllManage(this.checked)" style="width:18px; height:18px; cursor:pointer; accent-color:var(--gold-400);" /></th>
@@ -1570,11 +2289,11 @@
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
           <div>
             <label for="newStudentIc">No. MyKid / IC (12 Digit)</label>
-            <input type="text" id="newStudentIc" inputmode="numeric" maxlength="14" oninput="formatIcInput(this)" placeholder="190101-06-5123" required />
+            <input type="text" id="newStudentIc" inputmode="text" maxlength="14" oninput="formatIcInput(this)" placeholder="190101-06-5123" required />
           </div>
           <div>
             <label for="newStudentPhone">No. Telefon</label>
-            <input type="text" id="newStudentPhone" inputmode="tel" placeholder="013-9954240" />
+            <input type="text" id="newStudentPhone" inputmode="text" placeholder="013-9954240" />
           </div>
         </div>
         <div style="margin-bottom:10px;">
@@ -1879,11 +2598,11 @@
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
           <div>
             <label for="epIc">No. MyKid / IC</label>
-            <input type="text" id="epIc" inputmode="numeric" maxlength="14" oninput="formatIcInput(this)" />
+            <input type="text" id="epIc" inputmode="text" maxlength="14" oninput="formatIcInput(this)" />
           </div>
           <div>
             <label for="epPhone">No. Telefon</label>
-            <input type="text" id="epPhone" inputmode="tel" />
+            <input type="text" id="epPhone" inputmode="text" />
           </div>
         </div>
         <div style="margin-bottom:14px;">
@@ -1981,7 +2700,7 @@
       </p>
       <div style="margin-bottom:12px;">
         <label for="syncEndpointInput">Pautan Web App Google Apps Script (Pilihan)</label>
-        <input type="text" id="syncEndpointInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        <input type="text" id="syncEndpointInput" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" />
         <div style="font-size:0.76rem; color:var(--slate-500); margin-top:4px;">
           Biarkan kosong untuk mod lokal sepenuhnya, atau masukkan pautan Web App daripada <code>Code.gs</code> untuk segerak antara beberapa peranti guru.
         </div>
@@ -4006,6 +4725,74 @@
       };
     }
 
+
+    let parentYearFilter = "ALL";
+
+    function switchParentSearchMode(mode) {
+      const form = document.getElementById("searchForm");
+      const panel = document.getElementById("nameSearchPanel");
+      const icBtn = document.getElementById("modeIcBtn");
+      const nmBtn = document.getElementById("modeNameBtn");
+      const nf = document.getElementById("notFoundCard");
+      if (nf) nf.classList.add("hidden");
+      if (mode === "name") {
+        if (form) form.classList.add("hidden");
+        if (panel) panel.classList.remove("hidden");
+        if (icBtn) icBtn.className = "btn btn-outline btn-sm";
+        if (nmBtn) nmBtn.className = "btn btn-primary btn-sm";
+        renderParentNameResults();
+      } else {
+        if (form) form.classList.remove("hidden");
+        if (panel) panel.classList.add("hidden");
+        if (icBtn) icBtn.className = "btn btn-primary btn-sm";
+        if (nmBtn) nmBtn.className = "btn btn-outline btn-sm";
+      }
+    }
+
+    function selectParentYear(yr, btn) {
+      parentYearFilter = yr;
+      document.querySelectorAll("#parentYearFilterBar .class-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderParentNameResults();
+    }
+
+    function renderParentNameResults() {
+      const container = document.getElementById("parentNameResults");
+      const countEl = document.getElementById("parentNameResultCount");
+      if (!container) return;
+      const q = String((document.getElementById("nameSearchInput") || {}).value || "").trim().toUpperCase();
+      const list = students.filter(s => {
+        if (parentYearFilter !== "ALL" && Number(s.tahun) !== Number(parentYearFilter)) return false;
+        if (q && !String(s.name || "").toUpperCase().includes(q) && !String(s.className || "").toUpperCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+
+      if (countEl) {
+        countEl.textContent = `${list.length} murid ditemui${parentYearFilter !== "ALL" ? " (Tahun " + parentYearFilter + ")" : ""} — tekan nama untuk semak penyata yuran`;
+      }
+      if (!list.length) {
+        container.innerHTML = `<div style="padding:16px; text-align:center; color:var(--slate-500); font-size:0.84rem; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px;">Tiada murid sepadan ditemui.</div>`;
+        return;
+      }
+      container.innerHTML = list.map((s, idx) => `
+        <button type="button" onclick="openParentStatementById('${s.id}')" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 12px; background:#ffffff; border:1px solid var(--slate-200); border-radius:12px; cursor:pointer; box-shadow:0 1px 4px rgba(15,23,42,0.04);">
+          <div style="min-width:0; flex:1 1 auto;">
+            <div style="font-weight:800; font-size:0.86rem; color:var(--slate-900); line-height:1.3; word-break:break-word;">${idx + 1}. ${escapeHtml(s.name)}</div>
+            <div style="font-size:0.74rem; color:var(--slate-500); margin-top:2px;">IC: ${maskIcDisplay(s.ic)}</div>
+          </div>
+          <span style="padding:4px 9px; border-radius:999px; background:#ecfdf5; color:#064e3b; border:1px solid #a7f3d0; font-size:0.72rem; font-weight:800; white-space:nowrap; flex-shrink:0;">${escapeHtml(s.className)}</span>
+        </button>
+      `).join("");
+    }
+
+    function openParentStatementById(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("notFoundCard").classList.add("hidden");
+      renderStudentStatement(s);
+      document.getElementById("statementCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     function handleParentSearch(e) {
       if (e) e.preventDefault();
       const raw = document.getElementById("icSearchInput").value;
@@ -4578,37 +5365,37 @@
         const isChecked = selectedStudentIds.has(s.id);
         html += `
           <tr>
-            <td class="text-center">
+            <td class="text-center mc-check">
               <input type="checkbox" class="row-select-cb" ${isChecked ? "checked" : ""}
                 onchange="toggleSelectStudent('${s.id}', this.checked)"
                 style="width:18px; height:18px; cursor:pointer; accent-color:var(--green-700);" />
             </td>
-            <td class="text-center">${startIdx + idx + 1}</td>
-            <td>${isTableEditUnlocked
+            <td class="text-center mc-num">${startIdx + idx + 1}</td>
+            <td class="mc-name">${isTableEditUnlocked
               ? `<input type="text" class="inline-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}', 'name', this.value)" />`
-              : `<strong style="font-size:0.8rem; color:var(--slate-900);">${escapeHtml(s.name)}</strong>`
+              : `<strong style="font-size:0.82rem; color:var(--slate-900);"><span style="color:var(--slate-500); font-weight:700; margin-right:3px;">${startIdx + idx + 1}.</span>${escapeHtml(s.name)}</strong>`
             }</td>
-            <td>${isTableEditUnlocked
+            <td class="mc-class">${isTableEditUnlocked
               ? `<input type="text" class="inline-input" value="${escapeHtml(s.className)}" onchange="updateStudentField('${s.id}', 'className', this.value)" />`
               : `<span>${escapeHtml(s.className)}</span>`
             }</td>
-            <td>${isTableEditUnlocked
-              ? `<input type="text" class="inline-input" inputmode="numeric" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
+            <td class="mc-ic">${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="text" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
               : `<span style="font-family:monospace; font-size:0.79rem;">${isFullAdmin() ? formatIcDisplay(s.ic) : maskIcDisplay(s.ic)}</span>`
             }</td>
-            <td>${(isTableEditUnlocked && isFullAdmin())
-              ? `<input type="text" class="inline-input" inputmode="tel" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
+            <td class="mc-phone">${(isTableEditUnlocked && isFullAdmin())
+              ? `<input type="text" class="inline-input" inputmode="text" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
               : `<span>${isFullAdmin() ? escapeHtml(s.phone || "-") : maskPhoneDisplay(s.phone)}</span>`
             }</td>
-            <td class="text-right"><strong>${totals.grandTotal.toFixed(2)}</strong></td>
-            <td class="text-right">${isTableEditUnlocked
+            <td class="text-right mc-total"><strong>${totals.grandTotal.toFixed(2)}</strong></td>
+            <td class="text-right mc-paid">${isTableEditUnlocked
               ? `<input type="number" step="0.01" min="0" class="inline-input text-right" value="${Number(s.paid || 0).toFixed(2)}" onchange="updateStudentField('${s.id}', 'paid', this.value)" />`
               : `<strong>${Number(s.paid || 0).toFixed(2)}</strong>`
             }</td>
-            <td class="text-right" style="font-weight:800; color:${totals.balance > 0 ? "var(--red-700)" : "var(--green-800)"};">
+            <td class="text-right mc-bal" style="font-weight:800; color:${totals.balance > 0 ? "var(--red-700)" : "var(--green-800)"};">
               ${totals.balance.toFixed(2)}
             </td>
-            <td class="text-center" style="white-space:nowrap;">
+            <td class="text-center mc-actions" style="white-space:nowrap;">
               <button type="button" class="btn btn-primary btn-sm" onclick="openPayModal('${s.id}')" title="Bayar, Edit Yuran, Print & Peringatan">💳 Bayar / Urus</button>
               <button type="button" class="btn btn-outline btn-sm" onclick="sendReceiptPdfWhatsApp('${s.id}')" title="PDF Resit & WhatsApp">📄</button>
               ${isFullAdmin() ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')" title="Padam Murid">🗑️</button>` : ""}
@@ -4618,7 +5405,7 @@
       });
 
       if (!html) {
-        html = `<tr><td colspan="10" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
+        html = `<tr><td colspan="10" class="text-center mc-empty" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
       }
 
       document.getElementById("adminTableBody").innerHTML = html;
@@ -6270,6 +7057,45 @@
     let manageSearchQuery = "";
     let manageSearchTimer = null;
 
+    let manageYearFilter = "ALL";
+
+    function selectManageYearFilter(yr, btn) {
+      manageYearFilter = yr;
+      document.querySelectorAll("#manageYearFilterBar .class-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderManageTable();
+    }
+
+    function triggerAdminSearchNow() {
+      const inp = document.getElementById("adminSearchInput");
+      adminSearchQuery = inp ? inp.value.trim().toLowerCase() : "";
+      adminPage = 1;
+      renderAdminTable();
+      if (inp) inp.focus();
+    }
+
+    function clearAdminSearch() {
+      const inp = document.getElementById("adminSearchInput");
+      if (inp) inp.value = "";
+      adminSearchQuery = "";
+      adminPage = 1;
+      renderAdminTable();
+    }
+
+    function triggerManageSearchNow() {
+      const inp = document.getElementById("manageSearchInput");
+      manageSearchQuery = inp ? inp.value.trim().toLowerCase() : "";
+      renderManageTable();
+      if (inp) inp.focus();
+    }
+
+    function clearManageSearch() {
+      const inp = document.getElementById("manageSearchInput");
+      if (inp) inp.value = "";
+      manageSearchQuery = "";
+      renderManageTable();
+    }
+
     function debouncedManageSearch(val) {
       clearTimeout(manageSearchTimer);
       manageSearchTimer = setTimeout(() => {
@@ -6279,8 +7105,9 @@
     }
 
     function getManageFilteredStudents() {
-      if (!manageSearchQuery) return students;
       return students.filter(s => {
+        if (manageYearFilter !== "ALL" && Number(s.tahun) !== Number(manageYearFilter)) return false;
+        if (!manageSearchQuery) return true;
         const hay = `${s.name} ${s.className} ${s.ic} ${formatIcDisplay(s.ic)} ${s.phone || ""}`.toLowerCase();
         return hay.includes(manageSearchQuery);
       });
@@ -6295,34 +7122,34 @@
         const isChecked = selectedStudentIds.has(s.id);
         html += `
           <tr>
-            <td class="text-center">
+            <td class="text-center mc-check">
               <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleSelectStudent('${s.id}', this.checked)"
                 style="width:18px; height:18px; cursor:pointer; accent-color:var(--green-700);" />
             </td>
-            <td class="text-center">${idx + 1}</td>
-            <td>${isTableEditUnlocked
+            <td class="text-center mc-num">${idx + 1}</td>
+            <td class="mc-name">${isTableEditUnlocked
               ? `<input type="text" class="inline-input" value="${escapeHtml(s.name)}" onchange="updateStudentField('${s.id}', 'name', this.value)" />`
-              : `<strong style="font-size:0.82rem;">${escapeHtml(s.name)}</strong>`
+              : `<strong style="font-size:0.82rem;"><span style="color:var(--slate-500); font-weight:700; margin-right:3px;">${idx + 1}.</span>${escapeHtml(s.name)}</strong>`
             }</td>
-            <td>${isTableEditUnlocked
+            <td class="mc-class">${isTableEditUnlocked
               ? `<input type="text" class="inline-input" value="${escapeHtml(s.className)}" onchange="updateStudentField('${s.id}', 'className', this.value)" />`
               : `<span>${escapeHtml(s.className)}</span>`
             }</td>
-            <td>${isTableEditUnlocked
-              ? `<input type="text" class="inline-input" inputmode="numeric" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
+            <td class="mc-ic">${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="text" maxlength="14" value="${formatIcDisplay(s.ic)}" oninput="formatIcInput(this)" onchange="updateStudentField('${s.id}', 'ic', this.value)" />`
               : `<span style="font-family:monospace; font-size:0.8rem;">${formatIcDisplay(s.ic)}</span>`
             }</td>
-            <td>${isTableEditUnlocked
-              ? `<input type="text" class="inline-input" inputmode="tel" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
+            <td class="mc-phone">${isTableEditUnlocked
+              ? `<input type="text" class="inline-input" inputmode="text" value="${escapeHtml(s.phone || "")}" onchange="updateStudentField('${s.id}', 'phone', this.value)" />`
               : `<span>${escapeHtml(s.phone || "-")}</span>`
             }</td>
-            <td class="text-center" style="white-space:nowrap;">
+            <td class="text-center mc-status" style="white-space:nowrap;">
               <button type="button" onclick="toggleManageStudentStatus('${s.id}')" title="Klik untuk tukar Pelajar Lama / Baru"
                 class="badge ${isStudentNew(s) ? "badge-partial" : "badge-paid"}" style="border:none; cursor:pointer; font-family:inherit;">
                 ${isStudentNew(s) ? "Pelajar Baru" : "Pelajar Lama"}
               </button>
             </td>
-            <td class="text-center" style="white-space:nowrap;">
+            <td class="text-center mc-actions" style="white-space:nowrap;">
               <button type="button" class="btn btn-outline btn-sm" onclick="openEditProfileModal('${s.id}')">✏️ Sunting</button>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
             </td>
@@ -6330,7 +7157,7 @@
         `;
       });
       if (!html) {
-        html = `<tr><td colspan="8" class="text-center" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
+        html = `<tr><td colspan="8" class="text-center mc-empty" style="padding:20px; color:var(--slate-500);">Tiada rekod pelajar ditemui.</td></tr>`;
       }
       tbody.innerHTML = html;
       const info = document.getElementById("managePageInfo");
@@ -6641,14 +7468,14 @@
             .slice(0, 5);
           arrearsEl.innerHTML = topArrears.length
             ? topArrears.map(item => `
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--slate-100);">
-                  <div style="min-width:0;">
-                    <div style="font-weight:700; font-size:0.82rem; color:var(--slate-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.s.name)}</div>
+                <div class="dash-arrear-row">
+                  <div class="dash-arrear-meta">
+                    <div class="dash-arrear-name">${escapeHtml(item.s.name)}</div>
                     <div style="font-size:0.72rem; color:var(--slate-500);">${escapeHtml(item.s.className)} &bull; Tel: ${isFullAdmin() ? escapeHtml(item.s.phone || "-") : maskPhoneDisplay(item.s.phone)}</div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                    <strong style="font-size:0.82rem; color:#dc2626;">RM ${item.t.balance.toFixed(2)}</strong>
-                    <button type="button" class="btn btn-sm" style="background:#0f172a; color:#fff; min-height:28px; padding:3px 10px; font-size:0.74rem; border-radius:8px;" onclick="openPayModal('${item.s.id}')">Bayar</button>
+                  <div class="dash-arrear-actions">
+                    <strong style="font-size:0.86rem; color:#dc2626; white-space:nowrap;">RM ${item.t.balance.toFixed(2)}</strong>
+                    <button type="button" class="btn btn-sm" style="background:#0f172a; color:#fff; min-height:32px; padding:4px 12px; font-size:0.76rem; border-radius:8px; white-space:nowrap;" onclick="openPayModal('${item.s.id}')">Bayar</button>
                   </div>
                 </div>
               `).join("")
@@ -6671,12 +7498,12 @@
           } else {
             auditListEl.innerHTML = hist.length
               ? hist.slice(0, 25).map(h => `
-                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:7px 4px; border-bottom:1px solid var(--slate-100); font-size:0.78rem;">
-                    <div>
+                  <div class="dash-audit-row">
+                    <div style="word-break:break-word; min-width:0;">
                       <strong style="color:var(--green-900);">${escapeHtml(h.action)}</strong>
                       <span style="color:var(--slate-700);"> — ${escapeHtml(h.detail)}</span>
                     </div>
-                    <span style="color:var(--slate-400); font-size:0.71rem; white-space:nowrap;">${escapeHtml(h.time)}</span>
+                    <span style="color:var(--slate-400); font-size:0.71rem; white-space:nowrap; flex-shrink:0;">${escapeHtml(h.time)}</span>
                   </div>
                 `).join("")
               : `<div style="padding:18px; text-align:center; color:var(--slate-500); font-size:0.82rem;">Belum ada rekod perubahan.</div>`;
@@ -6692,10 +7519,10 @@
             const rem = Math.max(0, targetPerMonth - amt);
             return `
               <tr>
-                <td><strong>${m.label} (${m.code})</strong></td>
-                <td class="text-center">${c} / ${st.totalStudents}</td>
-                <td class="text-right" style="color:var(--green-800); font-weight:800;">RM ${amt.toFixed(2)}</td>
-                <td class="text-right" style="color:${rem > 0 ? "var(--amber-800)" : "var(--green-800)"}; font-weight:700;">RM ${rem.toFixed(2)}</td>
+                <td class="dm-title"><strong>${m.label} (${m.code})</strong></td>
+                <td class="text-center dm-count">${c} / ${st.totalStudents}</td>
+                <td class="text-right dm-amt" style="color:var(--green-800); font-weight:800;">RM ${amt.toFixed(2)}</td>
+                <td class="text-right dm-rem" style="color:${rem > 0 ? "var(--amber-800)" : "var(--green-800)"}; font-weight:700;">RM ${rem.toFixed(2)}</td>
               </tr>
             `;
           }).join("");
@@ -6739,7 +7566,7 @@
               const clickAttr = matched ? `onclick="openPayModal('${matched.id}')" style="cursor:pointer; padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;"` : `style="padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;"`;
               return `
                 <div ${clickAttr}>
-                  <div style="display:flex; justify-content:space-between; gap:6px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 8px;">
                     <strong style="color:var(--green-900);">${escapeHtml(tx.action)}</strong>
                     <span style="color:var(--slate-500); font-size:0.72rem;">${escapeHtml(tx.time)}</span>
                   </div>
@@ -6750,9 +7577,9 @@
           } else if (paidStudents.length) {
             txCardsHtml = paidStudents.slice(0, 6).map(ps => `
               <div onclick="openPayModal('${ps.id}')" style="cursor:pointer; padding:8px 10px; background:#fff; border:1px solid var(--slate-200); border-radius:10px; font-size:0.78rem;">
-                <div style="display:flex; justify-content:space-between; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 8px;">
                   <strong style="color:var(--green-900);">Rekod Bayaran Aktif</strong>
-                  <strong style="color:var(--green-800);">RM ${Number(ps.paid || 0).toFixed(2)}</strong>
+                  <strong style="color:var(--green-800); white-space:nowrap;">RM ${Number(ps.paid || 0).toFixed(2)}</strong>
                 </div>
                 <div style="color:var(--slate-700); margin-top:2px;">${escapeHtml(ps.name)} (${escapeHtml(ps.className)})</div>
               </div>
@@ -6797,14 +7624,14 @@
             const cPct = targetClassC > 0 ? Math.round((c.monthly / targetClassC) * 100) : 0;
             return `
               <tr>
-                <td><strong>${escapeHtml(c.className)}</strong></td>
-                <td>${escapeHtml(tName)}</td>
-                <td class="text-center">${c.count}</td>
-                <td class="text-right">RM ${c.annual.toFixed(2)}</td>
-                <td class="text-right">RM ${c.monthly.toFixed(2)}</td>
-                <td class="text-right"><strong>RM ${c.collected.toFixed(2)}</strong></td>
-                <td class="text-right" style="color:${c.balance > 0 ? "var(--red-700)" : "var(--green-800)"}; font-weight:800;">RM ${c.balance.toFixed(2)}</td>
-                <td class="text-center"><span class="badge ${cPct >= 80 ? "badge-paid" : (cPct > 0 ? "badge-partial" : "badge-unpaid")}">${cPct}%</span></td>
+                <td class="dc-class"><strong>${escapeHtml(c.className)}</strong></td>
+                <td class="dc-teacher">${escapeHtml(tName)}</td>
+                <td class="text-center dc-count">${c.count} murid</td>
+                <td class="text-right dc-annual">RM ${c.annual.toFixed(2)}</td>
+                <td class="text-right dc-monthly">RM ${c.monthly.toFixed(2)}</td>
+                <td class="text-right dc-paid"><strong>RM ${c.collected.toFixed(2)}</strong></td>
+                <td class="text-right dc-bal" style="color:${c.balance > 0 ? "var(--red-700)" : "var(--green-800)"}; font-weight:800;">RM ${c.balance.toFixed(2)}</td>
+                <td class="text-center dc-pct"><span class="badge ${cPct >= 80 ? "badge-paid" : (cPct > 0 ? "badge-partial" : "badge-unpaid")}">${cPct}%</span></td>
               </tr>
             `;
           }).join("");
