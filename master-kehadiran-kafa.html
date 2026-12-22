@@ -326,7 +326,11 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div class="card-title" style="margin:0;">👩‍🏫 Rekod Kehadiran &amp; Cuti Guru</div>
-          <input type="date" id="guruDateInput" style="width:auto; min-height:38px;" onchange="renderGuruTable(); saveUiState();" />
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <input type="date" id="guruDateInput" style="width:auto; min-height:38px;" onchange="renderGuruTable(); saveUiState();" />
+            <button type="button" class="btn btn-outline btn-sm" id="btnEditGuruAtt" onclick="toggleGuruEditMode()">✏️ Edit Kehadiran</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearDayGuru()">Kosongkan</button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -339,6 +343,7 @@
                 <th class="text-center">STATUS HARI INI</th>
                 <th class="text-center">SAKIT (15)</th>
                 <th class="text-center">CRK (7)</th>
+                <th class="text-center">TINDAKAN</th>
               </tr>
             </thead>
             <tbody id="guruTableBody"></tbody>
@@ -546,6 +551,34 @@
         <div style="display:flex; gap:8px;">
           <button type="submit" class="btn btn-primary" style="flex:1;">Simpan</button>
           <button type="button" class="btn btn-outline" onclick="closeEditStuModal()">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL EDIT KEHADIRAN GURU -->
+  <div id="editGuruAttModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1rem; color:var(--green-900);">✏️ Edit Kehadiran Guru</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeEditGuruAttModal()">✕ Tutup</button>
+      </div>
+      <form onsubmit="saveEditGuruAtt(event)">
+        <div id="egGuruInfo" style="font-size:0.84rem; font-weight:700; color:var(--slate-700); margin-bottom:10px;"></div>
+        <label for="egStatusSel">Status Hari Ini</label>
+        <select id="egStatusSel" style="margin-bottom:10px;">
+          <option value="">Kosongkan (Tiada Rekod)</option>
+          <option value="H">Hadir (H)</option>
+          <option value="S">Sakit (S)</option>
+          <option value="C">CRK (C)</option>
+          <option value="TH">Tidak Hadir (TH)</option>
+        </select>
+        <label for="egNoteInput">Catatan / Sebab (Pilihan)</label>
+        <input type="text" id="egNoteInput" placeholder="cth: MC klinik / urusan rasmi" style="margin-bottom:14px;" />
+        <div style="display:flex; gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Simpan Kehadiran</button>
+          <button type="button" class="btn btn-outline" onclick="closeEditGuruAttModal()">Batal</button>
         </div>
       </form>
     </div>
@@ -1863,13 +1896,84 @@
       renderGuruTable();
     }
 
+    let guruEditMode = false;
+    let editingGuruId = null;
+
+    function toggleGuruEditMode() {
+      guruEditMode = !guruEditMode;
+      const btn = document.getElementById("btnEditGuruAtt");
+      if (btn) {
+        btn.classList.toggle("btn-gold", guruEditMode);
+        btn.classList.toggle("btn-outline", !guruEditMode);
+        btn.textContent = guruEditMode ? "🔓 Selesai Edit" : "✏️ Edit Kehadiran";
+      }
+      renderGuruTable();
+      showToast(guruEditMode ? "Mod edit kehadiran guru aktif." : "Mod edit kehadiran guru ditutup.");
+    }
+
+    function clearDayGuru() {
+      const date = document.getElementById("guruDateInput").value || todayIso();
+      if (!state.guruAtt[date]) {
+        showToast("Tiada rekod kehadiran guru pada tarikh ini.");
+        return;
+      }
+      if (!confirm(`Kosongkan semua kehadiran guru bagi tarikh ${date}?`)) return;
+      delete state.guruAtt[date];
+      if (state.guruAttNotes) delete state.guruAttNotes[date];
+      saveState(true);
+      renderGuruTable();
+      showToast("Kehadiran guru bagi tarikh ini telah dikosongkan.");
+    }
+
+    function openEditGuruAttModal(id) {
+      const t = state.teachers.find(x => x.id === id);
+      if (!t) return;
+      editingGuruId = id;
+      const date = document.getElementById("guruDateInput").value || todayIso();
+      const st = (state.guruAtt[date] && state.guruAtt[date][id]) || "";
+      const note = (state.guruAttNotes && state.guruAttNotes[date] && state.guruAttNotes[date][id]) || "";
+      document.getElementById("egGuruInfo").textContent = `${t.name} — Tarikh: ${date}`;
+      document.getElementById("egStatusSel").value = st;
+      document.getElementById("egNoteInput").value = note;
+      document.getElementById("editGuruAttModal").classList.add("open");
+    }
+
+    function closeEditGuruAttModal() {
+      document.getElementById("editGuruAttModal").classList.remove("open");
+      editingGuruId = null;
+    }
+
+    function saveEditGuruAtt(e) {
+      e.preventDefault();
+      if (!editingGuruId) return;
+      const date = document.getElementById("guruDateInput").value || todayIso();
+      const st = document.getElementById("egStatusSel").value;
+      const note = document.getElementById("egNoteInput").value.trim();
+
+      if (!state.guruAtt[date]) state.guruAtt[date] = {};
+      if (st) state.guruAtt[date][editingGuruId] = st;
+      else delete state.guruAtt[date][editingGuruId];
+
+      if (!state.guruAttNotes) state.guruAttNotes = {};
+      if (!state.guruAttNotes[date]) state.guruAttNotes[date] = {};
+      if (note) state.guruAttNotes[date][editingGuruId] = note;
+      else delete state.guruAttNotes[date][editingGuruId];
+
+      saveState(true);
+      closeEditGuruAttModal();
+      renderGuruTable();
+      showToast("Kehadiran guru dikemas kini.");
+    }
+
     function renderGuruTable() {
       const date = document.getElementById("guruDateInput").value || todayIso();
       const dayMap = state.guruAtt[date] || {};
+      const noteMap = (state.guruAttNotes && state.guruAttNotes[date]) || {};
       const yr = date.slice(0, 4);
 
       const rows = state.teachers.map((t, idx) => {
         const st = dayMap[t.id] || "";
+        const note = noteMap[t.id] || "";
         let sakitUsed = 0, crkUsed = 0;
         Object.keys(state.guruAtt).forEach(d => {
           if (d.startsWith(yr)) {
@@ -1880,15 +1984,22 @@
         return `
           <tr>
             <td class="text-center">${idx + 1}</td>
-            <td><strong>${t.name}</strong></td>
+            <td>
+              <strong>${t.name}</strong>
+              ${note ? `<div style="font-size:0.72rem; color:var(--slate-500);">Catatan: ${note}</div>` : ""}
+            </td>
             <td>${t.role}</td>
             <td class="text-center" style="white-space:nowrap;">
               <button type="button" class="status-btn ${st === 'H' ? 'active-H' : ''}" onclick="setGuruStatus('${t.id}','H')">Hadir</button>
               <button type="button" class="status-btn ${st === 'S' ? 'active-S' : ''}" onclick="setGuruStatus('${t.id}','S')">Sakit</button>
               <button type="button" class="status-btn ${st === 'C' ? 'active-C' : ''}" onclick="setGuruStatus('${t.id}','C')">CRK</button>
+              ${guruEditMode ? `<button type="button" class="status-btn ${st === 'TH' ? 'active-TH' : ''}" onclick="setGuruStatus('${t.id}','TH')">TH</button>` : ""}
             </td>
             <td class="text-center"><strong>${sakitUsed}</strong> / 15</td>
             <td class="text-center"><strong>${crkUsed}</strong> / 7</td>
+            <td class="text-center" style="white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openEditGuruAttModal('${t.id}')">✏️ Edit</button>
+            </td>
           </tr>`;
       }).join("");
 
