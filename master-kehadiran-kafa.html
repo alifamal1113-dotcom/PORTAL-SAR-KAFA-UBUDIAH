@@ -288,9 +288,19 @@
           <div class="stat-box red"><div class="stat-label">Tidak Hadir (TH)</div><div class="stat-val" id="mStatTH">0</div></div>
         </div>
 
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="markAllMurid('H')">✔ Tanda Semua Hadir</button>
-          <button type="button" class="btn btn-gold btn-sm" onclick="shareWhatsAppSummary()">📲 Hantar Rumusan WhatsApp</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="markAllMurid('H')">Semua Hadir</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="markRemainingMurid('H')">Baki Hadir</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearDayMurid()">Kosongkan</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('urus'); setTimeout(()=>document.getElementById('newStuName')?.focus(), 100);">+ Pelajar</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="addNewClassPrompt()">+ Kelas</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setMuridToday()">Hari Ini</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="pushToServer(false)">Segerak</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; align-items:center;">
+          <button type="button" class="btn btn-gold btn-sm" onclick="shareAbsentWhatsApp()">📲 Tidak Hadir → WhatsApp</button>
+          <button type="button" class="btn btn-outline btn-sm" style="border-color:#0284c7; color:#0369a1; background:#f0f9ff;" onclick="shareAbsentTelegram()">✈️ Tidak Hadir → Telegram</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="shareWhatsAppSummary()">Rumusan WA</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="exportMuridCsv()">📤 Eksport CSV</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak</button>
         </div>
@@ -347,7 +357,7 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Cetak Laporan</button>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-bottom:18px;">
           <table>
             <thead>
               <tr>
@@ -361,6 +371,24 @@
               </tr>
             </thead>
             <tbody id="analisisTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card-title" style="margin:0 0 10px;">👩‍🏫 Analisis Kehadiran Guru (Bulanan)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:38px;" class="text-center">#</th>
+                <th>NAMA GURU</th>
+                <th>KELAS / PERANAN</th>
+                <th class="text-center">HADIR (H)</th>
+                <th class="text-center">SAKIT (S)</th>
+                <th class="text-center">CRK (C)</th>
+                <th class="text-center">% KEHADIRAN</th>
+              </tr>
+            </thead>
+            <tbody id="analisisGuruTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -1898,6 +1926,34 @@
           </tr>`;
       }).join("");
       document.getElementById("analisisTableBody").innerHTML = rows;
+
+      // Analisis Kehadiran Guru (Bulanan)
+      const guruBody = document.getElementById("analisisGuruTableBody");
+      if (guruBody) {
+        guruBody.innerHTML = state.teachers.map((t, idx) => {
+          let gH = 0, gS = 0, gC = 0;
+          Object.keys(state.guruAtt).forEach(d => {
+            if (d.startsWith(ym)) {
+              const st = state.guruAtt[d][t.id];
+              if (st === "H") gH++;
+              else if (st === "S") gS++;
+              else if (st === "C") gC++;
+            }
+          });
+          const gTot = gH + gS + gC;
+          const gPct = gTot > 0 ? Math.round((gH / gTot) * 100) : 0;
+          return `
+            <tr>
+              <td class="text-center">${idx + 1}</td>
+              <td><strong>${t.name}</strong></td>
+              <td>${t.role}</td>
+              <td class="text-center">${gH}</td>
+              <td class="text-center">${gS}</td>
+              <td class="text-center">${gC}</td>
+              <td class="text-center"><strong>${gPct}%</strong></td>
+            </tr>`;
+        }).join("") || `<tr><td colspan="7" class="text-center">Tiada rekod guru.</td></tr>`;
+      }
     }
 
 
@@ -2131,6 +2187,85 @@
       renderUrusMuridTable();
       renderMuridTable();
       showToast(`Murid ${name} ditambah.`);
+    }
+
+
+    function markRemainingMurid(status) {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      if (!state.muridAtt[date]) state.muridAtt[date] = {};
+      let count = 0;
+      getFilteredMurid().forEach(s => {
+        if (!state.muridAtt[date][s.id]) {
+          state.muridAtt[date][s.id] = status;
+          count++;
+        }
+      });
+      saveState(true);
+      renderMuridTable();
+      showToast(`${count} baki murid ditanda Hadir.`);
+    }
+
+    function clearDayMurid() {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      if (!state.muridAtt[date]) return;
+      if (!confirm(`Kosongkan semua tanda kehadiran bagi tarikh ${date}?`)) return;
+      getFilteredMurid().forEach(s => delete state.muridAtt[date][s.id]);
+      saveState(true);
+      renderMuridTable();
+      showToast("Tanda kehadiran dikosongkan.");
+    }
+
+    function setMuridToday() {
+      const inp = document.getElementById("muridDateInput");
+      if (inp) inp.value = todayIso();
+      saveUiState();
+      renderMuridTable();
+      showToast("Paparan ditetapkan ke Hari Ini.");
+    }
+
+    function addNewClassPrompt() {
+      const cname = prompt("Masukkan nama kelas baharu (cth: 1 IKHLAS):");
+      if (!cname || !cname.trim()) return;
+      showToast(`Kelas "${cname.trim().toUpperCase()}" sedia digunakan semasa tambah/pindah murid.`);
+      switchTab("urus");
+      const clsInp = document.getElementById("newStuClass");
+      if (clsInp) { clsInp.value = cname.trim().toUpperCase(); clsInp.focus(); }
+    }
+
+    function buildAbsentMessage() {
+      const date = document.getElementById("muridDateInput").value || todayIso();
+      const dm = state.muridAtt[date] || {};
+      const list = getFilteredMurid();
+      const absent = list.filter(s => dm[s.id] && dm[s.id] !== "H");
+      const lbl = currentTahun === "ALL" ? "SEMUA KELAS" : `TAHUN ${currentTahun}`;
+      const labelMap = { S: "Sakit", K: "Urusan Keluarga", TH: "Tidak Hadir" };
+      let msg = `*SENARAI PELAJAR TIDAK HADIR*
+SAR KAFA UBUDIAH AL JARIAH
+Tarikh: ${date}
+Kelas: ${lbl}
+
+`;
+      if (absent.length === 0) {
+        msg += "Alhamdulillah, tiada pelajar tidak hadir / semua hadir.";
+      } else {
+        absent.forEach((s, i) => {
+          msg += `${i + 1}. ${s.name} (${s.className}) — ${labelMap[dm[s.id]] || dm[s.id]}
+`;
+        });
+        msg += `
+Jumlah tidak hadir: ${absent.length} orang`;
+      }
+      return msg;
+    }
+
+    function shareAbsentWhatsApp() {
+      const msg = buildAbsentMessage();
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function shareAbsentTelegram() {
+      const msg = buildAbsentMessage();
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(" ")}&text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function shareWhatsAppSummary() {
